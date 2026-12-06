@@ -1,0 +1,110 @@
+# Meridian
+
+Meridian is a self-hosted, single-venue crypto trading system that turns signals into orders safely. The current build is **paper only**: it replays a real Binance BTCUSDT tape through an extracted C++20 replay core, applies a simple mean-reversion signal, checks every order against hard risk limits, sends orders to a simulated exchange and writes a full audit trail.
+
+![Meridian dashboard](docs/assets/dashboard.png)
+
+> **Safety warning:** this project does not place real orders in the default build. Live mode is guarded and refuses to start. Live trading risks real capital, and you are responsible for all tax and regulatory obligations.
+
+## Results at a glance
+
+- 50,747 real Binance BTCUSDT events replayed
+- 111 accepted orders, 97 fills, 0 risk rejections
+- 166 ns median / 1,167 ns p99 per-event replay latency
+- Hash-chained audit log valid after the full run
+- 6/6 paper test suites pass, 7/7 live-gate test suites pass
+- MIT licensed
+
+## What is included
+
+- C++20 daemon with a deterministic replay core, signal loop and per-event latency measurement
+- Exchange interface plus a simulated Binance Spot adapter with market and limit fill logic
+- Order state machine with idempotency by client order id
+- Pre-trade risk limits, order rate limit, price collar and kill switch
+- Reconciliation of local orders and position against exchange state
+- Hash-chained, append-only JSON audit log
+- SQLite persistence for orders, fills, events and compliance records
+- React control panel showing orders, fills, PnL, latency and audit trail
+- GoogleTest suite and google/benchmark benchmarks
+- Gated live layer behind `ENABLE_LIVE_GATEWAY=ON`: Binance Spot REST and WebSocket adapter, real market data feed, structured logging, health monitoring and compliance records
+
+## Build
+
+Default paper-only build:
+
+```bash
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+Dependencies are pinned with FetchContent: googletest v1.18.0, google/benchmark v1.10.0 and spdlog v1.17.0. SQLite3 is required from the system SDK. The live build also requires OpenSSL.
+
+Gated live build:
+
+```bash
+cmake -S . -B build-live -G Ninja -DCMAKE_BUILD_TYPE=Release -DENABLE_LIVE_GATEWAY=ON
+cmake --build build-live
+ctest --test-dir build-live --output-on-failure
+```
+
+The live app still refuses to start until `state/live_gate.json` is complete and the exact confirmation phrase is supplied. See `docs/LIVE_GATE.md`.
+
+## Run the paper daemon
+
+From the project root, use the clean-run script:
+
+```bash
+bash scripts/run_paper.sh
+```
+
+For a raw run without cleaning previous state:
+
+```bash
+./build/meridian --config config/meridian.json
+```
+
+The daemon reads `config/meridian.json`, replays `data/btcusdt_2026-12-05_30m.csv`, and writes dashboard JSON into `web/public/`. A run summary is written to `results/meridian_summary.json`.
+
+Control commands:
+
+```bash
+./build/meridianctl status
+./build/meridianctl kill
+./build/meridianctl resume
+```
+
+`meridianctl` finds `config/meridian.json` by walking up from the current directory, or accepts `--config path`. The kill switch path is resolved to an absolute path from the config, so an emergency stop works from any working directory. The daemon checks it every 100 events. `resume` clears it; restart the daemon to trade again.
+
+## Dashboard
+
+```bash
+cd web
+npm ci
+npm run dev
+```
+
+Open the Vite URL shown in the terminal. The panel refreshes every 2 seconds, shows a last-updated time, and has a manual Refresh button, audit filter and row-limit selector. For a static build, run `npm run build` and serve `web/dist`; relative asset paths allow subpath hosting.
+
+The repository also includes a sanitised demo dataset under `web/public` and screenshots under `docs/assets`.
+
+![Orders and fills](docs/assets/orders-fills.png)
+
+## Configuration
+
+`config/meridian.json` is the runtime config. Every relative path is resolved against the project root inferred from the config location. Config values are type-checked and validated before the daemon starts. `config/limits.example.json` is a loadable subset config, and `config/limits.example.yaml` is illustrative only. `config/live.example.json` shows the shape of a live config, but live mode is intentionally not enabled in the default build.
+
+Secrets are not used in paper mode. `.env.example` shows placeholder names only. Never commit real API keys.
+
+## Documentation
+
+- `docs/ARCHITECTURE.md`: data flow, components and order state machine
+- `docs/RUNBOOK.md`: start, stop, kill switch and incident response
+- `docs/THREAT_MODEL.md`: secrets, attack surface and mitigations
+- `docs/PAPER_TO_LIVE.md`: what must exist before live trading is enabled
+- `docs/LIVE_GATE.md`: live gate checklist and commands
+- `docs/QA_REPORT.md`: verification results
+
+## License
+
+MIT. See `LICENSE`.

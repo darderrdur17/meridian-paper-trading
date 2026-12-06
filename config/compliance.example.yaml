@@ -1,0 +1,13 @@
+# Compliance configuration example.
+# This is a record-keeping and control schema, not legal or tax advice.
+# Have qualified advisers review every field before live use.
+
+jurisdiction: "SG"
+retention_years: 7
+restricted_symbols: []
+max_single_order_notional_usdt: 500
+self_trade_prevention: true
+fee_recording: true
+tax_lot_method: "FIFO"
+review_owner: "set-your-owner"
+last_reviewed: "YYYY-MM-DD"

@@ -1,0 +1,14 @@
+{
+  "mode": "paper",
+  "symbol": "BTCUSDT",
+  "order_qty": 0.001,
+  "limit_offset_pct": 0.0002,
+  "signal_every_events": 200,
+  "risk": {
+    "max_order_notional_usdt": 500.0,
+    "max_position_btc": 0.05,
+    "max_daily_loss_usdt": 200.0,
+    "max_orders_per_minute": 30,
+    "max_price_deviation_pct": 0.02
+  }
+}

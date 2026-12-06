@@ -1,0 +1,403 @@
+#include <algorithm>
+#include <atomic>
+#include <chrono>
+#include <cmath>
+#include <cstdint>
+#include <deque>
+#include <filesystem>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <system_error>
+#include <thread>
+#include <vector>
+
+#include <lowlatency/CsvTradeSource.hpp>
+#include <lowlatency/LatencyRecorder.hpp>
+#include <lowlatency/SpscRingBuffer.hpp>
+#include <lowlatency/json.hpp>
+
+#include "audit/AuditLog.hpp"
+#include "common/paths.hpp"
+#include "config/Config.hpp"
+#include "exchange/SimulatedExchange.hpp"
+#include "execution/OrderManager.hpp"
+#include "reconcile/Reconciler.hpp"
+#include "risk/RiskEngine.hpp"
+#include "storage/Storage.hpp"
+
+namespace {
+
+using meridian::Json;
+
+struct Arguments {
+    std::string config_path{"config/meridian.json"};
+    std::string live_confirmation;
+    bool live_flag{false};
+};
+
+bool parse_arguments(int argc, char** argv, Arguments& args, std::string& error) {
+    for (int i = 1; i < argc; ++i) {
+        const std::string flag = argv[i];
+        if (flag == "--config") {
+            if (i + 1 >= argc) {
+                error = "--config requires a path";
+                return false;
+            }
+            args.config_path = argv[++i];
+        } else if (flag == "--live") {
+            args.live_flag = true;
+        } else if (flag == "--confirm-live-trading") {
+            if (i + 1 >= argc) {
+                error = "--confirm-live-trading requires a phrase";
+                return false;
+            }
+            args.live_confirmation = argv[++i];
+        } else if (flag == "--help") {
+            std::cout << "usage: meridian [--config path] [--live] [--confirm-live-trading phrase]\n";
+            return false;
+        } else {
+            error = "unknown argument: " + flag;
+            return false;
+        }
+    }
+    return true;
+}
+
+std::int64_t system_ms() {
+    return std::chrono::duration_cast<std::chrono::milliseconds>(
+               std::chrono::system_clock::now().time_since_epoch())
+        .count();
+}
+
+std::int64_t trading_day(std::int64_t timestamp_ms) {
+    return timestamp_ms / 86400000LL;
+}
+
+bool write_json_atomic(const std::filesystem::path& path, const Json& value, std::string& error) {
+    if (path.parent_path().empty() == false) {
+        std::error_code ec;
+        std::filesystem::create_directories(path.parent_path(), ec);
+        if (ec) {
+            error = "cannot create directory " + path.parent_path().string() + ": " + ec.message();
+            return false;
+        }
+    }
+    const std::filesystem::path temp = path.string() + ".tmp";
+    {
+        std::ofstream output(temp, std::ios::trunc);
+        output << value.dump(2) << "\n";
+        output.flush();
+        if (output.good() == false) {
+            error = "cannot write " + path.string();
+            return false;
+        }
+    }
+    std::error_code ec;
+    std::filesystem::rename(temp, path, ec);
+    if (ec) {
+        error = "cannot rename " + temp.string() + " to " + path.string() + ": " + ec.message();
+        return false;
+    }
+    return true;
+}
+
+struct Signal {
+    bool should_trade{false};
+    std::string side;
+    double price{0.0};
+    double qty{0.0};
+};
+
+Signal make_signal(const std::deque<double>& prices,
+                   double last_price,
+                   double position_btc,
+                   double order_qty,
+                   double offset_pct) {
+    Signal signal;
+    if (prices.size() < 20 || last_price <= 0.0) {
+        return signal;
+    }
+    double sum = 0.0;
+    for (double price : prices) {
+        sum += price;
+    }
+    const double mean = sum / static_cast<double>(prices.size());
+    if (last_price < mean * (1.0 - offset_pct)) {
+        signal = Signal{true, "BUY", last_price * (1.0 - offset_pct), order_qty};
+    } else if (last_price > mean * (1.0 + offset_pct) && position_btc > 1e-12) {
+        signal = Signal{true, "SELL", last_price * (1.0 + offset_pct), order_qty};
+    }
+    return signal;
+}
+
+}  // namespace
+
+int main(int argc, char** argv) {
+    Arguments args;
+    std::string error;
+    if (parse_arguments(argc, argv, args, error) == false) {
+        if (error.empty() == false) {
+            std::cerr << error << "\n";
+            return 2;
+        }
+        return 0;
+    }
+
+    const auto config = meridian::Config::load(args.config_path, error);
+    if (error.empty() == false) {
+        std::cerr << "config error: " << error << "\n";
+        return 2;
+    }
+
+    if (config.is_live()) {
+        if (args.live_flag == false) {
+            std::cerr << "live mode requires the --live flag\n";
+            return 2;
+        }
+        if (args.live_confirmation != "I UNDERSTAND LIVE TRADING RISKS REAL CAPITAL") {
+            std::cerr << "live mode requires --confirm-live-trading with the exact phrase\n";
+            return 2;
+        }
+        std::cerr << "live gateway is intentionally not enabled in this build; "
+                     "meridian cannot place real orders\n";
+        return 2;
+    }
+
+    std::error_code path_ec;
+    if (std::filesystem::exists(config.data_path, path_ec) == false || path_ec) {
+        std::cerr << "input data file not found: " << config.data_path << "\n";
+        return 2;
+    }
+
+    meridian::SimulatedExchange exchange(config.starting_cash_usdt);
+    meridian::RiskEngine risk(config.risk);
+    meridian::AuditLog audit(config.audit_path);
+    meridian::Storage storage(config.db_path);
+    if (storage.open(error) == false || storage.init_schema(error) == false ||
+        storage.health(error) == false) {
+        std::cerr << "storage error: " << error << "\n";
+        return 2;
+    }
+    if (audit.chain_error()) {
+        std::cerr << "audit error: " << audit.last_error() << "\n";
+        return 3;
+    }
+
+    meridian::OrderManager orders(exchange, risk, audit, storage);
+    meridian::Reconciler reconciler;
+    audit.set_clock(system_ms());
+    audit.append("run_started", Json{{"mode", config.mode},
+                                     {"symbol", config.symbol},
+                                     {"config", args.config_path},
+                                     {"root", config.root.string()}});
+
+    if (std::filesystem::exists(config.kill_switch_path)) {
+        risk.set_halted(true);
+        audit.append("trading_halted", Json{{"reason", "kill switch armed at start"}});
+    }
+
+    lowlatency::SpscRingBuffer<lowlatency::TradeEvent, 65536> ring;
+    lowlatency::CsvTradeSource source(config.data_path,
+                                      static_cast<std::size_t>(config.max_events));
+    std::atomic<bool> done{false};
+    std::atomic<bool> stop{false};
+    lowlatency::CsvTradeSource::ParseResult parse_result;
+
+    std::thread producer([&]() {
+        parse_result = source.produce(ring, stop);
+        done.store(true, std::memory_order_release);
+    });
+
+    lowlatency::LatencyRecorder latency;
+    latency.reserve(static_cast<std::size_t>(
+        config.max_events > 0 ? config.max_events : 100000));
+
+    std::deque<double> prices;
+    std::uint64_t events = 0;
+    std::uint64_t signal_counter = 0;
+    std::uint64_t accepted_orders = 0;
+    std::uint64_t risk_rejected = 0;
+    std::int64_t last_ts_ms = 0;
+    double last_price = 0.0;
+    std::int64_t current_day = -1;
+    bool runtime_failed = false;
+    std::string runtime_error;
+
+    while (true) {
+        lowlatency::TradeEvent event;
+        if (ring.try_pop(event)) {
+            const auto t0 = std::chrono::steady_clock::now();
+            last_price = event.price;
+            last_ts_ms = event.timestamp_ms;
+            audit.set_clock(last_ts_ms);
+            orders.set_clock(last_ts_ms);
+
+            const std::int64_t day = trading_day(last_ts_ms);
+            if (current_day < 0) {
+                current_day = day;
+            } else if (day != current_day) {
+                current_day = day;
+                orders.reset_daily_pnl();
+            }
+
+            exchange.on_market_price(last_price, last_ts_ms);
+            orders.apply_updates(exchange.poll_updates());
+            prices.push_back(last_price);
+            if (prices.size() > 240) {
+                prices.pop_front();
+            }
+
+            if (events % 100 == 0 && std::filesystem::exists(config.kill_switch_path) &&
+                risk.halted() == false) {
+                risk.set_halted(true);
+                audit.append("trading_halted", Json{{"reason", "kill switch file"}});
+            }
+            if (events % 1000 == 0) {
+                if (audit.write_failed() || audit.chain_error()) {
+                    runtime_failed = true;
+                    runtime_error = "audit failure: " + audit.last_error();
+                    risk.set_halted(true);
+                    break;
+                }
+                if (storage.health(runtime_error) == false) {
+                    runtime_failed = true;
+                    runtime_error = "storage failure: " + runtime_error;
+                    risk.set_halted(true);
+                    break;
+                }
+                reconciler.reconcile(orders, exchange, risk, audit);
+            }
+
+            if (static_cast<int>(events) % config.signal_every_events == 0) {
+                const Signal signal = make_signal(prices, last_price, orders.position_btc(),
+                                                  config.order_qty, config.limit_offset_pct);
+                if (signal.should_trade) {
+                    meridian::OrderRequest request;
+                    request.client_order_id = "CLI-" + std::to_string(++signal_counter);
+                    request.symbol = config.symbol;
+                    request.side = signal.side;
+                    request.type = "LIMIT";
+                    request.price = signal.price;
+                    request.qty = signal.qty;
+                    request.created_ms = last_ts_ms;
+                    const bool accepted = orders.submit(request, error);
+                    if (accepted) {
+                        ++accepted_orders;
+                    } else {
+                        ++risk_rejected;
+                    }
+                    audit.append(accepted ? "signal_accepted" : "signal_rejected",
+                                 Json{{"side", signal.side},
+                                      {"price", signal.price},
+                                      {"reason", accepted ? "" : error}});
+                }
+            }
+
+            const auto t1 = std::chrono::steady_clock::now();
+            latency.record(static_cast<std::uint64_t>(
+                std::chrono::duration_cast<std::chrono::nanoseconds>(t1 - t0).count()));
+            ++events;
+            continue;
+        }
+        if (done.load(std::memory_order_acquire) && ring.empty()) {
+            break;
+        }
+        std::this_thread::yield();
+    }
+
+    stop.store(true, std::memory_order_release);
+    producer.join();
+    if (runtime_failed == false) {
+        orders.apply_updates(exchange.poll_updates());
+        reconciler.reconcile(orders, exchange, risk, audit);
+        audit.set_clock(last_ts_ms > 0 ? last_ts_ms : system_ms());
+        audit.append("run_finished", Json{{"events", events},
+                                          {"orders", accepted_orders},
+                                          {"halted", risk.halted()},
+                                          {"runtime_failed", false}});
+    } else {
+        audit.append("run_failed", Json{{"reason", runtime_error}});
+    }
+
+    const auto stats = latency.stats();
+    const double ending_cash = [&]() {
+        for (const meridian::Balance& balance : exchange.balances()) {
+            if (balance.asset == "USDT") {
+                return balance.free;
+            }
+        }
+        return config.starting_cash_usdt;
+    }();
+
+    Json metrics;
+    metrics["schema_version"] = 2;
+    metrics["generated_ms"] = system_ms();
+    metrics["mode"] = config.mode;
+    metrics["symbol"] = config.symbol;
+    metrics["events_processed"] = events;
+    metrics["malformed_rows"] = parse_result.malformed_rows;
+    metrics["signals_generated"] = signal_counter;
+    metrics["orders_submitted"] = accepted_orders;
+    metrics["risk_rejected"] = risk_rejected;
+    metrics["fills_this_run"] = orders.fills_this_run();
+    metrics["latency_ns"] = Json{{"median", stats.median_ns}, {"p99", stats.p99_ns}};
+    metrics["position_btc"] = orders.position_btc();
+    metrics["realized_pnl_usdt"] = orders.realized_pnl_usdt();
+    metrics["unrealized_pnl_usdt"] = orders.unrealized_pnl_usdt(last_price);
+    metrics["total_pnl_usdt"] = orders.realized_pnl_usdt() +
+                                orders.unrealized_pnl_usdt(last_price);
+    metrics["starting_cash_usdt"] = config.starting_cash_usdt;
+    metrics["ending_cash_usdt"] = ending_cash;
+    metrics["last_price"] = last_price;
+    metrics["last_event_ms"] = last_ts_ms;
+    metrics["trading_halted"] = risk.halted();
+    metrics["runtime_error"] = runtime_error;
+
+    std::string audit_error;
+    metrics["audit_valid"] = runtime_failed ? false : audit.verify(audit_error);
+    metrics["audit_error"] = audit_error;
+
+    Json latency_json = Json::array();
+    const auto& samples = latency.samples();
+    const std::size_t stride = std::max<std::size_t>(1, samples.size() / 500);
+    for (std::size_t i = 0; i < samples.size(); i += stride) {
+        latency_json.push_back(samples[i]);
+    }
+
+    const std::filesystem::path dashboard(config.dashboard_dir);
+    bool write_ok = true;
+    write_ok &= write_json_atomic(dashboard / "metrics.json", metrics, error);
+    if (write_ok == false) std::cerr << "dashboard write error: " << error << "\n";
+    write_ok &= write_json_atomic(dashboard / "orders.json", storage.orders(), error);
+    write_ok &= write_json_atomic(dashboard / "fills.json", storage.fills(), error);
+    write_ok &= write_json_atomic(dashboard / "audit.json", audit.entries(), error);
+    write_ok &= write_json_atomic(dashboard / "latency.json", latency_json, error);
+    write_ok &= write_json_atomic(config.root / "results" / "meridian_summary.json", metrics, error);
+
+    std::ostringstream summary;
+    summary << std::fixed << std::setprecision(2);
+    summary << "events_processed: " << events << "\n"
+            << "malformed_rows: " << parse_result.malformed_rows << "\n"
+            << "signals_generated: " << signal_counter << "\n"
+            << "orders_submitted: " << accepted_orders << "\n"
+            << "risk_rejected: " << risk_rejected << "\n"
+            << "fills: " << orders.fills_this_run() << "\n"
+            << "latency_median_ns: " << stats.median_ns << "\n"
+            << "latency_p99_ns: " << stats.p99_ns << "\n"
+            << "position_btc: " << orders.position_btc() << "\n"
+            << "total_pnl_usdt: " << metrics["total_pnl_usdt"].get<double>() << "\n"
+            << "trading_halted: " << (risk.halted() ? "true" : "false") << "\n"
+            << "audit_valid: " << (metrics["audit_valid"].get<bool>() ? "true" : "false") << "\n";
+    std::cout << summary.str();
+
+    if (runtime_failed || write_ok == false || metrics["audit_valid"].get<bool>() == false) {
+        if (runtime_error.empty() == false) {
+            std::cerr << runtime_error << "\n";
+        }
+        return 3;
+    }
+    return 0;
+}

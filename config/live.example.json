@@ -1,0 +1,27 @@
+{
+  "mode": "live",
+  "symbol": "BTCUSDT",
+  "data_path": "data/btcusdt_2026-12-05_30m.csv",
+  "db_path": "results/meridian_live.db",
+  "audit_path": "results/audit_live.jsonl",
+  "dashboard_dir": "web/public",
+  "starting_cash_usdt": 10000.0,
+  "order_qty": 0.001,
+  "limit_offset_pct": 0.0002,
+  "max_events": 0,
+  "signal_every_events": 200,
+  "risk": {
+    "max_order_notional_usdt": 500.0,
+    "max_position_btc": 0.05,
+    "max_daily_loss_usdt": 200.0,
+    "max_orders_per_minute": 30,
+    "max_price_deviation_pct": 0.02
+  },
+  "kill_switch_path": "results/meridian_live.KILL_SWITCH",
+  "exchange_base_url": "https://api.binance.com",
+  "testnet": false,
+  "feed_staleness_ms": 30000,
+  "heartbeat_path": "results/heartbeat_live.json",
+  "secrets_source": "env",
+  "compliance_config_path": "config/compliance.example.yaml"
+}
