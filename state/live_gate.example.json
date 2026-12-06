@@ -1,0 +1,11 @@
+{
+  "testnet_passed": false,
+  "keys_restricted": false,
+  "kill_switch_tested": false,
+  "audit_valid": false,
+  "deployment_hardened": false,
+  "capital_cap_set": false,
+  "legal_reviewed": false,
+  "live_authorized": false,
+  "jurisdiction": "SG"
+}

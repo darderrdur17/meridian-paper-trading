@@ -14,5 +14,5 @@ results/
 *.sqlite
 KILL_SWITCH
 *.KILL_SWITCH
-state/
+state/*
 !state/live_gate.example.json
