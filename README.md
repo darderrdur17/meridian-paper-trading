@@ -64,6 +64,8 @@ For a raw run without cleaning previous state:
 ./build/meridian --config config/meridian.json
 ```
 
+A raw run reuses existing state in `results/meridian.db`. If a previous run left orders behind, duplicate client order ids are suppressed (as `duplicate_suppressed` audit events) and the run can finish with few or 0 fills while still reporting `audit_valid`. The daemon prints a warning at startup when it detects existing orders; use `scripts/run_paper.sh` for clean runs.
+
 The daemon reads `config/meridian.json`, replays `data/btcusdt_2026-12-05_30m.csv`, and writes dashboard JSON into `web/public/`. A run summary is written to `results/meridian_summary.json`.
 
 Control commands:
@@ -74,7 +76,7 @@ Control commands:
 ./build/meridianctl resume
 ```
 
-`meridianctl` finds `config/meridian.json` by walking up from the current directory, or accepts `--config path`. The kill switch path is resolved to an absolute path from the config, so an emergency stop works from any working directory. The daemon checks it every 100 events. `resume` clears it; restart the daemon to trade again.
+`meridianctl` finds `config/meridian.json` by walking up from the current directory (so it works from any directory inside the project), or accepts `--config path`; from outside the project tree, pass the path explicitly. Once the config is found, the kill switch path is resolved to an absolute path from the config, so an emergency stop works from any working directory. The daemon checks it every 100 events. `resume` clears it; restart the daemon to trade again.
 
 ## Dashboard
 

@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <cctype>
 #include <chrono>
 #include <cmath>
 #include <cstdint>
@@ -51,7 +52,13 @@ bool parse_args(int argc, char** argv, Args& args, std::string& error) {
         } else if (flag == "--confirm-live-trading" && i + 1 < argc) {
             args.confirmation = argv[++i];
         } else if (flag == "--max-events" && i + 1 < argc) {
-            args.max_events = std::stoi(argv[++i]);
+            const char* value = argv[++i];
+            try {
+                args.max_events = std::stoi(value);
+            } catch (const std::exception&) {
+                error = std::string("invalid --max-events value: ") + value;
+                return false;
+            }
         } else if (flag == "--help") {
             std::cout << "usage: meridian_live_app --config path --live --confirm-live-trading phrase [--max-events n]\n";
             return false;
@@ -95,6 +102,14 @@ std::string host_from_url(const std::string& url) {
     const std::string rest = url.substr(scheme.size());
     const std::size_t slash = rest.find('/');
     return slash == std::string::npos ? rest : rest.substr(0, slash);
+}
+
+std::string feed_ws_url(const meridian::Config& config) {
+    const char* host = config.testnet ? "stream.testnet.binance.vision" : "stream.binance.com";
+    std::string symbol = config.symbol;
+    std::transform(symbol.begin(), symbol.end(), symbol.begin(),
+                   [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+    return std::string{"wss://"} + host + "/ws/" + symbol + "@aggTrade";
 }
 
 bool should_trade(const std::deque<double>& prices, double last, double position,
@@ -189,8 +204,7 @@ int main(int argc, char** argv) {
     auto http = std::make_shared<meridian::net::OpenSslHttpTransport>(hosts);
     auto ws = std::make_shared<meridian::net::OpenSslWsTransport>(hosts);
     meridian::BinanceSpotExchange exchange(config.exchange_base_url, secrets, http, ws, system_ms);
-    meridian::BinanceMarketData feed("wss://stream.testnet.binance.vision/ws/btcusdt@aggTrade",
-                                     ws, config.feed_staleness_ms, system_ms);
+    meridian::BinanceMarketData feed(feed_ws_url(config), ws, config.feed_staleness_ms, system_ms);
     meridian::RiskEngine risk(config.risk);
     meridian::AuditLog audit(config.audit_path);
     meridian::Storage storage(config.db_path);

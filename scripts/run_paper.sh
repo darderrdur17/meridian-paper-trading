@@ -10,6 +10,8 @@ if [[ ! -x build/meridian ]]; then
 fi
 
 rm -f results/meridian.db \
+      results/meridian.db-wal \
+      results/meridian.db-shm \
       results/audit.jsonl \
       results/audit.jsonl.head \
       results/KILL_SWITCH \

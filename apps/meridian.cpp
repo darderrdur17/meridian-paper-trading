@@ -166,6 +166,11 @@ int main(int argc, char** argv) {
         return 2;
     }
 
+    if (args.live_flag) {
+        std::cerr << "warning: --live ignored; config mode is paper and this build "
+                     "cannot place real orders\n";
+    }
+
     std::error_code path_ec;
     if (std::filesystem::exists(config.data_path, path_ec) == false || path_ec) {
         std::cerr << "input data file not found: " << config.data_path << "\n";
@@ -180,6 +185,15 @@ int main(int argc, char** argv) {
         storage.health(error) == false) {
         std::cerr << "storage error: " << error << "\n";
         return 2;
+    }
+
+    const std::vector<std::string> existing_ids = storage.client_ids();
+    if (existing_ids.empty() == false) {
+        std::cerr << "warning: " << existing_ids.size()
+                  << " order(s) from a previous run already exist in " << config.db_path
+                  << "; duplicate client order ids will be suppressed (see duplicate_suppressed"
+                  << " events in the audit log) and this run may produce 0 fills."
+                  << " Use scripts/run_paper.sh for a clean run.\n";
     }
     if (audit.chain_error()) {
         std::cerr << "audit error: " << audit.last_error() << "\n";

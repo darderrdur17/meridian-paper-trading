@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 interface Metrics {
   schema_version: number;
@@ -115,7 +115,7 @@ function formatTime(ms: number | undefined): string {
   if (ms === undefined || !Number.isFinite(ms)) {
     return '-';
   }
-  return new Date(ms).toISOString().replace('T', ' ').slice(0, 23);
+  return `${new Date(ms).toISOString().replace('T', ' ').slice(0, 23)} UTC`;
 }
 
 function percentile(values: number[], q: number): number {
@@ -157,6 +157,7 @@ function LatencyChart({ samples }: { samples: number[] }) {
         <span><i className="swatch guide-swatch" /> sample p50 {p50.toFixed(0)} ns</span>
         <span><i className="swatch warn-swatch" /> sample p99 {p99.toFixed(0)} ns</span>
         <span className="hint">Outliers above {max.toFixed(0)} ns are clipped for readability.</span>
+        <span className="hint">Chart percentiles are computed from latency.json samples and can differ slightly from the tiles above, which use metrics.json.</span>
       </div>
     </div>
   );
@@ -178,11 +179,13 @@ function App() {
   const [updatedAt, setUpdatedAt] = useState(0);
   const [auditLimit, setAuditLimit] = useState(12);
   const [auditFilter, setAuditFilter] = useState('');
+  const [tableLimit, setTableLimit] = useState(50);
+  const dataRef = useRef<DashboardData>(emptyData);
 
   const refresh = useCallback(async () => {
     const names = ['metrics.json', 'orders.json', 'fills.json', 'audit.json', 'latency.json'];
     const results = await Promise.allSettled(names.map((name) => fetchJson<unknown>(name)));
-    const next = { ...emptyData };
+    const next = { ...dataRef.current };
     const nextErrors: string[] = [];
     results.forEach((result, index) => {
       if (result.status === 'rejected') {
@@ -205,6 +208,7 @@ function App() {
         nextErrors.push(`${names[index]} must contain an array`);
       }
     });
+    dataRef.current = next;
     setData(next);
     setErrors(nextErrors);
     setLoading(false);
@@ -219,6 +223,8 @@ function App() {
 
   const m = data.metrics;
   const status = errors.length > 0 ? 'degraded' : m?.trading_halted ? 'halted' : 'running';
+  const ordersShown = tableLimit > 0 ? data.orders.slice(0, tableLimit) : data.orders;
+  const fillsShown = tableLimit > 0 ? data.fills.slice(0, tableLimit) : data.fills;
   const auditFiltered = useMemo(() => {
     const needle = auditFilter.trim().toLowerCase();
     let rows = [...data.audit].reverse();
@@ -285,12 +291,25 @@ function App() {
 
       <div className="columns">
         <section className="panel">
-          <h2>Orders</h2>
+          <div className="panel-head">
+            <h2>Orders</h2>
+            <div className="controls">
+              <select
+                value={tableLimit}
+                onChange={(event) => setTableLimit(Number(event.target.value))}
+                aria-label="Order rows to show"
+              >
+                <option value={12}>Last 12</option>
+                <option value={50}>Last 50</option>
+                <option value={0}>All</option>
+              </select>
+            </div>
+          </div>
           <div className="table-wrap">
             <table>
               <thead><tr><th>Id</th><th>Side</th><th>Status</th><th>Price</th><th>Qty</th></tr></thead>
               <tbody>
-                {data.orders.map((order) => (
+                {ordersShown.map((order) => (
                   <tr key={order.client_id}>
                     <td>{order.client_id}</td>
                     <td>{order.side}</td>
@@ -306,12 +325,25 @@ function App() {
         </section>
 
         <section className="panel">
-          <h2>Fills</h2>
+          <div className="panel-head">
+            <h2>Fills</h2>
+            <div className="controls">
+              <select
+                value={tableLimit}
+                onChange={(event) => setTableLimit(Number(event.target.value))}
+                aria-label="Fill rows to show"
+              >
+                <option value={12}>Last 12</option>
+                <option value={50}>Last 50</option>
+                <option value={0}>All</option>
+              </select>
+            </div>
+          </div>
           <div className="table-wrap">
             <table>
               <thead><tr><th>Time</th><th>Order</th><th>Side</th><th>Price</th><th>Qty</th></tr></thead>
               <tbody>
-                {data.fills.map((fill, index) => (
+                {fillsShown.map((fill, index) => (
                   <tr key={`${fill.client_id}-${index}`}>
                     <td>{formatTime(fill.ts_ms)}</td>
                     <td>{fill.client_id}</td>
