@@ -1,28 +1,28 @@
 {
   "audit_error": "",
   "audit_valid": true,
-  "ending_cash_usdt": 9955.870639087996,
-  "events_processed": 50747,
-  "fills_this_run": 97,
-  "generated_ms": 1796542177161,
-  "last_event_ms": 1796460496215,
-  "last_price": 45234.93,
+  "ending_cash_usdt": 9515.868502496009,
+  "events_processed": 928786,
+  "fills_this_run": 2376,
+  "generated_ms": 1796606194443,
+  "last_event_ms": 1796554864217,
+  "last_price": 45060.12,
   "latency_ns": {
-    "median": 166,
-    "p99": 1167
+    "median": 6708,
+    "p99": 14792
   },
   "malformed_rows": 0,
   "mode": "paper",
-  "orders_submitted": 111,
-  "position_btc": 0.001,
-  "realized_pnl_usdt": 1.1292555539998868,
-  "risk_rejected": 0,
+  "orders_submitted": 2403,
+  "position_btc": 0.012000000000000004,
+  "realized_pnl_usdt": 54.62025503897735,
+  "risk_rejected": 53,
   "runtime_error": "",
   "schema_version": 2,
-  "signals_generated": 111,
+  "signals_generated": 2456,
   "starting_cash_usdt": 10000.0,
   "symbol": "BTCUSDT",
-  "total_pnl_usdt": 1.1055690879998876,
+  "total_pnl_usdt": 56.58994249600569,
   "trading_halted": false,
-  "unrealized_pnl_usdt": -0.023686465999999202
+  "unrealized_pnl_usdt": 1.9696874570283405
 }
