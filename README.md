@@ -90,6 +90,10 @@ Open the Vite URL shown in the terminal. The panel refreshes every 2 seconds, sh
 
 The repository also includes a sanitised demo dataset under `web/public` and screenshots under `docs/assets`.
 
+### Automated data refresh
+
+`scripts/publish_dashboard.sh [dataset.csv]` replays a capture dataset, rewrites the dashboard JSON in `web/public`, sanitises private paths, and commits and pushes the result so GitHub Pages redeploys. Without an argument it uses the prior UTC day's verified full capture and refuses to publish unless the capture manifest is clean (`0` malformed rows, duplicate ids and missing ids) and the replay's audit chain verifies. `scripts/run_paper.sh [dataset.csv]` accepts the same optional dataset argument for clean local runs.
+
 ![Orders and fills](docs/assets/orders-fills.png)
 
 ## Configuration

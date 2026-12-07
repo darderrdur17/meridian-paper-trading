@@ -16,3 +16,4 @@ KILL_SWITCH
 *.KILL_SWITCH
 state/*
 !state/live_gate.example.json
+config/run_config.json
