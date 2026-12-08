@@ -187,3 +187,20 @@ The production strategy was replayed over four real datasets at the production o
 4. The live adapter is currently spot only, so this is a measured counterfactual rather than a live result.
 
 **Conclusion.** Realised PnL becomes positive by changing venue to a 2 bps maker fee, not by tuning the signal. The strategy's edge is real but thinner than the spot fee, so the venue decision dominates every parameter in the strategy.
+
+## All-time validation (9 years, daily bars)
+
+Full Binance history pulled from the public market data endpoint: 3,401 daily bars per symbol, 2017-08-17 to 2026-12-08. Files `data/btcusdt_1d.csv` and `data/ethusdt_1d.csv`.
+
+The Stage 1 trend follower was re-run unchanged over 10 walk-forward folds at 7.5 bps per side:
+
+| Instrument | Strategy | Buy and hold | Positive folds |
+|---|---|---|---|
+| BTCUSDT | **+1702.34%** | +543.38% | 56% (5/9) |
+| ETHUSDT | +211.18% | +216.50% | 33% (3/9) |
+
+**Interpretation.** Over nine years the BTC trend follower returned roughly three times buy-and-hold, but almost all of that advantage comes from avoiding drawdowns rather than from outperforming rallies. In the fold where buy-and-hold made +461.76% the strategy made only +306.65%, and in the fold where buy-and-hold lost 46.44% the strategy made +86.86%. That is the signature of a defensive trend filter, not of alpha generation.
+
+On ETH the strategy is indistinguishable from holding (+211% vs +217%), with only three of nine folds positive. The same conclusion as Stage 1 holds at nine-year scale: the edge is regime-specific and does not generalise across instruments.
+
+The 56% fold hit rate remains below the 60% consistency gate even with nine years of data, so Stage 1's gate verdict is unchanged. What the all-time run does establish is that the result is not an artifact of a short sample.
