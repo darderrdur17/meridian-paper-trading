@@ -7,12 +7,14 @@
 #include <cmath>
 #include <cstdint>
 #include <fstream>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <thread>
 #include <utility>
 
 #include <lowlatency/CsvTradeSource.hpp>
+#include <lowlatency/L2DepthSource.hpp>
 #include <lowlatency/LatencyRecorder.hpp>
 #include <lowlatency/LiquidityModel.hpp>
 #include <lowlatency/MarketMakingStrategy.hpp>
@@ -97,7 +99,18 @@ ReplayResult ReplayRunner::run_with_capacity(StrategyT& strategy) {
     model_cfg.seed = cfg_.seed;
     model_cfg.levels_per_side = cfg_.book_levels;
     LiquidityModel model(model_cfg);
-    model.initialize(book, to_ticks(reference.price), to_scaled_size(reference.qty));
+    std::optional<L2DepthSource> depth;
+    if (!cfg_.l2_depth_path.empty()) {
+        L2DepthSource loaded(cfg_.l2_depth_path);
+        if (!loaded.load() || loaded.updates().empty()) {
+            result.exit_code = 1;
+            return result;
+        }
+        depth.emplace(std::move(loaded));
+        depth->apply_up_to(book, reference.timestamp_ms);
+    } else {
+        model.initialize(book, to_ticks(reference.price), to_scaled_size(reference.qty));
+    }
 
     CsvTradeSource source(cfg_.input_path, cfg_.max_events);
     std::atomic<bool> done{false};
@@ -114,7 +127,7 @@ ReplayResult ReplayRunner::run_with_capacity(StrategyT& strategy) {
     const std::size_t expected = cfg_.max_events > 0 ? cfg_.max_events
                                                     : std::max<std::size_t>(1, count_rows(cfg_.input_path));
     recorder.reserve(expected);
-    MatchingEngine<StrategyT> engine(book, model, strategy);
+    MatchingEngine<StrategyT> engine(book, model, strategy, !depth.has_value());
 
     const std::size_t stride = cfg_.snapshot_count == 0
         ? std::max<std::size_t>(1, (expected + 999) / 1000)
@@ -154,6 +167,9 @@ ReplayResult ReplayRunner::run_with_capacity(StrategyT& strategy) {
                 have_timestamp = true;
             }
 
+            if (depth) {
+                depth->apply_up_to(book, event.timestamp_ms);
+            }
             const auto t0 = std::chrono::steady_clock::now();
             engine.apply(event);
             const auto t1 = std::chrono::steady_clock::now();

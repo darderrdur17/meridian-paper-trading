@@ -24,6 +24,7 @@ struct Options {
     std::size_t book_levels = 10;
     std::size_t ring_capacity = 65536;
     std::string strategy = "none";
+    std::string l2_depth_path;
     std::string output;
     std::string snapshots_output;
     int sample_seconds = 0;
@@ -48,11 +49,15 @@ void print_help() {
     std::cout << "  --ring-capacity <N>            SPSC capacity, rounded up to a supported size\n";
     std::cout << "  --output <path>                Metrics JSON\n";
     std::cout << "  --snapshots-output <path>      Snapshots JSON\n";
-    std::cout << "  --sample-seconds <N>           Profiling repeat window\n\n";
+    std::cout << "  --sample-seconds <N>           Profiling repeat window\n";
+    std::cout << "  --l2-depth <path>              Real L2 depth CSV, timestamp_ms,B|A,price,size\n\n";
     std::cout << "Market-making flags:\n";
     std::cout << "  --mm-alpha <X> --mm-gamma <X> --mm-half-spread-ticks <X>\n";
     std::cout << "  --mm-inventory-skew-ticks <X> --mm-max-inventory <X> --mm-fee-bps <X>\n";
+    std::cout << "  --mm-taker-fee-bps <X>         Taker rate for aggressive strategies\n";
     std::cout << "  --mm-kappa <X> --mm-time-horizon <X> --mm-sigma-window <X>\n";
+    std::cout << "  --mm-max-half-spread-ticks <X> Half-spread cap in ticks\n";
+    std::cout << "  --mm-fair-value-source <l2-microprice|l2-mid|trade-ewma>\n";
     std::cout << "  --mm-ofi-weight <X> --mm-ofi-window <X>\n";
     std::cout << "  --mm-vol-weight <X> --mm-vol-multiplier <X>\n";
     std::cout << "  --mm-markout-events <N> --mm-markout-threshold-ticks <X>\n";
@@ -96,6 +101,13 @@ bool parse_bool(std::string_view text, bool& out) {
     return false;
 }
 
+bool parse_fair_value_source(std::string_view text, FairValueSource& out) {
+    if (text == "l2-microprice") { out = FairValueSource::L2Microprice; return true; }
+    if (text == "l2-mid") { out = FairValueSource::L2Mid; return true; }
+    if (text == "trade-ewma") { out = FairValueSource::TradeEwma; return true; }
+    return false;
+}
+
 bool parse_args(int argc, char** argv, Options& o) {
     for (int i = 1; i < argc; ++i) {
         const std::string_view flag(argv[i]);
@@ -110,7 +122,8 @@ bool parse_args(int argc, char** argv, Options& o) {
         else if (flag == "--strategy") {
             if (value != "none" && value != "momentum" && value != "market-maker") return false;
             o.strategy = std::string(value);
-        } else if (flag == "--output") o.output = std::string(value);
+        } else if (flag == "--l2-depth") o.l2_depth_path = std::string(value);
+        else if (flag == "--output") o.output = std::string(value);
         else if (flag == "--snapshots-output") o.snapshots_output = std::string(value);
         else if (flag == "--sample-seconds") { if (!parse_number(value, o.sample_seconds)) return false; }
         else if (flag == "--mm-alpha") { if (!parse_double(value, o.mm.alpha)) return false; }
@@ -119,7 +132,14 @@ bool parse_args(int argc, char** argv, Options& o) {
         else if (flag == "--mm-inventory-skew-ticks") { if (!parse_double(value, o.mm.inventory_skew_ticks)) return false; }
         else if (flag == "--mm-max-inventory") { if (!parse_double(value, o.mm.max_inventory)) return false; }
         else if (flag == "--mm-fee-bps") { if (!parse_double(value, o.mm.fee_bps)) return false; }
+        else if (flag == "--mm-taker-fee-bps") { if (!parse_double(value, o.mm.taker_fee_bps)) return false; }
         else if (flag == "--mm-kappa") { if (!parse_double(value, o.mm.kappa)) return false; }
+        else if (flag == "--mm-max-half-spread-ticks") {
+            if (!parse_double(value, o.mm.max_half_spread_ticks)) return false;
+        }
+        else if (flag == "--mm-fair-value-source") {
+            if (!parse_fair_value_source(value, o.mm.fair_value_source)) return false;
+        }
         else if (flag == "--mm-time-horizon") { if (!parse_double(value, o.mm.time_horizon)) return false; }
         else if (flag == "--mm-sigma-window") { if (!parse_double(value, o.mm.sigma_window)) return false; }
         else if (flag == "--mm-ofi-weight") { if (!parse_double(value, o.mm.ofi_weight)) return false; }
@@ -147,7 +167,10 @@ void print_summary(const RunMetrics& m, const StrategyMetrics& s) {
     std::cout << "latency_p99_ns: " << m.latency.p99_ns << "\n";
     std::cout << "strategy: " << m.strategy_name << "\n";
     std::cout << "strategy_fills: " << s.fills << "\n";
-    std::cout << "strategy_net_pnl: " << std::setprecision(4) << s.net_pnl << "\n";
+    std::cout << "strategy_maker_fees: " << std::setprecision(4) << s.maker_fees << "\n";
+    std::cout << "strategy_taker_fees: " << s.taker_fees << "\n";
+    std::cout << "quote_saturation_events: " << s.quote_saturation_events << "\n";
+    std::cout << "strategy_net_pnl: " << s.net_pnl << "\n";
     std::cout << "strategy_halted: " << (s.halted ? "true" : "false") << "\n";
     std::cout << std::defaultfloat;
 }
@@ -176,6 +199,7 @@ int main(int argc, char** argv) {
     cfg.sample_seconds = o.sample_seconds;
     cfg.strategy = o.strategy;
     cfg.mm_config = o.mm;
+    cfg.l2_depth_path = o.l2_depth_path;
     cfg.metrics_output = o.output;
     cfg.snapshots_output = o.snapshots_output.empty() && !o.output.empty()
         ? (std::filesystem::path(o.output).parent_path() / "book_snapshots.json").string()

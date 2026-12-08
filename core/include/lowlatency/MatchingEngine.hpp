@@ -12,11 +12,14 @@ template <StrategyHook StrategyT = NullStrategy>
 class MatchingEngine {
 public:
     MatchingEngine(OrderBook& book, const LiquidityModel& model,
-                   StrategyT strategy = StrategyT{})
-        : book_(book), model_(model), strategy_(std::move(strategy)) {}
+                   StrategyT strategy = StrategyT{}, bool model_enabled = true)
+        : book_(book), model_(model), strategy_(std::move(strategy)),
+          model_enabled_(model_enabled) {}
 
     void apply(const TradeEvent& event) {
-        model_.on_trade(book_, event);
+        if (model_enabled_) {
+            model_.on_trade(book_, event);
+        }
         strategy_.on_trade(event, book_);
     }
 
@@ -27,6 +30,7 @@ private:
     OrderBook& book_;
     const LiquidityModel& model_;
     StrategyT strategy_;
+    bool model_enabled_ = true;
 };
 
 }  // namespace lowlatency

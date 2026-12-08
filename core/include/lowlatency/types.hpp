@@ -14,6 +14,12 @@ namespace lowlatency {
 
 enum class Side : std::uint8_t { Buy = 0, Sell = 1 };
 
+enum class FairValueSource : std::uint8_t {
+    L2Microprice = 0,
+    L2Mid = 1,
+    TradeEwma = 2
+};
+
 // Decoded row from the Binance trade CSV.
 struct TradeEvent {
     std::uint64_t trade_id = 0;
@@ -78,6 +84,8 @@ struct StrategyMetrics {
     std::uint64_t sell_fills = 0;
     double gross_pnl = 0.0;
     double fees = 0.0;
+    double maker_fees = 0.0;
+    double taker_fees = 0.0;
     double net_pnl = 0.0;
     double final_inventory = 0.0;
     double max_abs_inventory = 0.0;
@@ -90,6 +98,7 @@ struct StrategyMetrics {
     double final_sigma = 0.0;
     double final_ofi = 0.0;
     double markout_avg = 0.0;
+    std::uint64_t quote_saturation_events = 0;
     bool halted = false;
 };
 
@@ -120,12 +129,18 @@ struct MarketMakingConfig {
     double half_spread_ticks = 1.0;
     double inventory_skew_ticks = 0.50;
     double max_inventory = 0.50;
+    // fee_bps is the passive/maker rate. The taker rate is exposed for
+    // aggressive strategies; current fills are all passive.
     double fee_bps = 0.50;
+    double taker_fee_bps = 1.00;
 
-    // Avellaneda-Stoikov parameters.
+    // Avellaneda-Stoikov parameters. kappa is calibrated so that the
+    // log1p(gamma/kappa)/gamma term is a few ticks at BTC-scale prices.
     double sigma_window = 50.0;
-    double kappa = 1.0;
+    double kappa = 50.0;
     double time_horizon = 1.0;
+    double max_half_spread_ticks = 25.0;
+    FairValueSource fair_value_source = FairValueSource::L2Microprice;
 
     // Queue position and order-flow imbalance.
     bool queue_position_enabled = true;

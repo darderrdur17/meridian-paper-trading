@@ -111,3 +111,18 @@ A version is accepted only if:
 3. Two identical CLI runs produce identical `events_processed`, `book_state_hash`, `strategy_net_pnl` and `strategy_fills`; timing counters may differ.
 4. A replay over the committed 100,000-row sample writes v2 JSON with a populated strategy block when `--strategy market-maker` is used.
 5. Repository-wide search finds no em dash.
+
+## 7. Corrected fill model and PnL honesty note
+
+A tape-based review found that the two maker fill comparisons were reversed. A resting bid was filled when an aggressive sell printed **above** it, and a resting ask when an aggressive buy printed **below** it. On real Binance row 0 this granted 0.97 USDT of impossible edge per BTC. All PnL and parameter rankings produced before this fix must be discarded.
+
+Changes made:
+
+- `MarketMakingStrategy` fills a bid only when `trade_ticks <= bid_quote_ticks_` and an ask only when `trade_ticks >= ask_quote_ticks_`. Four regression tests use real tape prices.
+- A-S calibration changed from `kappa = 1` (which produced a 0.95 USD half-spread and saturated the 100-tick clamp) to `kappa = 50` (about 2 ticks). `max_half_spread_ticks` is configurable and `quote_saturation_events` counts clamp events.
+- `fair_value_source` selects L2 microprice (default), L2 mid or trade EWMA. Microprice uses top-of-book sizes to weight the two prices.
+- `queue_ahead_at` sums every book level with priority over the quote rather than requiring an exact price match, and queue widening uses BTC units instead of raw scaled integers.
+- `fee_bps` is documented as the maker rate; `taker_fee_bps` is exposed and reported separately in JSON.
+- `ReplayConfig::l2_depth_path` and `--l2-depth` feed a real depth CSV into the replay, disabling seeded liquidity updates for that run.
+
+Honest result: on the committed 10,000-event sample, the corrected default strategy produces about -51 USDT net on 25 fills, with gross PnL negative and fees below 2 USDT. Disabling the drawdown halt gives about -62 USDT on 45 fills, so the loss is adverse selection rather than fee drag or the kill switch. No parameter set tested here is profitable out of sample. This is the baseline to improve from, not a claim of edge.

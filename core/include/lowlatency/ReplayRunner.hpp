@@ -22,6 +22,7 @@ struct ReplayConfig {
     int sample_seconds = 0;
     std::string strategy = "none";
     MarketMakingConfig mm_config;
+    std::string l2_depth_path;
 };
 
 struct ReplayResult {

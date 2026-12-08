@@ -53,7 +53,10 @@ MarketMakingStrategy run_custom(MarketMakingConfig cfg,
 }
 
 MarketMakingStrategy run_sequence(bool reversed_flow) {
-    MarketMakingStrategy strategy(test_config());
+    MarketMakingConfig cfg = test_config();
+    cfg.queue_position_enabled = false;
+    cfg.markout_threshold_ticks = 1000.0;
+    MarketMakingStrategy strategy(cfg);
     LiquidityConfig model_cfg;
     model_cfg.seed = 42;
     model_cfg.levels_per_side = 5;
@@ -62,10 +65,10 @@ MarketMakingStrategy run_sequence(bool reversed_flow) {
     model.initialize(book, 4200000, 100000000);
     MatchingEngine<MarketMakingStrategy> engine(book, model, strategy);
     const std::vector<TradeEvent> events = {
-        make_event(1, 42000.00, 0.10, false),
-        make_event(2, 42000.00, 0.10, true),
-        make_event(3, 42000.00, 0.10, false),
-        make_event(4, 42000.00, 0.10, true),
+        make_event(1, 42000.00, 0.10, true),
+        make_event(2, 42000.20, 0.10, false),
+        make_event(3, 41999.00, 0.10, true),
+        make_event(4, 41999.00, 0.10, true),
     };
     if (reversed_flow) {
         for (auto it = events.rbegin(); it != events.rend(); ++it) {
@@ -173,14 +176,115 @@ TEST(MarketMakingTest, VolatilityWidensQuotes) {
 
 TEST(MarketMakingTest, DrawdownLimitHaltsStrategy) {
     MarketMakingConfig cfg = test_config();
+    cfg.queue_position_enabled = false;
     cfg.drawdown_limit = 0.0001;
     const auto strategy = run_custom(cfg, {
-        make_event(1, 42000.00, 0.10, false),
-        make_event(2, 42000.00, 0.10, true),
-        make_event(3, 42000.00, 0.10, false),
-        make_event(4, 42000.00, 0.10, true),
+        make_event(1, 42000.00, 0.10, true),
+        make_event(2, 42000.20, 0.10, false),
+        make_event(3, 41999.00, 0.10, true),
+        make_event(4, 41999.00, 0.10, true),
     });
     EXPECT_TRUE(strategy.metrics().halted);
+}
+
+MarketMakingStrategy run_fill_case(double reference_price, double event_price,
+                                    bool buyer_maker, MarketMakingConfig cfg = {}) {
+    cfg.alpha = 0.005;
+    cfg.gamma = 0.0;
+    cfg.ofi_weight = 0.0;
+    cfg.vol_weight = 0.0;
+    cfg.queue_position_enabled = false;
+    cfg.max_inventory = 10.0;
+    cfg.half_spread_ticks = 1.0;
+    cfg.max_half_spread_ticks = 5.0;
+    cfg.fair_value_source = FairValueSource::TradeEwma;
+    MarketMakingStrategy strategy(cfg);
+    LiquidityConfig model_cfg;
+    model_cfg.seed = 42;
+    model_cfg.levels_per_side = 5;
+    const LiquidityModel model(model_cfg);
+    OrderBook book(5);
+    model.initialize(book, to_ticks(reference_price), to_scaled_size(0.01));
+    strategy.on_trade(make_event(1, reference_price, 0.001, true), book);
+    strategy.on_trade(make_event(2, event_price, 0.001, buyer_maker), book);
+    return strategy;
+}
+
+TEST(MarketMakingTest, AggressiveSellAboveBidDoesNotFill) {
+    // Real tape row 0: aggressive sell at 42283.58 must not hit a bid at 42282.61.
+    const auto strategy = run_fill_case(42283.60, 42283.595, true);
+    EXPECT_EQ(strategy.metrics().fills, 0U);
+}
+
+TEST(MarketMakingTest, AggressiveSellAtOrBelowBidFills) {
+    const auto strategy = run_fill_case(42283.60, 42283.56, true);
+    const auto m = strategy.metrics();
+    EXPECT_EQ(m.buy_fills, 1U);
+    EXPECT_EQ(m.sell_fills, 0U);
+}
+
+TEST(MarketMakingTest, AggressiveBuyBelowAskDoesNotFill) {
+    const auto strategy = run_fill_case(42283.60, 42283.603, false);
+    EXPECT_EQ(strategy.metrics().fills, 0U);
+}
+
+TEST(MarketMakingTest, AggressiveBuyAtOrAboveAskFills) {
+    const auto strategy = run_fill_case(42283.60, 42283.64, false);
+    const auto m = strategy.metrics();
+    EXPECT_EQ(m.sell_fills, 1U);
+    EXPECT_EQ(m.buy_fills, 0U);
+}
+
+TEST(MarketMakingTest, MakerFeeAppliedToPassiveFills) {
+    MarketMakingConfig cfg;
+    cfg.fee_bps = 1.0;
+    cfg.taker_fee_bps = 5.0;
+    const auto m = run_fill_case(42283.60, 42283.56, true, cfg).metrics();
+    ASSERT_EQ(m.fills, 1U);
+    EXPECT_GT(m.maker_fees, 0.0);
+    EXPECT_DOUBLE_EQ(m.taker_fees, 0.0);
+    EXPECT_DOUBLE_EQ(m.maker_fees, m.fees);
+}
+
+TEST(MarketMakingTest, L2MicropriceAnchorsFairValue) {
+    MarketMakingConfig cfg;
+    cfg.alpha = 1.0;
+    cfg.ofi_weight = 0.0;
+    cfg.gamma = 0.0;
+    cfg.vol_weight = 0.0;
+    cfg.fair_value_source = FairValueSource::L2Microprice;
+    OrderBook book(3);
+    book.set_bid(4228360, 300000000);
+    book.set_ask(4228362, 100000000);
+    book.canonicalize();
+    MarketMakingStrategy strategy(cfg);
+    strategy.on_trade(make_event(1, 42283.10, 0.01, true), book);
+    const double expected = (300000000.0 * 42283.62 + 100000000.0 * 42283.60)
+                          / 400000000.0;
+    EXPECT_NEAR(strategy.snapshot(1).fair_value, expected, 1e-9);
+}
+
+TEST(MarketMakingTest, SaturationCounterTracksClampedQuotes) {
+    MarketMakingConfig saturated = test_config();
+    saturated.vol_multiplier = 1000.0;
+    std::vector<TradeEvent> events;
+    for (int i = 1; i <= 10; ++i) {
+        events.push_back(make_event(static_cast<std::uint64_t>(i), 42000.0 + i * 0.05,
+                                    0.01, i % 2 == 0));
+    }
+    EXPECT_GT(run_custom(saturated, events).metrics().quote_saturation_events, 0U);
+    EXPECT_EQ(run_custom(test_config(), events).metrics().quote_saturation_events, 0U);
+}
+
+TEST(MarketMakingTest, QueueAheadUsesAllBetterLevels) {
+    MarketMakingConfig cfg = test_config();
+    cfg.half_spread_ticks = 20.0;
+    cfg.max_half_spread_ticks = 30.0;
+    cfg.gamma = 0.0;
+    cfg.vol_weight = 0.0;
+    std::vector<TradeEvent> events{make_event(1, 42000.0, 0.01, true)};
+    const auto snap = run_custom(cfg, events).snapshot(1);
+    EXPECT_GT(snap.queue_ahead_bid, 0.0);
 }
 
 TEST(OrderBookConsumeTest, ConsumesBestLevelsFirst) {

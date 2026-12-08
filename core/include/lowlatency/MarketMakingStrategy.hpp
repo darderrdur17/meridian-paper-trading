@@ -35,10 +35,10 @@ public:
     const MarketMakingConfig& config() const noexcept { return cfg_; }
 
 private:
-    void update_signals(const TradeEvent& event);
+    void update_signals(const TradeEvent& event, const OrderBook& book);
     void process_markouts(double mid);
-    std::int64_t level_size_at(const OrderBook& book, Side side,
-                               std::int64_t price_ticks) const noexcept;
+    std::int64_t queue_ahead_at(const OrderBook& book, Side side,
+                                std::int64_t price_ticks) const noexcept;
 
     MarketMakingConfig cfg_;
     bool seeded_ = false;
@@ -56,6 +56,7 @@ private:
     double max_abs_inventory_ = 0.0;
     double gross_pnl_ = 0.0;
     double fees_ = 0.0;
+    double taker_fees_ = 0.0;
     double adverse_selection_ = 0.0;
     double on_trade_total_ns_ = 0.0;
     std::uint64_t on_trade_calls_ = 0;
@@ -63,6 +64,7 @@ private:
     std::uint64_t buy_fills_ = 0;
     std::uint64_t sell_fills_ = 0;
     std::uint64_t suppressed_fills_ = 0;
+    std::uint64_t quote_saturation_events_ = 0;
     std::uint64_t event_index_ = 0;
     std::uint64_t cooldown_until_event_ = 0;
     double markout_sum_ = 0.0;

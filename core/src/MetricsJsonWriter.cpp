@@ -67,6 +67,8 @@ void MetricsJsonWriter::write(const ReplayResult& result, const ReplayConfig& cf
     metrics += "    \"sell_fills\": " + std::to_string(s.sell_fills) + ",\n";
     metrics += "    \"gross_pnl\": " + num(s.gross_pnl) + ",\n";
     metrics += "    \"fees\": " + num(s.fees) + ",\n";
+    metrics += "    \"maker_fees\": " + num(s.maker_fees) + ",\n";
+    metrics += "    \"taker_fees\": " + num(s.taker_fees) + ",\n";
     metrics += "    \"net_pnl\": " + num(s.net_pnl) + ",\n";
     metrics += "    \"final_inventory\": " + num(s.final_inventory) + ",\n";
     metrics += "    \"max_abs_inventory\": " + num(s.max_abs_inventory) + ",\n";
@@ -79,6 +81,7 @@ void MetricsJsonWriter::write(const ReplayResult& result, const ReplayConfig& cf
     metrics += "    \"final_sigma\": " + num(s.final_sigma) + ",\n";
     metrics += "    \"final_ofi\": " + num(s.final_ofi) + ",\n";
     metrics += "    \"markout_avg\": " + num(s.markout_avg) + ",\n";
+    metrics += "    \"quote_saturation_events\": " + std::to_string(s.quote_saturation_events) + ",\n";
     metrics += "    \"halted\": " + std::string(s.halted ? "true" : "false") + "\n";
     metrics += "  },\n";
     metrics += "  \"latency_histogram\": {\n";

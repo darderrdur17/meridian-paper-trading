@@ -137,7 +137,17 @@ python3 scripts/walk_forward.py --dataset data/btcusdt_2024-01-01_sample.csv \
   --strategy-args "--mm-gamma 0.08" --output results/walk_forward.json
 ```
 
-All strategy PnL is simulated on a reconstructed book. The L2 fixture is a real Binance depth snapshot, but a continuous time-matched depth feed is required for a rigorous book-reconstruction study.
+### Corrected fill model
+
+The fill comparisons were corrected: a resting bid fills only on an aggressive sell at or below the bid, and a resting ask fills only on an aggressive buy at or above the ask. Earlier strategy PnL from reversed comparisons was invalid. The A-S spread is now calibrated in ticks (`kappa` defaults to 50), the half-spread cap is configurable, and `quote_saturation_events` reports how often the cap binds. Fair value can anchor to L2 microprice, L2 mid or the older trade EWMA. Queue ahead now sums all book levels with priority over the quote, and `--l2-depth` routes a real depth CSV into the replay instead of the seeded liquidity model.
+
+```bash
+./build/replay --input data/btcusdt_live_trades_sample.csv \
+  --l2-depth data/btcusdt_depth_sample.csv --events 500 \
+  --strategy market-maker --output results/l2_replay.json
+```
+
+All strategy PnL is simulated. The L2 fixture is a real Binance depth snapshot, but a continuous time-matched depth feed is required for a rigorous book-reconstruction study. Passive fills use `fee_bps` (maker); `taker_fee_bps` is reported for aggressive strategies but is currently zero in practice.
 
 ## Documentation
 
