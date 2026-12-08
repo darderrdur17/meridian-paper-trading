@@ -25,6 +25,7 @@
 #include "exchange/SimulatedExchange.hpp"
 #include <lowlatency/BpsGate.hpp>
 #include <lowlatency/FeeStack.hpp>
+#include <lowlatency/LatencySampling.hpp>
 #include <lowlatency/RegimeFilter.hpp>
 #include "execution/OrderManager.hpp"
 #include "reconcile/Reconciler.hpp"
@@ -322,6 +323,8 @@ int main(int argc, char** argv) {
     std::uint64_t regime_filtered = 0;
     std::uint64_t inventory_capped = 0;
     std::uint64_t forced_flatten = 0;
+    std::uint64_t end_of_run_flatten = 0;
+    std::string end_of_run_flatten_error;
     // Gate lifecycle state. Both flags are driven by order state and event
     // indexes only, never by wall time.
     bool was_in_position = false;
@@ -588,6 +591,44 @@ int main(int argc, char** argv) {
     stop.store(true, std::memory_order_release);
     producer.join();
     if (runtime_failed == false) {
+        if (config.flatten_at_end && last_price > 0.0 && orders.position_btc() > 1e-12) {
+            // Resting orders would compete with the close for the same
+            // inventory, so cancel them before sending the MARKET sell.
+            std::string cancel_error;
+            for (const meridian::OrderRecord& open : orders.open_orders()) {
+                if (orders.cancel(open.request.client_order_id, cancel_error) == false) {
+                    audit.append("end_of_run_cancel_failed",
+                                 Json{{"client_order_id", open.request.client_order_id},
+                                      {"reason", cancel_error}});
+                }
+            }
+            const double close_qty = orders.position_btc();
+            meridian::OrderRequest request;
+            request.client_order_id = "CLI-" + std::to_string(++next_order_id);
+            request.symbol = config.symbol;
+            request.side = "SELL";
+            request.type = "MARKET";
+            request.price = last_price;
+            request.qty = close_qty;
+            request.created_ms = last_ts_ms;
+            const bool accepted = orders.submit(request, error);
+            ++end_of_run_flatten;
+            if (accepted) {
+                ++accepted_orders;
+                audit.append("end_of_run_flatten",
+                             Json{{"client_order_id", request.client_order_id},
+                                  {"qty", close_qty},
+                                  {"price", last_price}});
+            } else {
+                // Risk or the exchange refused the close. The position stays
+                // open and the published PnL keeps its unrealised component.
+                end_of_run_flatten_error = error;
+                audit.append("end_of_run_flatten_failed",
+                             Json{{"client_order_id", request.client_order_id},
+                                  {"qty", close_qty},
+                                  {"reason", error}});
+            }
+        }
         orders.apply_updates(exchange.poll_updates());
         reconciler.reconcile(orders, exchange, risk, audit);
         audit.set_clock(last_ts_ms > 0 ? last_ts_ms : system_ms());
@@ -598,6 +639,7 @@ int main(int argc, char** argv) {
     } else {
         audit.append("run_failed", Json{{"reason", runtime_error}});
     }
+    const double position_at_end = orders.position_btc();
 
     const auto stats = latency.stats();
     const double ending_cash = [&]() {
@@ -630,9 +672,12 @@ int main(int argc, char** argv) {
     metrics["regime_filtered"] = regime_filtered;
     metrics["inventory_capped"] = inventory_capped;
     metrics["forced_flatten"] = forced_flatten;
+    metrics["end_of_run_flatten"] = end_of_run_flatten;
+    metrics["end_of_run_flatten_error"] = end_of_run_flatten_error;
     metrics["fills_this_run"] = orders.fills_this_run();
     metrics["latency_ns"] = Json{{"median", stats.median_ns}, {"p99", stats.p99_ns}};
-    metrics["position_btc"] = orders.position_btc();
+    metrics["position_btc"] = position_at_end;
+    metrics["position_btc_at_end"] = position_at_end;
     // OrderManager tracks realized PnL from fill prices only, so it is gross
     // of fees. Attribute every fee actually paid to realized PnL, which keeps
     // the published identity Realized + Unrealized = Total exact while making
@@ -719,11 +764,15 @@ int main(int argc, char** argv) {
     metrics["audit_valid"] = runtime_failed ? false : audit.verify(audit_error);
     metrics["audit_error"] = audit_error;
 
+    // The chart previously showed only evenly spaced samples, which hid or
+    // overstated the tail on long runs. Include the largest observations so
+    // the tail is visible; metrics.json p99 still uses every sample.
+    const auto sampled = lowlatency::stride_plus_top_samples(latency.samples());
+    metrics["latency_sample_count"] = static_cast<std::uint64_t>(sampled.values.size());
+    metrics["latency_sampling"] = "stride_plus_top20";
     Json latency_json = Json::array();
-    const auto& samples = latency.samples();
-    const std::size_t stride = std::max<std::size_t>(1, samples.size() / 500);
-    for (std::size_t i = 0; i < samples.size(); i += stride) {
-        latency_json.push_back(samples[i]);
+    for (std::uint64_t value : sampled.values) {
+        latency_json.push_back(value);
     }
 
     const std::filesystem::path dashboard(config.dashboard_dir);
@@ -746,10 +795,12 @@ int main(int argc, char** argv) {
             << "regime_filtered: " << regime_filtered << "\n"
             << "inventory_capped: " << inventory_capped << "\n"
             << "forced_flatten: " << forced_flatten << "\n"
+            << "end_of_run_flatten: " << end_of_run_flatten << "\n"
             << "fills: " << orders.fills_this_run() << "\n"
             << "latency_median_ns: " << stats.median_ns << "\n"
             << "latency_p99_ns: " << stats.p99_ns << "\n"
-            << "position_btc: " << orders.position_btc() << "\n"
+            << "position_btc: " << position_at_end << "\n"
+            << "position_btc_at_end: " << position_at_end << "\n"
             << "total_pnl_usdt: " << metrics["total_pnl_usdt"].get<double>() << "\n"
             << "trading_halted: " << (risk.halted() ? "true" : "false") << "\n"
             << "audit_valid: " << (metrics["audit_valid"].get<bool>() ? "true" : "false") << "\n";

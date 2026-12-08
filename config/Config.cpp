@@ -123,6 +123,7 @@ Config Config::load(const std::string& path, std::string& error) {
         if (get_number(raw, "regime_min_move_bps", config.regime_min_move_bps, error) == false) return config;
         if (get_number(raw, "regime_max_trend_bps", config.regime_max_trend_bps, error) == false) return config;
         if (get_number(raw, "max_inventory_notional_usdt", config.max_inventory_notional_usdt, error) == false) return config;
+        if (get_bool(raw, "flatten_at_end", config.flatten_at_end, error) == false) return config;
 
         if (raw.contains("risk")) {
             if (raw.at("risk").is_object() == false) {

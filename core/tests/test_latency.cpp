@@ -1,11 +1,14 @@
+#include <algorithm>
 #include <chrono>
 #include <cstdint>
+#include <set>
 #include <thread>
 #include <vector>
 
 #include <gtest/gtest.h>
 
 #include <lowlatency/LatencyRecorder.hpp>
+#include <lowlatency/LatencySampling.hpp>
 #include <lowlatency/types.hpp>
 
 namespace lowlatency {
@@ -60,6 +63,38 @@ TEST(LatencyTest, ClearAndReserve) {
     EXPECT_EQ(recorder.count(), 2U);
     recorder.clear();
     EXPECT_EQ(recorder.count(), 0U);
+}
+
+TEST(LatencySamplingTest, ContainsGlobalMaximumAndPublishesItsCount) {
+    std::vector<std::uint64_t> samples(10000);
+    for (std::size_t i = 0; i < samples.size(); ++i) {
+        samples[i] = 100 + (i % 37);
+    }
+    // Deliberately off the stride grid, so it is only present via the tail.
+    const std::size_t peak_index = 7351;
+    samples[peak_index] = 987654;
+
+    const auto sampled = stride_plus_top_samples(samples);
+    EXPECT_EQ(sampled.values.size(), sampled.indices.size());
+    EXPECT_NE(std::find(sampled.indices.begin(), sampled.indices.end(), peak_index),
+              sampled.indices.end());
+    EXPECT_EQ(*std::max_element(sampled.values.begin(), sampled.values.end()),
+              samples[peak_index]);
+    const std::set<std::size_t> unique(sampled.indices.begin(), sampled.indices.end());
+    EXPECT_EQ(unique.size(), sampled.indices.size());
+    const LatencySamplingConfig cfg;
+    EXPECT_LE(sampled.values.size(), cfg.body_target + cfg.tail_count);
+}
+
+TEST(LatencySamplingTest, ShortAndEmptyStreamsAreExact) {
+    const LatencySamplingConfig cfg;
+    const std::vector<std::uint64_t> short_stream{5, 9, 1, 7};
+    const auto short_set = stride_plus_top_samples(short_stream, cfg);
+    EXPECT_EQ(short_set.values, short_stream);
+
+    const std::vector<std::uint64_t> empty;
+    const auto empty_set = stride_plus_top_samples(empty, cfg);
+    EXPECT_TRUE(empty_set.values.empty());
 }
 
 }  // namespace

@@ -62,6 +62,9 @@ struct Config {
     double regime_max_trend_bps{15.0};
     // Hard cap on held inventory value. Zero disables the cap.
     double max_inventory_notional_usdt{0.0};
+    // Close any open position with a MARKET order after the tape ends so the
+    // published PnL is not dominated by an unrealised mark.
+    bool flatten_at_end{true};
     RiskLimits risk{RiskEngine::defaults()};
 
     bool is_live() const { return mode == "live"; }
