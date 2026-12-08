@@ -112,11 +112,17 @@ Config Config::load(const std::string& path, std::string& error) {
         if (get_number(raw, "bps_stability_samples", config.bps_stability_samples, error) == false) return config;
         if (get_number(raw, "bps_window", config.bps_window, error) == false) return config;
         if (get_number(raw, "bps_warmup", config.bps_warmup, error) == false) return config;
+        if (get_number(raw, "bps_max_hold_events", config.bps_max_hold_events, error) == false) return config;
         if (get_number(raw, "max_events", config.max_events, error) == false) return config;
         if (get_number(raw, "signal_every_events", config.signal_every_events, error) == false) return config;
         if (get_string(raw, "strategy", config.strategy, error) == false) return config;
         if (get_number(raw, "ladder_levels", config.ladder_levels, error) == false) return config;
         if (get_number(raw, "ladder_step_pct", config.ladder_step_pct, error) == false) return config;
+        if (get_bool(raw, "regime_filter_enabled", config.regime_filter_enabled, error) == false) return config;
+        if (get_number(raw, "regime_window", config.regime_window, error) == false) return config;
+        if (get_number(raw, "regime_min_move_bps", config.regime_min_move_bps, error) == false) return config;
+        if (get_number(raw, "regime_max_trend_bps", config.regime_max_trend_bps, error) == false) return config;
+        if (get_number(raw, "max_inventory_notional_usdt", config.max_inventory_notional_usdt, error) == false) return config;
 
         if (raw.contains("risk")) {
             if (raw.at("risk").is_object() == false) {
@@ -177,6 +183,26 @@ Config Config::load(const std::string& path, std::string& error) {
     }
     if (config.ladder_step_pct < 0.0) {
         error = "ladder_step_pct must not be negative";
+        return config;
+    }
+    if (config.regime_window < 2) {
+        error = "regime_window must be at least 2";
+        return config;
+    }
+    if (config.regime_min_move_bps < 0.0) {
+        error = "regime_min_move_bps must not be negative";
+        return config;
+    }
+    if (config.regime_max_trend_bps < 0.0) {
+        error = "regime_max_trend_bps must not be negative";
+        return config;
+    }
+    if (config.max_inventory_notional_usdt < 0.0) {
+        error = "max_inventory_notional_usdt must not be negative";
+        return config;
+    }
+    if (config.bps_max_hold_events < 0) {
+        error = "bps_max_hold_events must not be negative";
         return config;
     }
     if (config.feed_staleness_ms <= 0) {

@@ -43,6 +43,8 @@ struct Config {
     int bps_stability_samples{20};
     int bps_window{5000};
     int bps_warmup{500};
+    // Maximum holding period for the cost-floor gate, in event indexes.
+    int bps_max_hold_events{2000};
     int max_events{0};
     int signal_every_events{200};
     // Order placement shape. "scalp" submits one limit order per signal, which
@@ -51,6 +53,15 @@ struct Config {
     std::string strategy{"scalp"};
     int ladder_levels{3};
     double ladder_step_pct{0.0002};
+    // Goldilocks tape filter. Disabled by default so existing runs are
+    // unchanged: a signal needs enough movement to pay for cost but not so
+    // much that it is a trend.
+    bool regime_filter_enabled{false};
+    int regime_window{200};
+    double regime_min_move_bps{8.0};
+    double regime_max_trend_bps{15.0};
+    // Hard cap on held inventory value. Zero disables the cap.
+    double max_inventory_notional_usdt{0.0};
     RiskLimits risk{RiskEngine::defaults()};
 
     bool is_live() const { return mode == "live"; }

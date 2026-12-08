@@ -25,6 +25,7 @@
 #include "exchange/SimulatedExchange.hpp"
 #include <lowlatency/BpsGate.hpp>
 #include <lowlatency/FeeStack.hpp>
+#include <lowlatency/RegimeFilter.hpp>
 #include "execution/OrderManager.hpp"
 #include "reconcile/Reconciler.hpp"
 #include "risk/RiskEngine.hpp"
@@ -144,6 +145,7 @@ lowlatency::FeeStackConfig fee_stack_for(const std::string& profile) {
 
 struct Signal {
     bool should_trade{false};
+    bool regime_rejected{false};
     std::string side;
     double price{0.0};
     double qty{0.0};
@@ -153,10 +155,22 @@ Signal make_signal(const std::deque<double>& prices,
                    double last_price,
                    double position_btc,
                    double order_qty,
-                   double offset_pct) {
+                   double offset_pct,
+                   bool regime_filter_enabled,
+                   int regime_window,
+                   double min_move_bps,
+                   double max_trend_bps) {
     Signal signal;
     if (prices.size() < 20 || last_price <= 0.0) {
         return signal;
+    }
+    if (regime_filter_enabled) {
+        double move_bps = 0.0;
+        if (lowlatency::regime_rejects(prices, last_price, regime_window, min_move_bps,
+                                       max_trend_bps, move_bps)) {
+            signal.regime_rejected = true;
+            return signal;
+        }
     }
     double sum = 0.0;
     for (double price : prices) {
@@ -164,9 +178,9 @@ Signal make_signal(const std::deque<double>& prices,
     }
     const double mean = sum / static_cast<double>(prices.size());
     if (last_price < mean * (1.0 - offset_pct)) {
-        signal = Signal{true, "BUY", last_price * (1.0 - offset_pct), order_qty};
+        signal = Signal{true, false, "BUY", last_price * (1.0 - offset_pct), order_qty};
     } else if (last_price > mean * (1.0 + offset_pct) && position_btc > 1e-12) {
-        signal = Signal{true, "SELL", last_price * (1.0 + offset_pct), order_qty};
+        signal = Signal{true, false, "SELL", last_price * (1.0 + offset_pct), order_qty};
     }
     return signal;
 }
@@ -229,6 +243,8 @@ int main(int argc, char** argv) {
     gate_cfg.stability_samples = static_cast<std::size_t>(std::max(1, config.bps_stability_samples));
     gate_cfg.window = static_cast<std::size_t>(std::max(1, config.bps_window));
     gate_cfg.warmup = static_cast<std::size_t>(std::max(0, config.bps_warmup));
+    gate_cfg.max_hold_events = static_cast<std::uint64_t>(
+        std::max(0, config.bps_max_hold_events));
     lowlatency::BpsGate bps_gate(gate_cfg);
     // The signal quotes limit_offset_pct away from the last price, so that
     // offset is the half spread it can capture per fill.
@@ -303,6 +319,14 @@ int main(int argc, char** argv) {
     std::uint64_t risk_rejected = 0;
     std::uint64_t post_only_rejected = 0;
     std::uint64_t bps_blocked = 0;
+    std::uint64_t regime_filtered = 0;
+    std::uint64_t inventory_capped = 0;
+    std::uint64_t forced_flatten = 0;
+    // Gate lifecycle state. Both flags are driven by order state and event
+    // indexes only, never by wall time.
+    bool was_in_position = false;
+    bool flatten_pending = false;
+    std::string flatten_order_id;
     std::uint64_t last_price_event = 0;
     std::int64_t last_ts_ms = 0;
     double last_price = 0.0;
@@ -333,6 +357,29 @@ int main(int argc, char** argv) {
             exchange.on_market_price(last_price, last_ts_ms);
             last_price_event = events;
             orders.apply_updates(exchange.poll_updates());
+            const double position_btc = orders.position_btc();
+            // A position that returns to flat closes the gate's holding state.
+            if (was_in_position && position_btc <= 1e-12) {
+                bps_gate.on_exit();
+                flatten_pending = false;
+                flatten_order_id.clear();
+            }
+            was_in_position = position_btc > 1e-12;
+            // A flatten rejected by the exchange is no longer open, so allow a
+            // fresh attempt instead of leaving the position stranded.
+            if (flatten_pending) {
+                bool flatten_still_open = false;
+                for (const meridian::OrderRecord& open : orders.open_orders()) {
+                    if (open.request.client_order_id == flatten_order_id) {
+                        flatten_still_open = true;
+                        break;
+                    }
+                }
+                if (flatten_still_open == false) {
+                    flatten_pending = false;
+                    flatten_order_id.clear();
+                }
+            }
             prices.push_back(last_price);
             if (prices.size() > 240) {
                 prices.pop_front();
@@ -361,6 +408,43 @@ int main(int argc, char** argv) {
                 }
                 reconciler.reconcile(orders, exchange, risk, audit);
             }
+
+            // The gate's exit side is evaluated on every event with the event
+            // index as its clock. A forced flatten is a single resting order:
+            // flatten_pending stops a rejection or a slow fill from producing
+            // one new order on every event. The flatten is always full size,
+            // since a partial exit would not end the holding period.
+            const bool must_flatten = bps_gate.should_exit(capture_bps, events, risk.halted());
+            if (must_flatten && flatten_pending == false && position_btc > 1e-12 &&
+                risk.halted() == false) {
+                const double flatten_price = last_price * (1.0 + config.limit_offset_pct);
+                if (flatten_price > last_price) {
+                    meridian::OrderRequest request;
+                    request.client_order_id = "CLI-" + std::to_string(++next_order_id);
+                    request.symbol = config.symbol;
+                    request.side = "SELL";
+                    request.type = "LIMIT";
+                    request.price = flatten_price;
+                    request.qty = position_btc;
+                    request.created_ms = last_ts_ms;
+                    const std::string submitted_id = request.client_order_id;
+                    const bool accepted = orders.submit(request, error);
+                    if (accepted) {
+                        ++accepted_orders;
+                        ++forced_flatten;
+                        flatten_pending = true;
+                        flatten_order_id = submitted_id;
+                    } else {
+                        ++risk_rejected;
+                    }
+                    audit.append(accepted ? "forced_flatten" : "forced_flatten_rejected",
+                                 Json{{"price", flatten_price},
+                                      {"qty", position_btc},
+                                      {"reason", accepted ? "" : error}});
+                } else {
+                    ++post_only_rejected;
+                }
+            }
             risk_ns = static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
                 std::chrono::steady_clock::now() - risk_start).count());
 
@@ -369,8 +453,15 @@ int main(int argc, char** argv) {
             // whole stream rather than only from signal points.
             bps_gate.observe(effective_fee_bps, capture_bps, events);
             if (static_cast<int>(events) % config.signal_every_events == 0) {
-                const Signal signal = make_signal(prices, last_price, orders.position_btc(),
-                                                  config.order_qty, config.limit_offset_pct);
+                const Signal signal = make_signal(prices, last_price, position_btc,
+                                                  config.order_qty, config.limit_offset_pct,
+                                                  config.regime_filter_enabled,
+                                                  config.regime_window,
+                                                  config.regime_min_move_bps,
+                                                  config.regime_max_trend_bps);
+                if (signal.regime_rejected) {
+                    ++regime_filtered;
+                }
                 if (signal.should_trade) {
                     // Counted before any gate or post-only check so the figure
                     // reports what the strategy produced rather than what
@@ -401,6 +492,7 @@ int main(int argc, char** argv) {
                             levels = std::min(config.ladder_levels, std::max(0, affordable));
                         }
 
+                        bool entered_this_signal = false;
                         for (int level = 0; level < levels; ++level) {
                             // Level 0 of a ladder is the scalp quote; deeper
                             // levels step further away from the touch.
@@ -429,17 +521,36 @@ int main(int argc, char** argv) {
                                                   {"last_price", last_price}});
                                 continue;
                             }
+                            // The gate decays size under a sustained low cost.
+                            // A zero multiplier means no order at all.
+                            const double size_multiplier = bps_gate.size_multiplier();
+                            if (size_multiplier <= 0.0) {
+                                continue;
+                            }
+                            const double qty = signal.qty * size_multiplier;
+                            if (signal.side == "BUY" &&
+                                config.max_inventory_notional_usdt > 0.0 &&
+                                (position_btc + qty) * price >
+                                    config.max_inventory_notional_usdt) {
+                                ++inventory_capped;
+                                audit.append("inventory_capped",
+                                             Json{{"side", signal.side},
+                                                  {"price", price},
+                                                  {"qty", qty}});
+                                continue;
+                            }
                             meridian::OrderRequest request;
                             request.client_order_id = "CLI-" + std::to_string(++next_order_id);
                             request.symbol = config.symbol;
                             request.side = signal.side;
                             request.type = "LIMIT";
                             request.price = price;
-                            request.qty = signal.qty;
+                            request.qty = qty;
                             request.created_ms = last_ts_ms;
                             const bool accepted = orders.submit(request, error);
                             if (accepted) {
                                 ++accepted_orders;
+                                entered_this_signal = true;
                             } else {
                                 ++risk_rejected;
                             }
@@ -447,6 +558,11 @@ int main(int argc, char** argv) {
                                          Json{{"side", signal.side},
                                               {"price", price},
                                               {"reason", accepted ? "" : error}});
+                        }
+                        // One signal is one gate entry, even when a ladder
+                        // rests several orders for it.
+                        if (entered_this_signal) {
+                            bps_gate.on_entry(events);
                         }
                     }
                 }
@@ -511,6 +627,9 @@ int main(int argc, char** argv) {
     metrics["duplicates_suppressed"] = duplicates;
     metrics["risk_rejected"] = risk_rejected;
     metrics["post_only_rejected"] = post_only_rejected;
+    metrics["regime_filtered"] = regime_filtered;
+    metrics["inventory_capped"] = inventory_capped;
+    metrics["forced_flatten"] = forced_flatten;
     metrics["fills_this_run"] = orders.fills_this_run();
     metrics["latency_ns"] = Json{{"median", stats.median_ns}, {"p99", stats.p99_ns}};
     metrics["position_btc"] = orders.position_btc();
@@ -543,6 +662,10 @@ int main(int argc, char** argv) {
     metrics["bps_gate_allowed"] = bps_gate.allowed();
     metrics["bps_gate_blocked"] = bps_blocked;
     metrics["bps_below_floor_observations"] = bps_gate.below_floor_observations();
+    metrics["regime_filter_enabled"] = config.regime_filter_enabled;
+    metrics["regime_min_move_bps"] = config.regime_min_move_bps;
+    metrics["regime_max_trend_bps"] = config.regime_max_trend_bps;
+    metrics["max_inventory_notional_usdt"] = config.max_inventory_notional_usdt;
     metrics["starting_cash_usdt"] = config.starting_cash_usdt;
     metrics["ending_cash_usdt"] = ending_cash;
     metrics["last_price"] = last_price;
@@ -620,6 +743,9 @@ int main(int argc, char** argv) {
             << "signals_generated: " << signals_generated << "\n"
             << "orders_submitted: " << accepted_orders << "\n"
             << "risk_rejected: " << risk_rejected << "\n"
+            << "regime_filtered: " << regime_filtered << "\n"
+            << "inventory_capped: " << inventory_capped << "\n"
+            << "forced_flatten: " << forced_flatten << "\n"
             << "fills: " << orders.fills_this_run() << "\n"
             << "latency_median_ns: " << stats.median_ns << "\n"
             << "latency_p99_ns: " << stats.p99_ns << "\n"

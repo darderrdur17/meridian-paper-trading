@@ -1,7 +1,10 @@
 #include <gtest/gtest.h>
 
+#include <deque>
+
 #include <lowlatency/BpsGate.hpp>
 #include <lowlatency/FeeStack.hpp>
+#include <lowlatency/RegimeFilter.hpp>
 
 using lowlatency::BpsGate;
 using lowlatency::BpsGateConfig;
@@ -300,4 +303,116 @@ TEST(FeeStackBpsGate, SpotCostIsBlockedEndToEnd) {
     BpsGate gate(base_config());
     gate.observe(cost, 2.0, 1);
     EXPECT_EQ(gate.decide(1, 1), GateDecision::BlockNoEdge);
+}
+
+// --- gate lifecycle -----------------------------------------------------
+
+TEST(BpsGateLifecycle, RateCapAfterMaxEntries) {
+    BpsGateConfig cfg = base_config();
+    cfg.max_entries_per_hour = 2;
+    BpsGate gate(cfg);
+    for (std::uint64_t i = 1; i <= 2; ++i) {
+        gate.observe(2.0, 2.0, i);
+        EXPECT_EQ(gate.decide(i, i), GateDecision::Allow);
+        gate.on_entry(i);
+    }
+    gate.observe(2.0, 2.0, 3);
+    EXPECT_EQ(gate.decide(3, 3), GateDecision::BlockRate);
+    EXPECT_EQ(gate.allowed(), 2u);
+}
+
+TEST(BpsGateLifecycle, HoldingTimeExit) {
+    BpsGateConfig cfg = base_config();
+    cfg.max_hold_events = 10;
+    BpsGate gate(cfg);
+    gate.observe(2.0, 2.0, 1);
+    gate.on_entry(1);
+    EXPECT_FALSE(gate.should_exit(2.0, 10, false));
+    EXPECT_TRUE(gate.should_exit(2.0, 11, false));
+}
+
+TEST(BpsGateLifecycle, OnExitResetsHoldingState) {
+    BpsGateConfig cfg = base_config();
+    cfg.max_hold_events = 10;
+    BpsGate gate(cfg);
+    gate.observe(2.0, 2.0, 1);
+    gate.on_entry(1);
+    EXPECT_TRUE(gate.should_exit(2.0, 12, false));
+    gate.on_exit();
+    EXPECT_FALSE(gate.should_exit(2.0, 50, false));
+    gate.on_entry(50);
+    EXPECT_FALSE(gate.should_exit(2.0, 59, false));
+    EXPECT_TRUE(gate.should_exit(2.0, 60, false));
+}
+
+// --- regime filter ------------------------------------------------------
+
+namespace {
+
+constexpr int kRegimeWindow = 20;
+constexpr double kMinMoveBps = 8.0;
+constexpr double kMaxTrendBps = 15.0;
+
+std::deque<double> regime_tape(double prior, double last) {
+    std::deque<double> prices;
+    for (int i = 0; i < kRegimeWindow; ++i) {
+        prices.push_back(prior);
+    }
+    prices.push_back(last);
+    return prices;
+}
+
+}  // namespace
+
+TEST(RegimeFilter, RejectsIncompleteWindow) {
+    std::deque<double> prices = regime_tape(100.0, 100.1);
+    prices.pop_front();  // one short of window + 1
+    double move_bps = 1.0;
+    EXPECT_TRUE(lowlatency::regime_rejects(prices, 100.1, kRegimeWindow, kMinMoveBps,
+                                           kMaxTrendBps, move_bps));
+    EXPECT_DOUBLE_EQ(move_bps, 0.0);
+}
+
+TEST(RegimeFilter, RejectsMoveBelowMinimum) {
+    const auto prices = regime_tape(100.0, 100.01);  // 1 bps
+    double move_bps = 0.0;
+    EXPECT_TRUE(lowlatency::regime_rejects(prices, prices.back(), kRegimeWindow, kMinMoveBps,
+                                           kMaxTrendBps, move_bps));
+    EXPECT_NEAR(move_bps, 1.0, 1e-6);
+}
+
+TEST(RegimeFilter, RejectsMoveAboveTrendCeiling) {
+    const auto prices = regime_tape(100.0, 101.0);  // 100 bps
+    double move_bps = 0.0;
+    EXPECT_TRUE(lowlatency::regime_rejects(prices, prices.back(), kRegimeWindow, kMinMoveBps,
+                                           kMaxTrendBps, move_bps));
+    EXPECT_NEAR(move_bps, 100.0, 1e-6);
+}
+
+TEST(RegimeFilter, AcceptsMoveInsideBand) {
+    const auto prices = regime_tape(100.0, 100.1);  // 10 bps
+    double move_bps = 0.0;
+    EXPECT_FALSE(lowlatency::regime_rejects(prices, prices.back(), kRegimeWindow, kMinMoveBps,
+                                            kMaxTrendBps, move_bps));
+    EXPECT_NEAR(move_bps, 10.0, 1e-6);
+}
+
+TEST(RegimeFilter, AcceptsNegativeMoveInsideBand) {
+    const auto prices = regime_tape(100.0, 99.9);  // -10 bps
+    double move_bps = 0.0;
+    EXPECT_FALSE(lowlatency::regime_rejects(prices, prices.back(), kRegimeWindow, kMinMoveBps,
+                                            kMaxTrendBps, move_bps));
+    EXPECT_NEAR(move_bps, -10.0, 1e-6);
+}
+
+TEST(RegimeFilter, SameInputProducesSameDecision) {
+    const auto prices = regime_tape(100.0, 100.12);
+    double first = 0.0;
+    double second = 0.0;
+    const bool a = lowlatency::regime_rejects(prices, prices.back(), kRegimeWindow, kMinMoveBps,
+                                              kMaxTrendBps, first);
+    const bool b = lowlatency::regime_rejects(prices, prices.back(), kRegimeWindow, kMinMoveBps,
+                                              kMaxTrendBps, second);
+    EXPECT_EQ(a, b);
+    EXPECT_DOUBLE_EQ(first, second);
 }

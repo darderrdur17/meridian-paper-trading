@@ -18,5 +18,16 @@
     "max_orders_per_minute": 30,
     "max_price_deviation_pct": 0.02
   },
-  "kill_switch_path": "results/KILL_SWITCH"
+  "kill_switch_path": "results/KILL_SWITCH",
+  "strategy": "scalp",
+  "ladder_levels": 3,
+  "ladder_step_pct": 0.0002,
+  "fee_profile": "hl_rebate",
+  "bps_gate_enabled": true,
+  "bps_max_hold_events": 2000,
+  "regime_filter_enabled": true,
+  "regime_window": 200,
+  "regime_min_move_bps": 8.0,
+  "regime_max_trend_bps": 15.0,
+  "max_inventory_notional_usdt": 1000.0
 }
