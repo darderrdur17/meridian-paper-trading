@@ -163,3 +163,27 @@ What the work established:
 4. **The safety layer is the strongest part of the project.** The kill-switch drill found a genuine bypass where duplicate suppression ran before the risk check, letting a halted engine report 57 accepted orders. That is exactly the class of defect the drill exists to catch.
 
 The realistic next step is not another strategy. It is to decide the venue first (USD-M futures at 4 bps, or a rebate venue), then re-run Stages 1 and 2 on that cost structure, where the arithmetic is no longer hopeless.
+
+## Venue counterfactual: the only lever that makes realised PnL positive
+
+The production strategy was replayed over four real datasets at the production offset (0.0002) under four fee levels. Net USDT:
+
+| Dataset | Spot 7.5 bps | Futures 2.0 bps | Hyperliquid 1.5 bps | Zero fee |
+|---|---|---|---|---|
+| Dec 05 | -2.172 | +0.232 | +0.450 | +1.106 |
+| Dec 06 | -21.727 | +35.706 | +40.927 | +56.590 |
+| Dec 07 | -52.622 | +3.116 | +8.183 | +23.385 |
+| Dec 08 | -36.743 | +8.174 | +12.257 | +24.508 |
+| **Total** | **-113.264** | **+47.227** | **+61.818** | **+105.588** |
+
+**Finding.** The strategy has a genuine but small gross edge: positive on all four days, +105.59 USDT total on 10,000 of capital. Spot fees of 7.5 bps cost 218.85 over the same period, roughly twice the gross edge, which turns +105.59 into -113.26. At a 2 bps maker fee the cost falls to 58.4 and net PnL is **positive on four of four days**.
+
+**What does not work.** Widening `limit_offset_pct` to cut trade count was tested at 0.0003, 0.0004, 0.0005 and 0.0007 across the same four days. It reduces the loss but does not produce a stable positive: the best offset differed by day, only one of four days was positive at any single offset, and Dec 08 was negative at every offset tested. Those apparent positives rested on 11 to 46 fills, which is noise.
+
+**Caveats that bound this result.**
+1. The simulator fills any resting order the moment price touches it, with no queue position and no partial-fill modelling. Real maker fills are rarer and more adversely selected, so the +105.59 gross edge is an upper bound.
+2. Four days is not a regime. All four are recent and share similar volatility.
+3. Futures introduces funding costs, leverage and liquidation risk, and a different tick size (0.10 for BTCUSDT perpetuals).
+4. The live adapter is currently spot only, so this is a measured counterfactual rather than a live result.
+
+**Conclusion.** Realised PnL becomes positive by changing venue to a 2 bps maker fee, not by tuning the signal. The strategy's edge is real but thinner than the spot fee, so the venue decision dominates every parameter in the strategy.
