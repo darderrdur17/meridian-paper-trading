@@ -32,8 +32,21 @@ void BpsGate::observe(double cost_bps, double capture_bps, std::uint64_t event_i
         buffer_[head_] = cost_bps;
         head_ = (head_ + 1) % cfg_.window;
     }
+    ++observations_;
 
-    recompute_percentiles();
+    // Minimum, kept incrementally. Scanning the window on every eviction would
+    // be O(n) per event, and with a constant cost the evicted value is always
+    // the current minimum, so that scan would fire on every single event.
+    // Instead the running minimum only falls here and is re-derived from the
+    // window on each recompute tick, so it is exact on ticks and can only
+    // understate the window minimum by at most one interval between them.
+    if (count_ == 1 || cost_bps < min_observed_bps_) {
+        min_observed_bps_ = cost_bps;
+    }
+
+    if (observations_ <= cfg_.warmup || observations_ % kPercentileInterval == 0) {
+        recompute_percentiles();
+    }
 
     if (cost_bps < cfg_.band_floor_bps - kEpsilon) {
         ++below_floor_;
@@ -53,12 +66,17 @@ void BpsGate::observe(double cost_bps, double capture_bps, std::uint64_t event_i
     }
 }
 
-void BpsGate::recompute_percentiles() {
+void BpsGate::rescan_min() {
     if (count_ == 0) return;
     min_observed_bps_ = buffer_[0];
     for (std::size_t i = 1; i < count_; ++i) {
         min_observed_bps_ = std::min(min_observed_bps_, buffer_[i]);
     }
+}
+
+void BpsGate::recompute_percentiles() {
+    if (count_ == 0) return;
+    rescan_min();
     for (std::size_t i = 0; i < count_; ++i) scratch_[i] = buffer_[i];
     p10_bps_ = percentile(scratch_, count_, 0.10);
     p50_bps_ = percentile(scratch_, count_, 0.50);
@@ -66,11 +84,17 @@ void BpsGate::recompute_percentiles() {
 
 double BpsGate::percentile(std::vector<double>& scratch, std::size_t n, double q) {
     if (n == 0) return 0.0;
-    std::sort(scratch.begin(), scratch.begin() + static_cast<std::ptrdiff_t>(n));
     // Nearest rank, deterministic. q=0.5 with n=1 returns the single value.
     double rank = std::ceil(q * static_cast<double>(n));
     std::size_t index = rank <= 1.0 ? 1 : static_cast<std::size_t>(rank);
     index = std::min(index, n);
+    // Only the requested order statistic is needed, so nth_element is used
+    // instead of a full sort. The value at that position is exactly the one a
+    // full sort would place there, so results are identical and the cost drops
+    // from O(n log n) to O(n).
+    std::nth_element(scratch.begin(),
+                     scratch.begin() + static_cast<std::ptrdiff_t>(index - 1),
+                     scratch.begin() + static_cast<std::ptrdiff_t>(n));
     return scratch[index - 1];
 }
 

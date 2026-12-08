@@ -100,14 +100,23 @@ public:
     std::size_t below_floor_observations() const noexcept { return below_floor_; }
 
 private:
+    // Percentiles are refreshed on a fixed observation count, never on wall
+    // time, so a given input sequence always produces the same outputs. The
+    // first `warmup` observations refresh every time so classification is
+    // available as early as possible; after that the order statistics are
+    // rebuilt once per interval instead of once per event.
+    static constexpr std::uint64_t kPercentileInterval = 64;
+
     void recompute_percentiles();
+    void rescan_min();
     static double percentile(std::vector<double>& scratch, std::size_t n, double q);
 
     BpsGateConfig cfg_;
     std::vector<double> buffer_;   // ring of recent costs
-    std::vector<double> scratch_;  // sorting scratch, sized once
+    std::vector<double> scratch_;  // order-statistic scratch, sized once
     std::size_t head_ = 0;
     std::size_t count_ = 0;
+    std::uint64_t observations_ = 0;  // total observations, never saturates
 
     double current_cost_bps_ = 0.0;
     double last_capture_bps_ = 0.0;

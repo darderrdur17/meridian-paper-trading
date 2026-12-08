@@ -295,7 +295,10 @@ int main(int argc, char** argv) {
 
     std::deque<double> prices;
     std::uint64_t events = 0;
-    std::uint64_t signal_counter = 0;
+    // Signals are counted when the strategy produces them; order ids use their
+    // own counter so the two numbers stay independent and ids stay gap-free.
+    std::uint64_t signals_generated = 0;
+    std::uint64_t next_order_id = 0;
     std::uint64_t accepted_orders = 0;
     std::uint64_t risk_rejected = 0;
     std::uint64_t post_only_rejected = 0;
@@ -369,47 +372,82 @@ int main(int argc, char** argv) {
                 const Signal signal = make_signal(prices, last_price, orders.position_btc(),
                                                   config.order_qty, config.limit_offset_pct);
                 if (signal.should_trade) {
-                    // Post-only guard. A passive quote must sit behind the
-                    // market: a BUY strictly below the last price, a SELL
-                    // strictly above it. Anything that would cross is dropped
-                    // rather than sent, so the strategy can never accidentally
-                    // pay the 10 bps taker fee instead of the 7.5 bps maker
-                    // fee. With a positive limit_offset_pct this never fires,
-                    // which is exactly what makes it a safe invariant.
+                    // Counted before any gate or post-only check so the figure
+                    // reports what the strategy produced rather than what
+                    // survived execution.
+                    ++signals_generated;
                     const bool gate_allows =
                         !config.bps_gate_enabled ||
                         bps_gate.decide(events, last_price_event) ==
                             lowlatency::GateDecision::Allow;
-                    const bool would_cross =
-                        (signal.side == "BUY" && signal.price >= last_price) ||
-                        (signal.side == "SELL" && signal.price <= last_price);
                     if (!gate_allows) {
                         ++bps_blocked;
-                    } else if (would_cross) {
-                        ++post_only_rejected;
-                        audit.append("post_only_rejected",
-                                     Json{{"side", signal.side},
-                                          {"price", signal.price},
-                                          {"last_price", last_price}});
                     } else {
-                        meridian::OrderRequest request;
-                        request.client_order_id = "CLI-" + std::to_string(++signal_counter);
-                        request.symbol = config.symbol;
-                        request.side = signal.side;
-                        request.type = "LIMIT";
-                        request.price = signal.price;
-                        request.qty = signal.qty;
-                        request.created_ms = last_ts_ms;
-                        const bool accepted = orders.submit(request, error);
-                        if (accepted) {
-                            ++accepted_orders;
-                        } else {
-                            ++risk_rejected;
+                        const bool ladder = config.strategy == "ladder";
+                        // A ladder rests several orders per side, so cap the
+                        // level count by the position headroom the risk engine
+                        // would enforce anyway. This keeps a SELL ladder from
+                        // resting more size than is actually held.
+                        int levels = 1;
+                        if (ladder) {
+                            const double headroom = signal.side == "BUY"
+                                                        ? config.risk.max_position_btc -
+                                                              orders.position_btc()
+                                                        : orders.position_btc();
+                            const int affordable =
+                                headroom > 0.0
+                                    ? static_cast<int>(std::floor(headroom / signal.qty + 1e-9))
+                                    : 0;
+                            levels = std::min(config.ladder_levels, std::max(0, affordable));
                         }
-                        audit.append(accepted ? "signal_accepted" : "signal_rejected",
-                                     Json{{"side", signal.side},
-                                          {"price", signal.price},
-                                          {"reason", accepted ? "" : error}});
+
+                        for (int level = 0; level < levels; ++level) {
+                            // Level 0 of a ladder is the scalp quote; deeper
+                            // levels step further away from the touch.
+                            const double price =
+                                ladder
+                                    ? (signal.side == "BUY"
+                                           ? last_price * (1.0 - config.limit_offset_pct -
+                                                           level * config.ladder_step_pct)
+                                           : last_price * (1.0 + config.limit_offset_pct +
+                                                           level * config.ladder_step_pct))
+                                    : signal.price;
+                            // Post-only guard, applied to every order
+                            // individually. A passive quote must sit behind the
+                            // market: a BUY strictly below the last price, a
+                            // SELL strictly above it. Anything that would cross
+                            // is dropped rather than sent, so the strategy can
+                            // never accidentally pay the taker fee.
+                            const bool would_cross =
+                                (signal.side == "BUY" && price >= last_price) ||
+                                (signal.side == "SELL" && price <= last_price);
+                            if (would_cross) {
+                                ++post_only_rejected;
+                                audit.append("post_only_rejected",
+                                             Json{{"side", signal.side},
+                                                  {"price", price},
+                                                  {"last_price", last_price}});
+                                continue;
+                            }
+                            meridian::OrderRequest request;
+                            request.client_order_id = "CLI-" + std::to_string(++next_order_id);
+                            request.symbol = config.symbol;
+                            request.side = signal.side;
+                            request.type = "LIMIT";
+                            request.price = price;
+                            request.qty = signal.qty;
+                            request.created_ms = last_ts_ms;
+                            const bool accepted = orders.submit(request, error);
+                            if (accepted) {
+                                ++accepted_orders;
+                            } else {
+                                ++risk_rejected;
+                            }
+                            audit.append(accepted ? "signal_accepted" : "signal_rejected",
+                                         Json{{"side", signal.side},
+                                              {"price", price},
+                                              {"reason", accepted ? "" : error}});
+                        }
                     }
                 }
             }
@@ -462,7 +500,7 @@ int main(int argc, char** argv) {
     metrics["symbol"] = config.symbol;
     metrics["events_processed"] = events;
     metrics["malformed_rows"] = parse_result.malformed_rows;
-    metrics["signals_generated"] = signal_counter;
+    metrics["signals_generated"] = signals_generated;
     // Duplicates return success for idempotency but are not new submissions.
     // Reporting them as submitted overstated activity on any rerun, including
     // reruns where trading was halted.
@@ -493,6 +531,8 @@ int main(int argc, char** argv) {
     // Fee stack provenance and cost-floor gate telemetry. Publishing the
     // breakdown makes it auditable which discounts were composed.
     metrics["fee_profile"] = config.fee_profile;
+    metrics["strategy"] = config.strategy;
+    metrics["ladder_levels"] = config.ladder_levels;
     metrics["fee_stack"] = fee_stack.breakdown();
     metrics["fee_stacked"] = fee_stack.stacked();
     metrics["fee_unverified_layer"] = fee_stack.has_unverified_layer();
@@ -577,7 +617,7 @@ int main(int argc, char** argv) {
     summary << std::fixed << std::setprecision(2);
     summary << "events_processed: " << events << "\n"
             << "malformed_rows: " << parse_result.malformed_rows << "\n"
-            << "signals_generated: " << signal_counter << "\n"
+            << "signals_generated: " << signals_generated << "\n"
             << "orders_submitted: " << accepted_orders << "\n"
             << "risk_rejected: " << risk_rejected << "\n"
             << "fills: " << orders.fills_this_run() << "\n"

@@ -114,6 +114,9 @@ Config Config::load(const std::string& path, std::string& error) {
         if (get_number(raw, "bps_warmup", config.bps_warmup, error) == false) return config;
         if (get_number(raw, "max_events", config.max_events, error) == false) return config;
         if (get_number(raw, "signal_every_events", config.signal_every_events, error) == false) return config;
+        if (get_string(raw, "strategy", config.strategy, error) == false) return config;
+        if (get_number(raw, "ladder_levels", config.ladder_levels, error) == false) return config;
+        if (get_number(raw, "ladder_step_pct", config.ladder_step_pct, error) == false) return config;
 
         if (raw.contains("risk")) {
             if (raw.at("risk").is_object() == false) {
@@ -162,6 +165,18 @@ Config Config::load(const std::string& path, std::string& error) {
     }
     if (config.signal_every_events <= 0) {
         error = "signal_every_events must be positive";
+        return config;
+    }
+    if (config.strategy != "scalp" && config.strategy != "ladder") {
+        error = "strategy must be scalp or ladder";
+        return config;
+    }
+    if (config.ladder_levels < 1 || config.ladder_levels > 10) {
+        error = "ladder_levels must be between 1 and 10";
+        return config;
+    }
+    if (config.ladder_step_pct < 0.0) {
+        error = "ladder_step_pct must not be negative";
         return config;
     }
     if (config.feed_staleness_ms <= 0) {

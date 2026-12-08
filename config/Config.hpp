@@ -45,6 +45,12 @@ struct Config {
     int bps_warmup{500};
     int max_events{0};
     int signal_every_events{200};
+    // Order placement shape. "scalp" submits one limit order per signal, which
+    // is the original behaviour; "ladder" rests several orders per side so a
+    // user can hold multiple concurrent quotes.
+    std::string strategy{"scalp"};
+    int ladder_levels{3};
+    double ladder_step_pct{0.0002};
     RiskLimits risk{RiskEngine::defaults()};
 
     bool is_live() const { return mode == "live"; }
