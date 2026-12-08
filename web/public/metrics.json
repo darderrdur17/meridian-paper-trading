@@ -2,107 +2,107 @@
   "audit_error": "",
   "audit_valid": true,
   "duplicates_suppressed": 0,
-  "ending_cash_usdt": 9952.593374258491,
-  "events_processed": 50747,
+  "ending_cash_usdt": 8439.720856898248,
+  "events_processed": 765534,
   "fee_bps": 7.5,
-  "fees_usdt": 3.2772648295050004,
-  "fills_this_run": 97,
-  "generated_ms": 1796738567576,
-  "gross_pnl_usdt": 1.1055690879998876,
-  "last_event_ms": 1796460496215,
-  "last_price": 45234.93,
+  "fees_usdt": 61.25108688573905,
+  "fills_this_run": 1724,
+  "generated_ms": 1796739653203,
+  "gross_pnl_usdt": 24.507623783999698,
+  "last_event_ms": 1796738439338,
+  "last_price": 47610.49,
   "latency_ns": {
-    "median": 333,
-    "p99": 1917
+    "median": 7541,
+    "p99": 18209
   },
   "malformed_rows": 0,
   "mode": "paper",
-  "orders_submitted": 111,
-  "position_btc": 0.001,
+  "orders_submitted": 1755,
+  "position_btc": 0.03200000000000002,
   "post_only_rejected": 0,
-  "realized_pnl_usdt": -2.148009275505114,
-  "risk_rejected": 0,
+  "realized_pnl_usdt": -35.97809084703616,
+  "risk_rejected": 7,
   "runtime_error": "",
   "schema_version": 2,
-  "signals_generated": 111,
+  "signals_generated": 1762,
   "spike_attribution": [
     {
-      "market_update_ns": 3492833,
-      "risk_checks_ns": 0,
-      "sample_index": 3815,
-      "signal_path_ns": 41,
-      "total_ns": 3492958
-    },
-    {
-      "market_update_ns": 2927583,
-      "risk_checks_ns": 42,
-      "sample_index": 16660,
-      "signal_path_ns": 0,
-      "total_ns": 2927708
-    },
-    {
-      "market_update_ns": 2494917,
+      "market_update_ns": 32390542,
       "risk_checks_ns": 41,
-      "sample_index": 34868,
-      "signal_path_ns": 0,
-      "total_ns": 2495042
-    },
-    {
-      "market_update_ns": 2447333,
-      "risk_checks_ns": 42,
-      "sample_index": 7105,
-      "signal_path_ns": 0,
-      "total_ns": 2447458
-    },
-    {
-      "market_update_ns": 2251375,
-      "risk_checks_ns": 42,
-      "sample_index": 17035,
-      "signal_path_ns": 41,
-      "total_ns": 2251542
-    },
-    {
-      "market_update_ns": 2167041,
-      "risk_checks_ns": 0,
-      "sample_index": 8481,
-      "signal_path_ns": 41,
-      "total_ns": 2167166
-    },
-    {
-      "market_update_ns": 2093792,
-      "risk_checks_ns": 0,
-      "sample_index": 6642,
+      "sample_index": 263060,
       "signal_path_ns": 42,
-      "total_ns": 2093917
+      "total_ns": 32390709
     },
     {
-      "market_update_ns": 42,
-      "risk_checks_ns": 13000,
-      "sample_index": 5800,
-      "signal_path_ns": 2042625,
-      "total_ns": 2055708
+      "market_update_ns": 7375,
+      "risk_checks_ns": 3625,
+      "sample_index": 342800,
+      "signal_path_ns": 27223750,
+      "total_ns": 27234833
+    },
+    {
+      "market_update_ns": 11375,
+      "risk_checks_ns": 4916,
+      "sample_index": 695200,
+      "signal_path_ns": 26122834,
+      "total_ns": 26139208
+    },
+    {
+      "market_update_ns": 11875,
+      "risk_checks_ns": 20940250,
+      "sample_index": 733000,
+      "signal_path_ns": 667,
+      "total_ns": 20952875
+    },
+    {
+      "market_update_ns": 11875,
+      "risk_checks_ns": 6667,
+      "sample_index": 733400,
+      "signal_path_ns": 17753833,
+      "total_ns": 17772500
+    },
+    {
+      "market_update_ns": 10853709,
+      "risk_checks_ns": 0,
+      "sample_index": 263134,
+      "signal_path_ns": 42,
+      "total_ns": 10853834
+    },
+    {
+      "market_update_ns": 9707584,
+      "risk_checks_ns": 42,
+      "sample_index": 377886,
+      "signal_path_ns": 42,
+      "total_ns": 9707750
+    },
+    {
+      "market_update_ns": 5250,
+      "risk_checks_ns": 1258584,
+      "sample_index": 263000,
+      "signal_path_ns": 8329166,
+      "total_ns": 9593083
     }
   ],
   "stage_timing_ns": {
     "market_update": {
-      "max_ns": 3492833,
-      "mean_ns": 3110.519006049619,
-      "total_ns": 157849508
+      "max_ns": 32390542,
+      "mean_ns": 10219.40504275447,
+      "total_ns": 7823302020
     },
     "risk_checks": {
-      "max_ns": 687625,
-      "mean_ns": 444.62449011764244,
-      "total_ns": 22563359
+      "max_ns": 20940250,
+      "mean_ns": 945.4891696515112,
+      "total_ns": 723804106
     },
     "signal_path": {
-      "max_ns": 2042625,
-      "mean_ns": 2297.9551500581315,
-      "total_ns": 116614330
+      "max_ns": 27223750,
+      "mean_ns": 2873.6195113476347,
+      "total_ns": 2199853439
     }
   },
   "starting_cash_usdt": 10000.0,
   "symbol": "BTCUSDT",
-  "total_pnl_usdt": -2.171695741505113,
+  "total_pnl_usdt": -36.74346310173935,
   "trading_halted": false,
-  "unrealized_pnl_usdt": -0.023686465999999202
+  "unrealized_pnl_usdt": -0.7653722547031944
 }
