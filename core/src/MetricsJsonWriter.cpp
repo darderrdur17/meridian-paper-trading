@@ -33,7 +33,7 @@ void MetricsJsonWriter::write(const ReplayResult& result, const ReplayConfig& cf
     };
 
     metrics += "{\n";
-    metrics += "  \"schema_version\": 1,\n";
+    metrics += "  \"schema_version\": 2,\n";
     metrics += "  \"input\": \"";
     append_escaped(metrics, result.metrics.input_path);
     metrics += "\",\n";
@@ -50,7 +50,43 @@ void MetricsJsonWriter::write(const ReplayResult& result, const ReplayConfig& cf
     metrics += "    \"p99\": " + std::to_string(result.metrics.latency.p99_ns) + ",\n";
     metrics += "    \"max\": " + std::to_string(result.metrics.latency.max_ns) + "\n";
     metrics += "  },\n";
-    metrics += "  \"book_state_hash\": \"" + std::to_string(result.metrics.book_state_hash) + "\"\n";
+    metrics += "  \"book_state_hash\": \"" + std::to_string(result.metrics.book_state_hash) + "\",\n";
+    metrics += "  \"ring_capacity\": " + std::to_string(result.metrics.ring_capacity) + ",\n";
+    metrics += "  \"input_validation\": {\n";
+    metrics += "    \"duplicate_trade_ids\": " + std::to_string(result.metrics.validation.duplicate_trade_ids) + ",\n";
+    metrics += "    \"out_of_order_ids\": " + std::to_string(result.metrics.validation.out_of_order_ids) + ",\n";
+    metrics += "    \"out_of_order_timestamps\": " + std::to_string(result.metrics.validation.out_of_order_timestamps) + "\n";
+    metrics += "  },\n";
+    const auto& s = result.strategy_metrics;
+    metrics += "  \"strategy\": {\n";
+    metrics += "    \"name\": \"";
+    append_escaped(metrics, s.name);
+    metrics += "\",\n";
+    metrics += "    \"fills\": " + std::to_string(s.fills) + ",\n";
+    metrics += "    \"buy_fills\": " + std::to_string(s.buy_fills) + ",\n";
+    metrics += "    \"sell_fills\": " + std::to_string(s.sell_fills) + ",\n";
+    metrics += "    \"gross_pnl\": " + num(s.gross_pnl) + ",\n";
+    metrics += "    \"fees\": " + num(s.fees) + ",\n";
+    metrics += "    \"net_pnl\": " + num(s.net_pnl) + ",\n";
+    metrics += "    \"final_inventory\": " + num(s.final_inventory) + ",\n";
+    metrics += "    \"max_abs_inventory\": " + num(s.max_abs_inventory) + ",\n";
+    metrics += "    \"max_drawdown\": " + num(s.max_drawdown) + ",\n";
+    metrics += "    \"sharpe_event_scaled\": " + num(s.sharpe_event_scaled) + ",\n";
+    metrics += "    \"adverse_selection_cost\": " + num(s.adverse_selection_cost) + ",\n";
+    metrics += "    \"on_trade_total_ns\": " + num(s.on_trade_total_ns) + ",\n";
+    metrics += "    \"on_trade_calls\": " + std::to_string(s.on_trade_calls) + "\n";
+    metrics += "  },\n";
+    metrics += "  \"latency_histogram\": {\n";
+    metrics += "    \"bucket_width_power\": 2,\n";
+    metrics += "    \"buckets\": [";
+    for (std::size_t i = 0; i < result.latency_histogram.size(); ++i) {
+        if (i > 0) {
+            metrics += ", ";
+        }
+        metrics += "[" + std::to_string(i) + ", " + std::to_string(result.latency_histogram[i]) + "]";
+    }
+    metrics += "]\n";
+    metrics += "  }\n";
     metrics += "}\n";
     if (!metrics_path_.empty()) {
         const std::filesystem::path path(metrics_path_);
@@ -110,6 +146,22 @@ void MetricsJsonWriter::write(const ReplayResult& result, const ReplayConfig& cf
         snapshots += "],\n";
         snapshots += "      \"mid\": " + num(snap.mid) + ",\n";
         snapshots += "      \"spread\": " + num(snap.spread) + "\n";
+        snapshots += "    }";
+    }
+    snapshots += "\n  ],\n";
+    snapshots += "  \"strategy_snapshots\": [";
+    for (std::size_t i = 0; i < result.strategy_snapshots.size(); ++i) {
+        const auto& snap = result.strategy_snapshots[i];
+        if (i > 0) {
+            snapshots += ",";
+        }
+        snapshots += "\n    {\n";
+        snapshots += "      \"event_index\": " + std::to_string(snap.event_index) + ",\n";
+        snapshots += "      \"fair_value\": " + num(snap.fair_value) + ",\n";
+        snapshots += "      \"bid_quote\": " + num(snap.bid_quote) + ",\n";
+        snapshots += "      \"ask_quote\": " + num(snap.ask_quote) + ",\n";
+        snapshots += "      \"inventory\": " + num(snap.inventory) + ",\n";
+        snapshots += "      \"equity\": " + num(snap.equity) + "\n";
         snapshots += "    }";
     }
     snapshots += "\n  ]\n";

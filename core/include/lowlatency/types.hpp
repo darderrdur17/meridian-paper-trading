@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 namespace lowlatency {
@@ -47,6 +48,15 @@ struct BookSnapshot {
     double spread = 0.0;
 };
 
+struct StrategySnapshot {
+    std::uint64_t event_index = 0;
+    double fair_value = 0.0;
+    double bid_quote = 0.0;
+    double ask_quote = 0.0;
+    double inventory = 0.0;
+    double equity = 0.0;
+};
+
 struct LatencyStats {
     std::uint64_t count = 0;
     std::uint64_t min_ns = 0;
@@ -54,6 +64,29 @@ struct LatencyStats {
     std::uint64_t p95_ns = 0;
     std::uint64_t p99_ns = 0;
     std::uint64_t max_ns = 0;
+};
+
+struct StrategyMetrics {
+    std::string name = "none";
+    std::uint64_t fills = 0;
+    std::uint64_t buy_fills = 0;
+    std::uint64_t sell_fills = 0;
+    double gross_pnl = 0.0;
+    double fees = 0.0;
+    double net_pnl = 0.0;
+    double final_inventory = 0.0;
+    double max_abs_inventory = 0.0;
+    double max_drawdown = 0.0;
+    double sharpe_event_scaled = 0.0;
+    double adverse_selection_cost = 0.0;
+    double on_trade_total_ns = 0.0;
+    std::uint64_t on_trade_calls = 0;
+};
+
+struct InputValidationStats {
+    std::uint64_t duplicate_trade_ids = 0;
+    std::uint64_t out_of_order_ids = 0;
+    std::uint64_t out_of_order_timestamps = 0;
 };
 
 struct RunMetrics {
@@ -66,6 +99,18 @@ struct RunMetrics {
     double throughput_events_per_s = 0.0;
     LatencyStats latency;
     std::uint64_t book_state_hash = 0;
+    std::size_t ring_capacity = 0;
+    std::string strategy_name = "none";
+    InputValidationStats validation;
+};
+
+struct MarketMakingConfig {
+    double alpha = 0.02;
+    double gamma = 0.10;
+    double half_spread_ticks = 1.0;
+    double inventory_skew_ticks = 0.50;
+    double max_inventory = 0.50;
+    double fee_bps = 0.50;
 };
 
 class OrderBook;
@@ -79,7 +124,9 @@ concept StrategyHook = requires(S& s, const TradeEvent& e, const OrderBook& b) {
 class NullStrategy {
 public:
     void on_trade(const TradeEvent&, const OrderBook&) noexcept {}
-    std::string_view name() const noexcept { return "null"; }
+    std::string_view name() const noexcept { return "none"; }
+    void reset() noexcept {}
+    StrategyMetrics metrics() const noexcept { return StrategyMetrics{}; }
 };
 
 constexpr double kTickSize = 0.01;

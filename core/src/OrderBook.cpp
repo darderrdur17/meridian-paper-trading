@@ -81,6 +81,34 @@ void OrderBook::reduce_ask(std::int64_t price_ticks, std::int64_t amount_scaled)
     reduce_level(asks_, price_ticks, amount_scaled);
 }
 
+std::int64_t OrderBook::consume_bid(std::int64_t limit_price_ticks,
+                                    std::int64_t amount_scaled) {
+    std::int64_t remaining = amount_scaled;
+    for (auto& level : bids_) {
+        if (remaining <= 0 || level.price_ticks < limit_price_ticks) {
+            break;
+        }
+        const std::int64_t consumed = std::min(remaining, level.size_scaled);
+        level.size_scaled -= consumed;
+        remaining -= consumed;
+    }
+    return remaining;
+}
+
+std::int64_t OrderBook::consume_ask(std::int64_t limit_price_ticks,
+                                    std::int64_t amount_scaled) {
+    std::int64_t remaining = amount_scaled;
+    for (auto& level : asks_) {
+        if (remaining <= 0 || level.price_ticks > limit_price_ticks) {
+            break;
+        }
+        const std::int64_t consumed = std::min(remaining, level.size_scaled);
+        level.size_scaled -= consumed;
+        remaining -= consumed;
+    }
+    return remaining;
+}
+
 void OrderBook::canonicalize() noexcept {
     bids_.erase(std::remove_if(bids_.begin(), bids_.end(),
                                [](const InternalLevel& l) { return l.size_scaled <= 0; }),

@@ -20,13 +20,18 @@ struct ReplayConfig {
     std::string snapshots_output;
     std::string log_level = "info";
     int sample_seconds = 0;
+    std::string strategy = "none";
+    MarketMakingConfig mm_config;
 };
 
 struct ReplayResult {
     RunMetrics metrics;
     std::vector<BookSnapshot> snapshots;
     std::vector<std::uint64_t> latency_samples_ns;
+    std::vector<StrategySnapshot> strategy_snapshots;
+    std::vector<std::uint64_t> latency_histogram;
     std::uint64_t latency_sample_stride = 1;
+    StrategyMetrics strategy_metrics;
     int exit_code = 0;
 };
 
@@ -40,6 +45,9 @@ public:
 private:
     template <StrategyHook StrategyT>
     ReplayResult run_once(StrategyT& strategy);
+
+    template <std::size_t Capacity, StrategyHook StrategyT>
+    ReplayResult run_with_capacity(StrategyT& strategy);
 
     ReplayConfig cfg_;
 };

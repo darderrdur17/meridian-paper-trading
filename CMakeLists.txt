@@ -20,6 +20,7 @@ add_library(meridian_core STATIC
     core/src/ReplayRunner.cpp
     core/src/MetricsJsonWriter.cpp
     core/src/MomentumStrategy.cpp
+    core/src/MarketMakingStrategy.cpp
 )
 target_include_directories(meridian_core PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/core/include"
@@ -91,6 +92,7 @@ set(MERIDIAN_CORE_TESTS
     test_liquidity_model
     test_matching_engine
     test_latency
+    test_market_making
 )
 foreach(test_name IN LISTS MERIDIAN_CORE_TESTS)
     add_executable(${test_name} "core/tests/${test_name}.cpp")

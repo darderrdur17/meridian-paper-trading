@@ -26,11 +26,13 @@ public:
 
     std::uint64_t seed() const noexcept;
     const LiquidityConfig& config() const noexcept;
+    double flow_imbalance() const noexcept;
 
 private:
     static std::int64_t seeded_factor(std::mt19937_64& rng) noexcept;
     LiquidityConfig cfg_;
     mutable std::mt19937_64 rng_;
+    mutable double flow_imbalance_ = 0.0;
 };
 
 }  // namespace lowlatency

@@ -1,6 +1,7 @@
 #include <lowlatency/LiquidityModel.hpp>
 
 #include <algorithm>
+#include <cmath>
 
 #include <lowlatency/OrderBook.hpp>
 
@@ -38,38 +39,28 @@ void LiquidityModel::initialize(OrderBook& book, std::int64_t reference_ticks,
 void LiquidityModel::on_trade(OrderBook& book, const TradeEvent& event) const {
     const std::int64_t px = to_ticks(event.price);
     const std::int64_t qty = to_scaled_size(event.qty);
-    std::int64_t remaining = qty;
-    bool lifted_asks = false;
+
+    // Positive means buyer-initiated flow pressure, negative means seller-initiated.
+    flow_imbalance_ = 0.90 * flow_imbalance_ + 0.10 * (event.is_buyer_maker ? -1.0 : 1.0);
 
     if (!event.is_buyer_maker) {
-        lifted_asks = true;
-        auto& levels = const_cast<std::vector<InternalLevel>&>(book.asks());
-        for (auto& level : levels) {
-            if (remaining <= 0 || level.price_ticks > px) {
-                break;
-            }
-            const std::int64_t consumed = std::min(remaining, level.size_scaled);
-            book.reduce_ask(level.price_ticks, consumed);
-            remaining -= consumed;
-        }
+        book.consume_ask(px, qty);
     } else {
-        auto& levels = const_cast<std::vector<InternalLevel>&>(book.bids());
-        for (auto& level : levels) {
-            if (remaining <= 0 || level.price_ticks < px) {
-                break;
-            }
-            const std::int64_t consumed = std::min(remaining, level.size_scaled);
-            book.reduce_bid(level.price_ticks, consumed);
-            remaining -= consumed;
-        }
+        book.consume_bid(px, qty);
     }
 
     const std::int64_t factor = seeded_factor(rng_);
-    const std::int64_t replenish = std::max<std::int64_t>(1, qty * factor / 100);
-    if (lifted_asks) {
-        book.add_ask(px, replenish);
+    const std::int64_t base = std::max<std::int64_t>(1, qty * factor / 100);
+    const std::int64_t skew = std::llround(50.0 * flow_imbalance_);
+    const std::int64_t lifted = std::max<std::int64_t>(1, base * (100 + skew) / 100);
+    const std::int64_t passive = std::max<std::int64_t>(1, base * (100 - skew) / 400);
+
+    if (!event.is_buyer_maker) {
+        book.add_ask(px, lifted);
+        book.add_bid(std::max<std::int64_t>(1, px - 1), passive);
     } else {
-        book.add_bid(px, replenish);
+        book.add_bid(px, lifted);
+        book.add_ask(px + 1, passive);
     }
     book.canonicalize();
 }
@@ -77,5 +68,7 @@ void LiquidityModel::on_trade(OrderBook& book, const TradeEvent& event) const {
 std::uint64_t LiquidityModel::seed() const noexcept { return cfg_.seed; }
 
 const LiquidityConfig& LiquidityModel::config() const noexcept { return cfg_; }
+
+double LiquidityModel::flow_imbalance() const noexcept { return flow_imbalance_; }
 
 }  // namespace lowlatency

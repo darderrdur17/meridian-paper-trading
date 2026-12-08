@@ -14,6 +14,8 @@ public:
     void on_trade(const TradeEvent& event, const OrderBook& book);
     std::string_view name() const noexcept { return "momentum"; }
     int position() const noexcept { return position_; }
+    void reset() noexcept;
+    StrategyMetrics metrics() const noexcept;
 
 private:
     std::size_t window_;

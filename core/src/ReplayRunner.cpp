@@ -1,6 +1,7 @@
 #include <lowlatency/ReplayRunner.hpp>
 
 #include <algorithm>
+#include <array>
 #include <atomic>
 #include <chrono>
 #include <cmath>
@@ -14,7 +15,9 @@
 #include <lowlatency/CsvTradeSource.hpp>
 #include <lowlatency/LatencyRecorder.hpp>
 #include <lowlatency/LiquidityModel.hpp>
+#include <lowlatency/MarketMakingStrategy.hpp>
 #include <lowlatency/MatchingEngine.hpp>
+#include <lowlatency/MomentumStrategy.hpp>
 #include <lowlatency/MetricsJsonWriter.hpp>
 #include <lowlatency/OrderBook.hpp>
 #include <lowlatency/SpscRingBuffer.hpp>
@@ -40,8 +43,6 @@ bool read_reference(const std::string& path, TradeEvent& first) {
     return ring.try_pop(first);
 }
 
-// Counts CSV rows once so snapshot stride for a full-file replay is based on
-// the real dataset size rather than the placeholder used for an unknown size.
 std::size_t count_rows(const std::string& path) {
     std::ifstream input(path);
     std::string line;
@@ -54,18 +55,39 @@ std::size_t count_rows(const std::string& path) {
     return rows;
 }
 
+std::size_t normalize_capacity(std::size_t requested) {
+    constexpr std::array<std::size_t, 6> supported = {
+        4096, 8192, 16384, 32768, 65536, 131072
+    };
+    for (const std::size_t capacity : supported) {
+        if (requested <= capacity) {
+            return capacity;
+        }
+    }
+    return supported.back();
+}
+
+std::vector<std::uint64_t> build_histogram(const std::vector<std::uint64_t>& samples) {
+    std::vector<std::uint64_t> buckets(16, 0);
+    for (const std::uint64_t value : samples) {
+        std::size_t index = 0;
+        std::uint64_t scaled = value;
+        while (scaled > 1 && index + 1 < buckets.size()) {
+            scaled >>= 1;
+            ++index;
+        }
+        ++buckets[index];
+    }
+    return buckets;
+}
+
 }  // namespace
 
-template <StrategyHook StrategyT>
-ReplayResult ReplayRunner::run_once(StrategyT& strategy) {
+template <std::size_t Capacity, StrategyHook StrategyT>
+ReplayResult ReplayRunner::run_with_capacity(StrategyT& strategy) {
     ReplayResult result;
     TradeEvent reference;
     if (!read_reference(cfg_.input_path, reference)) {
-        result.exit_code = 1;
-        return result;
-    }
-
-    if (cfg_.ring_capacity == 0 || (cfg_.ring_capacity & (cfg_.ring_capacity - 1)) != 0) {
         result.exit_code = 1;
         return result;
     }
@@ -81,7 +103,7 @@ ReplayResult ReplayRunner::run_once(StrategyT& strategy) {
     std::atomic<bool> done{false};
     std::atomic<bool> stop{false};
 
-    SpscRingBuffer<TradeEvent, 65536> ring;
+    SpscRingBuffer<TradeEvent, Capacity> ring;
     CsvTradeSource::ParseResult parse_result;
     std::thread producer([&]() {
         parse_result = source.produce(ring, stop);
@@ -99,13 +121,39 @@ ReplayResult ReplayRunner::run_once(StrategyT& strategy) {
         : std::max<std::size_t>(1, (expected + cfg_.snapshot_count - 1) / cfg_.snapshot_count);
     result.latency_sample_stride = stride;
     result.snapshots.reserve(cfg_.snapshot_count + 1);
+    result.strategy_snapshots.reserve(cfg_.snapshot_count + 1);
     result.latency_samples_ns.reserve(cfg_.snapshot_count + 1);
 
     const auto wall_start = std::chrono::steady_clock::now();
     std::uint64_t events_processed = 0;
+    std::uint64_t last_trade_id = 0;
+    std::int64_t last_timestamp_ms = 0;
+    bool have_trade_id = false;
+    bool have_timestamp = false;
     TradeEvent event;
     while (true) {
         if (ring.try_pop(event)) {
+            if (have_trade_id) {
+                if (event.trade_id == last_trade_id) {
+                    ++result.metrics.validation.duplicate_trade_ids;
+                } else if (event.trade_id < last_trade_id) {
+                    ++result.metrics.validation.out_of_order_ids;
+                }
+                last_trade_id = std::max(last_trade_id, event.trade_id);
+            } else {
+                last_trade_id = event.trade_id;
+                have_trade_id = true;
+            }
+            if (have_timestamp) {
+                if (event.timestamp_ms < last_timestamp_ms) {
+                    ++result.metrics.validation.out_of_order_timestamps;
+                }
+                last_timestamp_ms = std::max(last_timestamp_ms, event.timestamp_ms);
+            } else {
+                last_timestamp_ms = event.timestamp_ms;
+                have_timestamp = true;
+            }
+
             const auto t0 = std::chrono::steady_clock::now();
             engine.apply(event);
             const auto t1 = std::chrono::steady_clock::now();
@@ -114,6 +162,9 @@ ReplayResult ReplayRunner::run_once(StrategyT& strategy) {
             if (events_processed % stride == 0) {
                 result.snapshots.push_back(book.snapshot(events_processed, event.timestamp_ms));
                 result.latency_samples_ns.push_back(static_cast<std::uint64_t>(latency_ns));
+                if constexpr (requires { engine.strategy().snapshot(events_processed); }) {
+                    result.strategy_snapshots.push_back(engine.strategy().snapshot(events_processed));
+                }
             }
             ++events_processed;
         } else if (done.load(std::memory_order_acquire)) {
@@ -138,8 +189,26 @@ ReplayResult ReplayRunner::run_once(StrategyT& strategy) {
     result.metrics.throughput_events_per_s = throughput;
     result.metrics.latency = recorder.stats();
     result.metrics.book_state_hash = book.hash(cfg_.seed, events_processed);
+    result.metrics.ring_capacity = Capacity;
+    result.metrics.strategy_name = std::string(strategy.name());
+    result.latency_histogram = build_histogram(recorder.samples());
+    if constexpr (requires { engine.strategy().metrics(); }) {
+        result.strategy_metrics = engine.strategy().metrics();
+    }
     result.exit_code = parse_result.malformed_rows > 0 ? 2 : 0;
     return result;
+}
+
+template <StrategyHook StrategyT>
+ReplayResult ReplayRunner::run_once(StrategyT& strategy) {
+    switch (normalize_capacity(cfg_.ring_capacity)) {
+        case 4096: return run_with_capacity<4096>(strategy);
+        case 8192: return run_with_capacity<8192>(strategy);
+        case 16384: return run_with_capacity<16384>(strategy);
+        case 32768: return run_with_capacity<32768>(strategy);
+        case 131072: return run_with_capacity<131072>(strategy);
+        default: return run_with_capacity<65536>(strategy);
+    }
 }
 
 template <StrategyHook StrategyT>
@@ -157,6 +226,9 @@ ReplayResult ReplayRunner::run(StrategyT strategy) {
     const auto deadline = std::chrono::steady_clock::now() +
         std::chrono::seconds(cfg_.sample_seconds);
     do {
+        if constexpr (requires { strategy.reset(); }) {
+            strategy.reset();
+        }
         result = run_once(strategy);
     } while (std::chrono::steady_clock::now() < deadline);
     if (!cfg_.metrics_output.empty() || !cfg_.snapshots_output.empty()) {
@@ -168,5 +240,9 @@ ReplayResult ReplayRunner::run(StrategyT strategy) {
 
 template ReplayResult ReplayRunner::run<NullStrategy>(NullStrategy);
 template ReplayResult ReplayRunner::run_once<NullStrategy>(NullStrategy&);
+template ReplayResult ReplayRunner::run<MomentumStrategy>(MomentumStrategy);
+template ReplayResult ReplayRunner::run_once<MomentumStrategy>(MomentumStrategy&);
+template ReplayResult ReplayRunner::run<MarketMakingStrategy>(MarketMakingStrategy);
+template ReplayResult ReplayRunner::run_once<MarketMakingStrategy>(MarketMakingStrategy&);
 
 }  // namespace lowlatency

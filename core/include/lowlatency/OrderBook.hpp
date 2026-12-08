@@ -19,6 +19,10 @@ public:
     void reduce_bid(std::int64_t price_ticks, std::int64_t amount_scaled);
     void reduce_ask(std::int64_t price_ticks, std::int64_t amount_scaled);
 
+    // Consume resting liquidity from best price outward. Returns unconsumed size.
+    std::int64_t consume_bid(std::int64_t limit_price_ticks, std::int64_t amount_scaled);
+    std::int64_t consume_ask(std::int64_t limit_price_ticks, std::int64_t amount_scaled);
+
     void canonicalize() noexcept;
 
     const std::vector<InternalLevel>& bids() const noexcept { return bids_; }

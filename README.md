@@ -102,6 +102,10 @@ The repository also includes a sanitised demo dataset under `web/public` and scr
 
 Secrets are not used in paper mode. `.env.example` shows placeholder names only. Never commit real API keys.
 
+## Replay engine v2
+
+The extracted C++20 replay core under `core/` now includes the v2 improvements: configurable SPSC ring capacity, explicit order book consumption, trade sequence validation, flow-aware liquidity replenishment and a simulated market-making strategy with inventory risk, fees, PnL and risk metrics. See `docs/ENGINE_V2_IMPROVEMENTS.md` for scope, constraints, output format and trade-offs.
+
 ## Documentation
 
 - `docs/ARCHITECTURE.md`: data flow, components and order state machine

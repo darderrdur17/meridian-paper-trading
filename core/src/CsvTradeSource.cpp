@@ -106,9 +106,6 @@ CsvTradeSource::ParseResult CsvTradeSource::produce(
     while (!stop.load(std::memory_order_relaxed) &&
            (max_events_ == 0 || result.rows_emitted < max_events_) &&
            std::getline(input, line)) {
-        if (result.rows_emitted == 0 && line.rfind("trade_id", 0) == 0) {
-            continue;
-        }
         TradeEvent parsed;
         if (!parse_line(line, parsed)) {
             ++result.malformed_rows;
@@ -127,7 +124,17 @@ CsvTradeSource::ParseResult CsvTradeSource::produce(
     return result;
 }
 
+template CsvTradeSource::ParseResult CsvTradeSource::produce<4096>(
+    SpscRingBuffer<TradeEvent, 4096>&, const std::atomic<bool>&);
+template CsvTradeSource::ParseResult CsvTradeSource::produce<8192>(
+    SpscRingBuffer<TradeEvent, 8192>&, const std::atomic<bool>&);
+template CsvTradeSource::ParseResult CsvTradeSource::produce<16384>(
+    SpscRingBuffer<TradeEvent, 16384>&, const std::atomic<bool>&);
+template CsvTradeSource::ParseResult CsvTradeSource::produce<32768>(
+    SpscRingBuffer<TradeEvent, 32768>&, const std::atomic<bool>&);
 template CsvTradeSource::ParseResult CsvTradeSource::produce<65536>(
     SpscRingBuffer<TradeEvent, 65536>&, const std::atomic<bool>&);
+template CsvTradeSource::ParseResult CsvTradeSource::produce<131072>(
+    SpscRingBuffer<TradeEvent, 131072>&, const std::atomic<bool>&);
 
 }  // namespace lowlatency

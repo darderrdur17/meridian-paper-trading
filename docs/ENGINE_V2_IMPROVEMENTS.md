@@ -1,0 +1,100 @@
+# Improved Engine Specification
+
+## 1. Scope
+
+This improvement targets the existing C++20 low-latency market replay engine in this repository. It keeps the public trade tape, deterministic seeded L2 reconstruction, `std::chrono` latency contract, CLI, GoogleTest suite, benchmark, flamegraph and React dashboard. It adds a financially meaningful backtest layer and fixes correctness gaps found in the MVP.
+
+In scope:
+
+- Honour the configured SPSC ring capacity instead of ignoring it.
+- Replace `const_cast` book mutation with an explicit book consumption API.
+- Add trade-sequence validation counters for duplicate IDs, out-of-order IDs and out-of-order timestamps.
+- Add a market-making strategy with fair-value EWMA, inventory skew, maker fills, fees, mark-to-market PnL, drawdown, inventory limits and an event-scaled Sharpe.
+- Make the strategy selectable from the CLI and emit its metrics and snapshots in JSON.
+- Add a log2 latency histogram and strategy on-trade timing to the output.
+- Reset strategy state between profiling repeats.
+- Add tests for the new strategy and validation behaviour.
+
+Out of scope:
+
+- Real historical L2 depth feed. The book remains a disclosed reconstruction.
+- Network or exchange connectivity.
+- Optimising absolute latency below the current measured range.
+- Changing the existing top-level CLI keys required by the original PRD.
+
+## 2. Constraints
+
+1. C++20, CMake, GoogleTest, google/benchmark, spdlog, optional pybind11, unchanged toolchain pins.
+2. Deterministic replay: same input, seed, config and strategy produce identical `events_processed`, `book_state_hash` and all non-timing strategy metrics. Timing fields are reported but not gated.
+3. The original latency definition stays: `t0` after successful `try_pop`, `t1` after `MatchingEngine::apply`; recording is excluded.
+4. Existing CLI flags and stdout key order stay intact; new flags are additive.
+5. Metrics JSON keeps all v1 keys; additive fields are introduced under a v2 schema. The dashboard continues to read v1 fields without change.
+6. No em dash character in source, docs, tests or UI copy.
+7. Build, all tests, determinism check and dashboard build must pass.
+8. All finance outputs are simulated on a reconstructed book and carry the disclosure.
+
+## 3. Expected Output Format
+
+CLI stdout keeps the existing ordered key/value lines and appends:
+
+```
+strategy: market-maker
+duplicate_trade_ids: 0
+out_of_order_ids: 0
+out_of_order_timestamps: 0
+ring_capacity: 65536
+strategy_net_pnl: 0.0000
+strategy_fills: 0
+```
+
+`results/metrics.json` keeps v1 keys and adds:
+
+```
+"schema_version": 2,
+"input_validation": { "duplicate_trade_ids": 0, "out_of_order_ids": 0, "out_of_order_timestamps": 0 },
+"ring_capacity": 65536,
+"strategy": {
+  "name": "market-maker",
+  "fills": 12, "buy_fills": 6, "sell_fills": 6,
+  "gross_pnl": 0.0, "fees": 0.0, "net_pnl": 0.0,
+  "final_inventory": 0.0, "max_abs_inventory": 0.0,
+  "max_drawdown": 0.0, "sharpe_event_scaled": 0.0,
+  "adverse_selection_cost": 0.0,
+  "on_trade_total_ns": 0.0, "on_trade_calls": 0
+},
+"latency_histogram": { "bucket_width_power": 2, "buckets": [[0, 0], ...] }
+```
+
+`results/book_snapshots.json` keeps v1 keys and adds a parallel `strategy_snapshots` array with fair value, quotes, inventory and equity at the same event indices as `snapshots`.
+
+## 4. Key Limitations and Fixes
+
+| Limitation | Fix |
+|---|---|
+| `ring_capacity` configured but hardcoded to 65536 | Runtime dispatch over supported power-of-two capacities; actual capacity reported |
+| `LiquidityModel` uses `const_cast` on book vectors | New `OrderBook::consume_bid` / `consume_ask` API |
+| No fills, PnL, inventory or risk in strategy layer | `MarketMakingStrategy` with maker fill simulation and full accounting |
+| Strategy unreachable from CLI | `--strategy none|momentum|market-maker` plus market-making parameters |
+| No input sequence checks | Three validation counters computed during replay |
+| No latency histogram or strategy timing | Log2 bucket histogram and strategy `on_trade` timing |
+| Profiling repeats reuse strategy state | Strategies gain `reset()` and runner calls it before each repeat |
+| Replenishment ignores trade flow | Flow-imbalance EWMA skews replenishment between sides |
+
+## 5. Trade-offs Made
+
+- **Supported ring capacities are a fixed set** (4096 to 131072) because the ring is a compile-time template for zero heap cost. Arbitrary capacities are rounded up to the nearest supported value and reported. This preserves the lock-free design at the cost of granularity.
+- **Fills are simulated at our quote, not at the trade print.** This is the conservative maker assumption. It avoids overstating execution quality but ignores queue position, which a real L2 feed would be needed to model.
+- **Sharpe is event-scaled**, not calendar-annualised. The tape has irregular gaps and no trading calendar, so a per-event scaling is reproducible and honest. It is not comparable to a daily Sharpe ratio.
+- **Adverse selection is marked immediately after the model applies the trade.** A multi-event markout would be more realistic but would require future data and break the streaming replay contract.
+- **The liquidity model change affects `book_state_hash` after trades.** Published baseline hashes from the MVP are intentionally not preserved. The zero-event initial hash is unchanged.
+- **No external data source or dependency is added.** The book remains a disclosed reconstruction, not a real L2 feed.
+
+## 6. Verification Gate
+
+A version is accepted only if:
+
+1. `cmake --build build` succeeds with no warnings treated as errors.
+2. `ctest --test-dir build --output-on-failure` passes all tests.
+3. Two identical CLI runs produce identical `events_processed`, `book_state_hash`, `strategy_net_pnl` and `strategy_fills`; timing counters may differ.
+4. A replay over the committed 100,000-row sample writes v2 JSON with a populated strategy block when `--strategy market-maker` is used.
+5. Repository-wide search finds no em dash.

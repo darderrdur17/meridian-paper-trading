@@ -22,4 +22,16 @@ void MomentumStrategy::on_trade(const TradeEvent& event, const OrderBook& book) 
     position_ = event.price > mean ? 1 : (event.price < mean ? -1 : 0);
 }
 
+void MomentumStrategy::reset() noexcept {
+    prices_.clear();
+    position_ = 0;
+}
+
+StrategyMetrics MomentumStrategy::metrics() const noexcept {
+    StrategyMetrics out;
+    out.name = "momentum";
+    out.final_inventory = static_cast<double>(position_);
+    return out;
+}
+
 }  // namespace lowlatency
