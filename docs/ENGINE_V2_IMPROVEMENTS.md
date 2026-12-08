@@ -125,4 +125,20 @@ Changes made:
 - `fee_bps` is documented as the maker rate; `taker_fee_bps` is exposed and reported separately in JSON.
 - `ReplayConfig::l2_depth_path` and `--l2-depth` feed a real depth CSV into the replay, disabling seeded liquidity updates for that run.
 
-Honest result: on the committed 10,000-event sample, the corrected default strategy produces about -51 USDT net on 25 fills, with gross PnL negative and fees below 2 USDT. Disabling the drawdown halt gives about -62 USDT on 45 fills, so the loss is adverse selection rather than fee drag or the kill switch. No parameter set tested here is profitable out of sample. This is the baseline to improve from, not a claim of edge.
+Honest result: on the committed 10,000-event sample, the corrected default strategy produces about -53.22 USDT net on 26 fills after end-of-run flattening, with gross PnL negative and total fees of 3.55 USDT (1.69 maker, 1.86 closing taker). Disabling the drawdown halt gives about -62 USDT on 45 fills, so the loss is adverse selection rather than fee drag or the kill switch. No parameter set tested here is profitable out of sample. This is the baseline to improve from, not a claim of edge.
+
+## 8. Remaining strategy and validation fixes
+
+- `MomentumStrategy` is no longer a position stub. It crosses at the printed price, charges `taker_fee_bps`, tracks cash, inventory, fees, drawdown and event-scaled Sharpe, and exposes a snapshot. CLI flags: `--momentum-window`, `--momentum-qty`, `--momentum-fee-bps`.
+- `PairsConfig::qty` was replaced by `notional`, the dollar exposure on each leg. Pair PnL is now `position * (qty_a * (pa - entry_pa) - qty_b * (pb - entry_pb))` with `qty_a = notional / pa` and `qty_b = notional / pb`, plus fees on entry and exit. Open positions are marked to market in the equity curve.
+- A real ETHUSDT tape from the same 2024-01-01 window is committed under `data/`, replacing the synthetic shifted tape used in the earlier pairs demo.
+- `ReplayRunner` calls `on_end` for every strategy. Market making, momentum and pairs close residual inventory at the final price and pay the taker fee, so reported net PnL is realized.
+- `L2DepthSource` now exposes timestamped snapshots and `apply_snapshot`. `validate_l2` replays trades only up to each snapshot timestamp and compares that reconstructed book with the real snapshot. The fixture is a real 36-snapshot Binance depth capture with a matched 1,056-trade stream.
+- The paper engine records per-stage latency for market updates, risk checks and the signal path, plus the top eight spikes with their stage breakdown. The dashboard renders these under the latency chart.
+
+Measured outcomes on real data:
+
+- Pairs on 120,000 BTCUSDT and ETHUSDT events: -59.95 USDT net after 47.20 USDT fees, inventory flat at the end.
+- Momentum on 10,000 BTCUSDT events: -77.74 USDT net on 968 fills, 80.56 USDT taker fees.
+- Time-aligned L2 validation over 12 snapshots: mean absolute mid error 2.54 USDT, mean absolute spread error 0.008 USDT, 98.9 percent top-price mismatch. The seeded reconstruction still does not match the real book, so `--l2-depth` is the correct path when real depth is available.
+- Stage attribution on a 1,000-event paper run: risk checks dominate latency spikes (816,708 ns maximum at event 0, mostly filesystem and health checks), while market updates and the signal path stay near 40 ns mean. This explains why chart percentiles from sampled events exceed the metrics tiles.

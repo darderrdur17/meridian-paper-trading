@@ -1,5 +1,6 @@
 #include <lowlatency/L2DepthSource.hpp>
 
+#include <algorithm>
 #include <array>
 #include <charconv>
 #include <cstdlib>
@@ -37,6 +38,7 @@ bool parse_double(std::string_view text, double& out) {
 
 bool L2DepthSource::load() {
     updates_.clear();
+    snapshot_timestamps_.clear();
     std::ifstream input(path_);
     if (!input.is_open()) {
         return false;
@@ -75,8 +77,15 @@ bool L2DepthSource::load() {
         update.side = fields[1] == "B" ? Side::Buy : Side::Sell;
         update.price_ticks = to_ticks(price);
         update.size_scaled = qty > 0.0 ? to_scaled_size(qty) : 0;
+        if (snapshot_timestamps_.empty() || snapshot_timestamps_.back() != update.timestamp_ms) {
+            snapshot_timestamps_.push_back(update.timestamp_ms);
+        }
         updates_.push_back(std::move(update));
     }
+    std::sort(snapshot_timestamps_.begin(), snapshot_timestamps_.end());
+    snapshot_timestamps_.erase(
+        std::unique(snapshot_timestamps_.begin(), snapshot_timestamps_.end()),
+        snapshot_timestamps_.end());
     return true;
 }
 
@@ -84,6 +93,24 @@ std::size_t L2DepthSource::apply_up_to(OrderBook& book, std::int64_t timestamp_m
     std::size_t applied = 0;
     for (const auto& update : updates_) {
         if (update.timestamp_ms > timestamp_ms) {
+            continue;
+        }
+        if (update.side == Side::Buy) {
+            book.set_bid(update.price_ticks, update.size_scaled);
+        } else {
+            book.set_ask(update.price_ticks, update.size_scaled);
+        }
+        ++applied;
+    }
+    book.canonicalize();
+    return applied;
+}
+
+std::size_t L2DepthSource::apply_snapshot(OrderBook& book, std::int64_t timestamp_ms) const {
+    book.clear();
+    std::size_t applied = 0;
+    for (const auto& update : updates_) {
+        if (update.timestamp_ms != timestamp_ms) {
             continue;
         }
         if (update.side == Side::Buy) {

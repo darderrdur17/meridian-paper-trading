@@ -246,6 +246,24 @@ void MarketMakingStrategy::on_trade(const TradeEvent& event, const OrderBook& bo
         std::chrono::duration_cast<std::chrono::nanoseconds>(t1 - t0).count());
 }
 
+void MarketMakingStrategy::on_end(double price) noexcept {
+    const double close = price > 0.0 ? price : last_mid_;
+    if (close <= 0.0 || std::fabs(inventory_) <= 1e-12) {
+        return;
+    }
+    const double fee = std::fabs(inventory_) * close * cfg_.taker_fee_bps / 10000.0;
+    cash_ += inventory_ * close - fee;
+    fees_ += fee;
+    taker_fees_ += fee;
+    inventory_ = 0.0;
+    ++fills_;
+    last_mid_ = close;
+    const double equity = cash_;
+    equity_curve_.push_back(equity);
+    peak_equity_ = std::max(peak_equity_, equity);
+    max_drawdown_ = std::max(max_drawdown_, peak_equity_ - equity);
+}
+
 StrategyMetrics MarketMakingStrategy::metrics() const noexcept {
     StrategyMetrics out;
     out.name = "market-maker";

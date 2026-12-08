@@ -107,6 +107,7 @@ set(MERIDIAN_CORE_TESTS
     test_matching_engine
     test_latency
     test_market_making
+    test_momentum_strategy
     test_pairs_strategy
     test_l2_depth_source
 )

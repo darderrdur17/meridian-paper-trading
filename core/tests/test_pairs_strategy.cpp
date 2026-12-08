@@ -26,7 +26,8 @@ PairsConfig test_config() {
     cfg.window = 10;
     cfg.entry_z = 1.0;
     cfg.exit_z = 0.2;
-    cfg.qty = 0.001;
+    cfg.notional = 100.0;
+    cfg.fee_bps = 1.0;
     return cfg;
 }
 
@@ -64,6 +65,31 @@ TEST(PairsStrategyTest, IgnoresUnknownSymbols) {
     PairsStrategy strategy(test_config(), "A", "B");
     strategy.on_trade("C", make_event(1, 100.0));
     EXPECT_EQ(strategy.metrics().on_trade_calls, 0U);
+}
+
+TEST(PairsStrategyTest, PnlUsesDollarNeutralLegs) {
+    PairsConfig cfg;
+    cfg.window = 2;
+    cfg.entry_z = 0.5;
+    cfg.exit_z = 0.2;
+    cfg.notional = 1000.0;
+    cfg.fee_bps = 0.0;
+    PairsStrategy strategy(cfg, "A", "B");
+    for (int i = 1; i <= 5; ++i) {
+        strategy.on_trade("A", make_event(static_cast<std::uint64_t>(i), 100.0));
+        strategy.on_trade("B", make_event(static_cast<std::uint64_t>(100 + i), 100.0));
+    }
+    strategy.on_trade("A", make_event(10, 99.0));
+    strategy.on_trade("B", make_event(110, 100.0));
+    const auto entered = strategy.metrics();
+    EXPECT_EQ(entered.final_inventory, 1.0);
+    strategy.on_trade("A", make_event(11, 101.0));
+    strategy.on_trade("B", make_event(111, 100.0));
+    strategy.on_end(0.0);
+    const auto exited = strategy.metrics();
+    EXPECT_EQ(exited.final_inventory, 0.0);
+    EXPECT_GT(exited.net_pnl, 0.0);
+    EXPECT_DOUBLE_EQ(exited.fees, 0.0);
 }
 
 TEST(PairsStrategyTest, ResetClearsState) {

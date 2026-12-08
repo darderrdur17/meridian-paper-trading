@@ -25,11 +25,17 @@ public:
 
     bool load();
     const std::vector<L2Update>& updates() const noexcept { return updates_; }
+    const std::vector<std::int64_t>& snapshot_timestamps() const noexcept {
+        return snapshot_timestamps_;
+    }
     std::size_t apply_up_to(OrderBook& book, std::int64_t timestamp_ms) const;
+    // Replaces the book with one full timestamped snapshot.
+    std::size_t apply_snapshot(OrderBook& book, std::int64_t timestamp_ms) const;
 
 private:
     std::string path_;
     std::vector<L2Update> updates_;
+    std::vector<std::int64_t> snapshot_timestamps_;
 };
 
 }  // namespace lowlatency

@@ -140,12 +140,14 @@ ReplayResult ReplayRunner::run_with_capacity(StrategyT& strategy) {
     const auto wall_start = std::chrono::steady_clock::now();
     std::uint64_t events_processed = 0;
     std::uint64_t last_trade_id = 0;
+    double last_event_price = 0.0;
     std::int64_t last_timestamp_ms = 0;
     bool have_trade_id = false;
     bool have_timestamp = false;
     TradeEvent event;
     while (true) {
         if (ring.try_pop(event)) {
+            last_event_price = event.price;
             if (have_trade_id) {
                 if (event.trade_id == last_trade_id) {
                     ++result.metrics.validation.duplicate_trade_ids;
@@ -191,6 +193,11 @@ ReplayResult ReplayRunner::run_with_capacity(StrategyT& strategy) {
     }
     const auto wall_end = std::chrono::steady_clock::now();
     producer.join();
+
+    const double end_price = book.mid() > 0.0 ? book.mid() : last_event_price;
+    if constexpr (requires { engine.strategy().on_end(end_price); }) {
+        engine.strategy().on_end(end_price);
+    }
 
     const double wall_ms = std::chrono::duration<double, std::milli>(wall_end - wall_start).count();
     const double throughput = wall_ms > 0.0

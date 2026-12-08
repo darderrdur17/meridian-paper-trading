@@ -23,7 +23,7 @@ struct Options {
     std::size_t window = 20;
     double entry_z = 2.0;
     double exit_z = 0.5;
-    double qty = 0.001;
+    double notional = 100.0;
 };
 
 struct TimedTrade {
@@ -62,8 +62,8 @@ bool parse_args(int argc, char** argv, Options& opts) {
             if (!parse_number(value, opts.entry_z)) return false;
         } else if (flag == "--exit-z") {
             if (!parse_number(value, opts.exit_z)) return false;
-        } else if (flag == "--qty") {
-            if (!parse_number(value, opts.qty)) return false;
+        } else if (flag == "--notional" || flag == "--qty") {
+            if (!parse_number(value, opts.notional)) return false;
         } else {
             std::cerr << "Unknown flag: " << flag << "\n";
             return false;
@@ -103,7 +103,11 @@ void write_json(const std::string& path, const lowlatency::StrategyMetrics& m,
     out << "  \"fills\": " << m.fills << ",\n";
     out << "  \"entries\": " << m.buy_fills << ",\n";
     out << "  \"exits\": " << m.sell_fills << ",\n";
-    out << "  \"net_pnl\": " << m.net_pnl << "\n";
+    out << "  \"fees\": " << m.fees << ",\n";
+    out << "  \"gross_pnl\": " << m.gross_pnl << ",\n";
+    out << "  \"net_pnl\": " << m.net_pnl << ",\n";
+    out << "  \"max_drawdown\": " << m.max_drawdown << ",\n";
+    out << "  \"final_inventory\": " << m.final_inventory << "\n";
     out << "}\n";
     if (path.empty()) {
         std::cout << out.str();
@@ -135,11 +139,12 @@ int main(int argc, char** argv) {
     cfg.window = std::max<std::size_t>(2, opts.window);
     cfg.entry_z = opts.entry_z;
     cfg.exit_z = opts.exit_z;
-    cfg.qty = opts.qty;
+    cfg.notional = opts.notional;
     lowlatency::PairsStrategy strategy(cfg, opts.symbol_a, opts.symbol_b);
     for (const auto& item : trades) {
         strategy.on_trade(item.symbol, item.event);
     }
+    strategy.on_end(0.0);
     write_json(opts.output, strategy.metrics(), trades.size());
     return 0;
 }

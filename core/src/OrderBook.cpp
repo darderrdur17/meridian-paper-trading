@@ -109,6 +109,11 @@ std::int64_t OrderBook::consume_ask(std::int64_t limit_price_ticks,
     return remaining;
 }
 
+void OrderBook::clear() noexcept {
+    bids_.clear();
+    asks_.clear();
+}
+
 void OrderBook::canonicalize() noexcept {
     bids_.erase(std::remove_if(bids_.begin(), bids_.end(),
                                [](const InternalLevel& l) { return l.size_scaled <= 0; }),

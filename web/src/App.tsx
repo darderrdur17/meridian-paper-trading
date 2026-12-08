@@ -24,6 +24,22 @@ interface Metrics {
   runtime_error: string;
   audit_valid: boolean;
   audit_error: string;
+  stage_timing_ns?: Record<string, StageStats>;
+  spike_attribution?: SpikeRow[];
+}
+
+interface StageStats {
+  total_ns: number;
+  max_ns: number;
+  mean_ns: number;
+}
+
+interface SpikeRow {
+  sample_index: number;
+  total_ns: number;
+  market_update_ns: number;
+  risk_checks_ns: number;
+  signal_path_ns: number;
 }
 
 interface OrderRow {
@@ -163,6 +179,59 @@ function LatencyChart({ samples }: { samples: number[] }) {
   );
 }
 
+function StageBreakdown({ metrics }: { metrics: Metrics | null }) {
+  const stages = metrics?.stage_timing_ns;
+  const spikes = metrics?.spike_attribution ?? [];
+  if (!stages) {
+    return <div className="empty">No stage timing in metrics.json yet</div>;
+  }
+  const names = ['market_update', 'risk_checks', 'signal_path'];
+  const largest = names.reduce((best, name) =>
+    (stages[name]?.max_ns ?? 0) > (stages[best]?.max_ns ?? 0) ? name : best, names[0]);
+  const top = spikes[0];
+  return (
+    <div>
+      <div className="legend">
+        <span><i className="swatch series-swatch" /> largest max: {largest}</span>
+        {top && <span className="hint">top spike {top.total_ns.toFixed(0)} ns at event sample {top.sample_index}</span>}
+      </div>
+      <table>
+        <thead>
+          <tr><th>Stage</th><th>Mean ns</th><th>Max ns</th><th>Total ns</th></tr>
+        </thead>
+        <tbody>
+          {names.map((name) => (
+            <tr key={name}>
+              <td>{name}</td>
+              <td>{formatNumber(stages[name]?.mean_ns ?? 0, 0)}</td>
+              <td>{formatNumber(stages[name]?.max_ns ?? 0, 0)}</td>
+              <td>{formatNumber(stages[name]?.total_ns ?? 0, 0)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {spikes.length > 0 && (
+        <table>
+          <thead>
+            <tr><th>Sample</th><th>Total</th><th>Market</th><th>Risk</th><th>Signal</th></tr>
+          </thead>
+          <tbody>
+            {spikes.slice(0, 5).map((row) => (
+              <tr key={row.sample_index}>
+                <td>{row.sample_index}</td>
+                <td>{formatNumber(row.total_ns, 0)}</td>
+                <td>{formatNumber(row.market_update_ns, 0)}</td>
+                <td>{formatNumber(row.risk_checks_ns, 0)}</td>
+                <td>{formatNumber(row.signal_path_ns, 0)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  );
+}
+
 function Tile({ label, value }: { label: string; value: string }) {
   return (
     <div>
@@ -287,6 +356,8 @@ function App() {
       <section className="panel">
         <h2>Latency samples</h2>
         <LatencyChart samples={data.latency} />
+        <h3>Stage attribution</h3>
+        <StageBreakdown metrics={m} />
       </section>
 
       <div className="columns">

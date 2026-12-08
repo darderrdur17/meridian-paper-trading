@@ -147,7 +147,21 @@ The fill comparisons were corrected: a resting bid fills only on an aggressive s
   --strategy market-maker --output results/l2_replay.json
 ```
 
-All strategy PnL is simulated. The L2 fixture is a real Binance depth snapshot, but a continuous time-matched depth feed is required for a rigorous book-reconstruction study. Passive fills use `fee_bps` (maker); `taker_fee_bps` is reported for aggressive strategies but is currently zero in practice.
+### Strategy and validation fixes
+
+- `MomentumStrategy` now executes at the trade print, pays taker fees and reports fills, inventory, PnL and drawdown. Use `--momentum-window`, `--momentum-qty` and `--momentum-fee-bps`.
+- `PairsStrategy` uses dollar-neutral leg quantities (`notional / price`) and real log-return PnL with fees. `multi_replay` accepts `--notional` and runs `build/multi_replay --a data/btcusdt_2024-01-01_sample.csv --b data/ethusdt_2024-01-01_sample.csv`.
+- All strategies flatten inventory at the end of the run, so final PnL is realized rather than mark-to-market on a residual position.
+- `validate_l2` now compares like-for-like books at each timestamp in a real, continuously captured Binance depth stream (`data/btcusdt_live_depth_stream.csv` with `data/btcusdt_live_trades_stream.csv`).
+- The paper engine reports per-stage latency totals, maxima and top spike attribution in `metrics.json`; the dashboard shows a stage breakdown under the latency chart.
+
+```bash
+./build/validate_l2 --trades data/btcusdt_live_trades_stream.csv \
+  --l2 data/btcusdt_live_depth_stream.csv --levels 100 \
+  --max-snapshots 12 --output results/l2_validation.json
+```
+
+The time-aligned check still reports a mean absolute mid error around 2.54 USDT and a 99 percent top-price mismatch rate. That is the measured gap of the seeded reconstruction, not a data-alignment artifact. Use `--l2-depth` to replay against the real book instead. Passive fills use `fee_bps` (maker); `taker_fee_bps` applies to momentum, closing fills and other aggressive executions.
 
 ## Documentation
 

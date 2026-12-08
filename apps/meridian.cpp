@@ -228,6 +228,12 @@ int main(int argc, char** argv) {
     lowlatency::LatencyRecorder latency;
     latency.reserve(static_cast<std::size_t>(
         config.max_events > 0 ? config.max_events : 100000));
+    std::vector<std::uint64_t> market_samples;
+    std::vector<std::uint64_t> risk_samples;
+    std::vector<std::uint64_t> signal_samples;
+    market_samples.reserve(latency.samples().capacity());
+    risk_samples.reserve(latency.samples().capacity());
+    signal_samples.reserve(latency.samples().capacity());
 
     std::deque<double> prices;
     std::uint64_t events = 0;
@@ -244,6 +250,9 @@ int main(int argc, char** argv) {
         lowlatency::TradeEvent event;
         if (ring.try_pop(event)) {
             const auto t0 = std::chrono::steady_clock::now();
+            std::uint64_t market_ns = 0;
+            std::uint64_t risk_ns = 0;
+            std::uint64_t signal_ns = 0;
             last_price = event.price;
             last_ts_ms = event.timestamp_ms;
             audit.set_clock(last_ts_ms);
@@ -263,7 +272,10 @@ int main(int argc, char** argv) {
             if (prices.size() > 240) {
                 prices.pop_front();
             }
+            market_ns = static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
+                std::chrono::steady_clock::now() - t0).count());
 
+            const auto risk_start = std::chrono::steady_clock::now();
             if (events % 100 == 0 && std::filesystem::exists(config.kill_switch_path) &&
                 risk.halted() == false) {
                 risk.set_halted(true);
@@ -284,7 +296,10 @@ int main(int argc, char** argv) {
                 }
                 reconciler.reconcile(orders, exchange, risk, audit);
             }
+            risk_ns = static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
+                std::chrono::steady_clock::now() - risk_start).count());
 
+            const auto signal_start = std::chrono::steady_clock::now();
             if (static_cast<int>(events) % config.signal_every_events == 0) {
                 const Signal signal = make_signal(prices, last_price, orders.position_btc(),
                                                   config.order_qty, config.limit_offset_pct);
@@ -309,10 +324,15 @@ int main(int argc, char** argv) {
                                       {"reason", accepted ? "" : error}});
                 }
             }
+            signal_ns = static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
+                std::chrono::steady_clock::now() - signal_start).count());
 
             const auto t1 = std::chrono::steady_clock::now();
             latency.record(static_cast<std::uint64_t>(
                 std::chrono::duration_cast<std::chrono::nanoseconds>(t1 - t0).count()));
+            market_samples.push_back(market_ns);
+            risk_samples.push_back(risk_ns);
+            signal_samples.push_back(signal_ns);
             ++events;
             continue;
         }
@@ -369,6 +389,48 @@ int main(int argc, char** argv) {
     metrics["last_event_ms"] = last_ts_ms;
     metrics["trading_halted"] = risk.halted();
     metrics["runtime_error"] = runtime_error;
+
+    const auto stage_stats = [](const std::vector<std::uint64_t>& values) {
+        std::uint64_t total = 0;
+        std::uint64_t peak = 0;
+        for (const std::uint64_t value : values) {
+            total += value;
+            peak = std::max(peak, value);
+        }
+        return Json{{"total_ns", total}, {"max_ns", peak},
+                    {"mean_ns", values.empty() ? 0.0
+                        : static_cast<double>(total) / static_cast<double>(values.size())}};
+    };
+    metrics["stage_timing_ns"] = Json{
+        {"market_update", stage_stats(market_samples)},
+        {"risk_checks", stage_stats(risk_samples)},
+        {"signal_path", stage_stats(signal_samples)}};
+
+    const auto& all_samples = latency.samples();
+    std::vector<std::size_t> spike_indices(all_samples.size());
+    for (std::size_t i = 0; i < spike_indices.size(); ++i) {
+        spike_indices[i] = i;
+    }
+    std::partial_sort(spike_indices.begin(),
+                      spike_indices.begin() + std::min<std::size_t>(8, spike_indices.size()),
+                      spike_indices.end(),
+                      [&all_samples](std::size_t a, std::size_t b) {
+                          return all_samples[a] > all_samples[b];
+                      });
+    Json spikes = Json::array();
+    for (std::size_t i = 0; i < std::min<std::size_t>(8, spike_indices.size()); ++i) {
+        const std::size_t index = spike_indices[i];
+        if (index >= market_samples.size() || index >= risk_samples.size()
+            || index >= signal_samples.size()) {
+            continue;
+        }
+        spikes.push_back(Json{{"sample_index", index},
+                              {"total_ns", all_samples[index]},
+                              {"market_update_ns", market_samples[index]},
+                              {"risk_checks_ns", risk_samples[index]},
+                              {"signal_path_ns", signal_samples[index]}});
+    }
+    metrics["spike_attribution"] = spikes;
 
     std::string audit_error;
     metrics["audit_valid"] = runtime_failed ? false : audit.verify(audit_error);

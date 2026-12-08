@@ -82,12 +82,14 @@ TEST(MatchingEngineTest, StrategyHookInvoked) {
     LiquidityModel model(cfg);
     OrderBook book(3);
     model.initialize(book, 4200000, 100000000);
-    MomentumStrategy strategy(2);
+    MomentumConfig momentum_cfg;
+    momentum_cfg.window = 2;
+    MomentumStrategy strategy(momentum_cfg);
     MatchingEngine<MomentumStrategy> engine(book, model, strategy);
     engine.apply(make_event(100.0, 1.0, false));
-    EXPECT_EQ(engine.strategy().position(), 0);
+    EXPECT_DOUBLE_EQ(engine.strategy().metrics().final_inventory, 0.0);
     engine.apply(make_event(101.0, 1.0, false));
-    EXPECT_EQ(engine.strategy().position(), 1);
+    EXPECT_GT(engine.strategy().metrics().final_inventory, 0.0);
     EXPECT_EQ(engine.strategy().name(), "momentum");
 }
 

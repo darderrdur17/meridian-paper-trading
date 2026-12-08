@@ -29,6 +29,7 @@ struct Options {
     std::string snapshots_output;
     int sample_seconds = 0;
     MarketMakingConfig mm;
+    MomentumConfig momentum;
     bool help = false;
 };
 
@@ -64,7 +65,9 @@ void print_help() {
     std::cout << "  --mm-markout-cooldown-events <N>\n";
     std::cout << "  --mm-drawdown-limit <X>\n";
     std::cout << "  --mm-queue-position <true|false> --mm-queue-ahead-weight <X>\n";
-    std::cout << "  --mm-dynamic-inventory <true|false>\n\n";
+    std::cout << "  --mm-dynamic-inventory <true|false>\n";
+    std::cout << "Momentum flags:\n";
+    std::cout << "  --momentum-window <N> --momentum-qty <X> --momentum-fee-bps <X>\n\n";
     std::cout << kDisclosure << "\n";
 }
 
@@ -153,6 +156,13 @@ bool parse_args(int argc, char** argv, Options& o) {
         else if (flag == "--mm-queue-position") { if (!parse_bool(value, o.mm.queue_position_enabled)) return false; }
         else if (flag == "--mm-queue-ahead-weight") { if (!parse_double(value, o.mm.queue_ahead_weight)) return false; }
         else if (flag == "--mm-dynamic-inventory") { if (!parse_bool(value, o.mm.dynamic_inventory_budget)) return false; }
+        else if (flag == "--momentum-window") {
+            std::size_t parsed = 0;
+            if (!parse_number(value, parsed)) return false;
+            o.momentum.window = parsed;
+        }
+        else if (flag == "--momentum-qty") { if (!parse_double(value, o.momentum.qty)) return false; }
+        else if (flag == "--momentum-fee-bps") { if (!parse_double(value, o.momentum.fee_bps)) return false; }
         else { std::cerr << "Unknown flag: " << flag << "\n"; return false; }
     }
     return !o.input.empty();
@@ -208,7 +218,7 @@ int main(int argc, char** argv) {
     lowlatency::ReplayRunner runner(cfg);
     lowlatency::ReplayResult result;
     if (o.strategy == "momentum") {
-        result = runner.run(lowlatency::MomentumStrategy{});
+        result = runner.run(lowlatency::MomentumStrategy{o.momentum});
     } else if (o.strategy == "market-maker") {
         result = runner.run(lowlatency::MarketMakingStrategy{o.mm});
     } else {

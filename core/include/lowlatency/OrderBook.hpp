@@ -24,6 +24,7 @@ public:
     std::int64_t consume_ask(std::int64_t limit_price_ticks, std::int64_t amount_scaled);
 
     void canonicalize() noexcept;
+    void clear() noexcept;
 
     const std::vector<InternalLevel>& bids() const noexcept { return bids_; }
     const std::vector<InternalLevel>& asks() const noexcept { return asks_; }

@@ -28,6 +28,7 @@ public:
     explicit MarketMakingStrategy(MarketMakingConfig cfg = {}) noexcept;
 
     void on_trade(const TradeEvent& event, const OrderBook& book);
+    void on_end(double price) noexcept;
     std::string_view name() const noexcept { return "market-maker"; }
     void reset() noexcept;
     StrategyMetrics metrics() const noexcept;
