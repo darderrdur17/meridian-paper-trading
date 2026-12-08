@@ -54,6 +54,9 @@ python3 - "$RUN_CONFIG" "$DATASET" <<'PY'
 import json, sys
 cfg = json.load(open("config/meridian.json"))
 cfg["data_path"] = sys.argv[2]
+# Only this script writes the published dashboard. Local runs point at
+# results/dashboard so they cannot overwrite what the live site serves.
+cfg["dashboard_dir"] = "web/public"
 json.dump(cfg, open(sys.argv[1], "w"), indent=2)
 open(sys.argv[1], "a").write("\n")
 PY
@@ -99,6 +102,25 @@ for p in pathlib.Path("web/public").glob("*.json"):
         if private in text:
             text = text.replace(private, ".")
     p.write_text(text)
+PY
+
+# Bound the published payload. The dashboard tables only need a recent window,
+# and metrics.json still carries full-run totals, so capping the arrays keeps
+# frequent refreshes from bloating the repository. A full day of trades is
+# roughly 130k JSON lines; the caps below hold each refresh to a few hundred.
+python3 - <<'PY'
+import json, pathlib
+caps = {"orders.json": 400, "fills.json": 400, "audit.json": 600, "latency.json": 2000}
+for name, cap in caps.items():
+    p = pathlib.Path("web/public") / name
+    if not p.exists():
+        continue
+    try:
+        data = json.loads(p.read_text())
+    except json.JSONDecodeError:
+        continue
+    if isinstance(data, list) and len(data) > cap:
+        p.write_text(json.dumps(data[-cap:], indent=2) + "\n")
 PY
 
 git add web/public/metrics.json web/public/orders.json web/public/fills.json \

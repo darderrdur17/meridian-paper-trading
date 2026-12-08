@@ -4,7 +4,7 @@
   "data_path": "data/btcusdt_2026-12-05_30m.csv",
   "db_path": "results/meridian.db",
   "audit_path": "results/audit.jsonl",
-  "dashboard_dir": "web/public",
+  "dashboard_dir": "results/dashboard",
   "starting_cash_usdt": 10000.0,
   "order_qty": 0.001,
   "limit_offset_pct": 0.0002,

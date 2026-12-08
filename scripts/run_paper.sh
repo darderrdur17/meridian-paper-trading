@@ -37,12 +37,17 @@ rm -f results/meridian.db \
       results/audit.jsonl.head \
       results/KILL_SWITCH \
       results/meridian_summary.json \
-      web/public/metrics.json \
-      web/public/orders.json \
-      web/public/fills.json \
-      web/public/audit.json \
-      web/public/latency.json
+      results/dashboard/metrics.json \
+      results/dashboard/orders.json \
+      results/dashboard/fills.json \
+      results/dashboard/audit.json \
+      results/dashboard/latency.json
+mkdir -p results/dashboard
 
 ./build/meridian --config "$CONFIG_PATH"
 
-echo "Dashboard JSON written to web/public/"
+# Local runs write to results/dashboard on purpose. Only publish_dashboard.sh
+# writes web/public, so a test run can never overwrite what the live site
+# serves.
+echo "Dashboard JSON written to results/dashboard/ (not published)"
+echo "To publish, run: bash scripts/publish_dashboard.sh [dataset.csv]"
