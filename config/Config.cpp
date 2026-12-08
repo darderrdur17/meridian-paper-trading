@@ -102,6 +102,7 @@ Config Config::load(const std::string& path, std::string& error) {
         if (get_number(raw, "starting_cash_usdt", config.starting_cash_usdt, error) == false) return config;
         if (get_number(raw, "order_qty", config.order_qty, error) == false) return config;
         if (get_number(raw, "limit_offset_pct", config.limit_offset_pct, error) == false) return config;
+        if (get_number(raw, "fee_bps", config.fee_bps, error) == false) return config;
         if (get_number(raw, "max_events", config.max_events, error) == false) return config;
         if (get_number(raw, "signal_every_events", config.signal_every_events, error) == false) return config;
 
@@ -140,6 +141,10 @@ Config Config::load(const std::string& path, std::string& error) {
     }
     if (config.limit_offset_pct < 0.0) {
         error = "limit_offset_pct must not be negative";
+        return config;
+    }
+    if (config.fee_bps < 0.0) {
+        error = "fee_bps must not be negative";
         return config;
     }
     if (config.max_events < 0) {

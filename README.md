@@ -10,10 +10,13 @@ Meridian is a self-hosted, single-venue crypto trading system that turns signals
 
 - 50,747 real Binance BTCUSDT events replayed
 - 111 accepted orders, 97 fills, 0 risk rejections
-- 166 ns median / 1,167 ns p99 per-event replay latency
+- **Gross +1.11 USDT, fees -3.28 USDT, net -2.17 USDT** at a 7.5 bps per-fill fee
+- 333 ns median / 2,083 ns p99 per-event replay latency
 - Hash-chained audit log valid after the full run
-- 6/6 paper test suites pass, 7/7 live-gate test suites pass
+- 10/10 test suites pass
 - MIT licensed
+
+> **Honest result.** The signal captures about 2.6 bps of notional per round trip. Binance Spot VIP0 charges 7.5 bps per side with the BNB discount, so a 15 bps round trip costs roughly six times what the signal earns. The strategy is net negative and the fee line is published on the dashboard rather than hidden. See `docs/PNL_ANALYSIS.md` for the full cost decomposition and the horizon analysis that explains why.
 
 ## What is included
 

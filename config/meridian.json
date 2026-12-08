@@ -8,6 +8,7 @@
   "starting_cash_usdt": 10000.0,
   "order_qty": 0.001,
   "limit_offset_pct": 0.0002,
+  "fee_bps": 7.5,
   "max_events": 0,
   "signal_every_events": 200,
   "risk": {

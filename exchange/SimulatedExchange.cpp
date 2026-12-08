@@ -24,6 +24,7 @@ void SimulatedExchange::reset(double starting_cash_usdt) {
     last_ts_ms_ = 0;
     cash_ = starting_cash_usdt;
     btc_ = 0.0;
+    fees_paid_ = 0.0;
     exchange_id_counter_ = 0;
 }
 
@@ -156,13 +157,15 @@ void SimulatedExchange::try_fill(Pending& pending, double price, std::int64_t ti
 
     if (pending.request.side == "BUY") {
         const double cost = remaining * price;
-        if (cost > cash_) {
+        const double fee = cost * fee_bps_ / 10000.0;
+        if (cost + fee > cash_) {
             pending.status = OrderStatus::Rejected;
             pending.updated_ms = timestamp_ms;
             push_update(pending, "insufficient USDT");
             return;
         }
-        cash_ -= cost;
+        cash_ -= cost + fee;
+        fees_paid_ += fee;
         btc_ += remaining;
     } else {
         if (remaining > btc_) {
@@ -171,8 +174,11 @@ void SimulatedExchange::try_fill(Pending& pending, double price, std::int64_t ti
             push_update(pending, "insufficient BTC");
             return;
         }
+        const double proceeds = remaining * price;
+        const double fee = proceeds * fee_bps_ / 10000.0;
         btc_ -= remaining;
-        cash_ += remaining * price;
+        cash_ += proceeds - fee;
+        fees_paid_ += fee;
     }
 
     const double total_qty = pending.filled_qty + remaining;

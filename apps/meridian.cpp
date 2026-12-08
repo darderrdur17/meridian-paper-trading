@@ -178,6 +178,7 @@ int main(int argc, char** argv) {
     }
 
     meridian::SimulatedExchange exchange(config.starting_cash_usdt);
+    exchange.set_fee_bps(config.fee_bps);
     meridian::RiskEngine risk(config.risk);
     meridian::AuditLog audit(config.audit_path);
     meridian::Storage storage(config.db_path);
@@ -379,10 +380,20 @@ int main(int argc, char** argv) {
     metrics["fills_this_run"] = orders.fills_this_run();
     metrics["latency_ns"] = Json{{"median", stats.median_ns}, {"p99", stats.p99_ns}};
     metrics["position_btc"] = orders.position_btc();
-    metrics["realized_pnl_usdt"] = orders.realized_pnl_usdt();
-    metrics["unrealized_pnl_usdt"] = orders.unrealized_pnl_usdt(last_price);
-    metrics["total_pnl_usdt"] = orders.realized_pnl_usdt() +
-                                orders.unrealized_pnl_usdt(last_price);
+    // OrderManager tracks realized PnL from fill prices only, so it is gross
+    // of fees. Attribute every fee actually paid to realized PnL, which keeps
+    // the published identity Realized + Unrealized = Total exact while making
+    // Total a genuinely net figure. Gross is published alongside it so the
+    // fee drag stays visible instead of disappearing.
+    const double gross_realized = orders.realized_pnl_usdt();
+    const double unrealized = orders.unrealized_pnl_usdt(last_price);
+    const double fees = exchange.fees_paid();
+    metrics["realized_pnl_usdt"] = gross_realized - fees;
+    metrics["unrealized_pnl_usdt"] = unrealized;
+    metrics["total_pnl_usdt"] = gross_realized - fees + unrealized;
+    metrics["fee_bps"] = config.fee_bps;
+    metrics["fees_usdt"] = fees;
+    metrics["gross_pnl_usdt"] = gross_realized + unrealized;
     metrics["starting_cash_usdt"] = config.starting_cash_usdt;
     metrics["ending_cash_usdt"] = ending_cash;
     metrics["last_price"] = last_price;

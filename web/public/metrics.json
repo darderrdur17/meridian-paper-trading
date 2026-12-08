@@ -1,103 +1,106 @@
 {
   "audit_error": "",
   "audit_valid": true,
-  "ending_cash_usdt": 9955.870639087996,
+  "ending_cash_usdt": 9952.593374258491,
   "events_processed": 50747,
+  "fee_bps": 7.5,
+  "fees_usdt": 3.2772648295050004,
   "fills_this_run": 97,
-  "generated_ms": 1796736816136,
+  "generated_ms": 1796738131093,
+  "gross_pnl_usdt": 1.1055690879998876,
   "last_event_ms": 1796460496215,
   "last_price": 45234.93,
   "latency_ns": {
     "median": 333,
-    "p99": 1792
+    "p99": 2083
   },
   "malformed_rows": 0,
   "mode": "paper",
   "orders_submitted": 111,
   "position_btc": 0.001,
-  "realized_pnl_usdt": 1.1292555539998868,
+  "realized_pnl_usdt": -2.148009275505114,
   "risk_rejected": 0,
   "runtime_error": "",
   "schema_version": 2,
   "signals_generated": 111,
   "spike_attribution": [
     {
-      "market_update_ns": 10181292,
+      "market_update_ns": 4213416,
       "risk_checks_ns": 42,
-      "sample_index": 835,
-      "signal_path_ns": 42,
-      "total_ns": 10181458
-    },
-    {
-      "market_update_ns": 5823541,
-      "risk_checks_ns": 42,
-      "sample_index": 3252,
-      "signal_path_ns": 0,
-      "total_ns": 5823708
-    },
-    {
-      "market_update_ns": 333,
-      "risk_checks_ns": 5430042,
-      "sample_index": 45000,
-      "signal_path_ns": 500,
-      "total_ns": 5430958
-    },
-    {
-      "market_update_ns": 292,
-      "risk_checks_ns": 1250,
-      "sample_index": 45600,
-      "signal_path_ns": 3715208,
-      "total_ns": 3716834
-    },
-    {
-      "market_update_ns": 3710500,
-      "risk_checks_ns": 42,
-      "sample_index": 3336,
+      "sample_index": 18756,
       "signal_path_ns": 41,
-      "total_ns": 3710666
+      "total_ns": 4213583
     },
     {
-      "market_update_ns": 84,
-      "risk_checks_ns": 1166,
-      "sample_index": 13200,
-      "signal_path_ns": 3163125,
-      "total_ns": 3164459
-    },
-    {
-      "market_update_ns": 3130000,
-      "risk_checks_ns": 41,
+      "market_update_ns": 3299667,
+      "risk_checks_ns": 0,
       "sample_index": 16660,
       "signal_path_ns": 42,
-      "total_ns": 3130125
+      "total_ns": 3299792
     },
     {
-      "market_update_ns": 2553083,
+      "market_update_ns": 3137042,
+      "risk_checks_ns": 0,
+      "sample_index": 25422,
+      "signal_path_ns": 42,
+      "total_ns": 3137167
+    },
+    {
+      "market_update_ns": 250,
+      "risk_checks_ns": 1542,
+      "sample_index": 30400,
+      "signal_path_ns": 2763916,
+      "total_ns": 2765792
+    },
+    {
+      "market_update_ns": 2693917,
       "risk_checks_ns": 42,
       "sample_index": 34868,
+      "signal_path_ns": 0,
+      "total_ns": 2694042
+    },
+    {
+      "market_update_ns": 2625375,
+      "risk_checks_ns": 0,
+      "sample_index": 6204,
+      "signal_path_ns": 42,
+      "total_ns": 2625500
+    },
+    {
+      "market_update_ns": 2454750,
+      "risk_checks_ns": 42,
+      "sample_index": 24375,
       "signal_path_ns": 41,
-      "total_ns": 2553208
+      "total_ns": 2454917
+    },
+    {
+      "market_update_ns": 2298375,
+      "risk_checks_ns": 41,
+      "sample_index": 20644,
+      "signal_path_ns": 0,
+      "total_ns": 2298542
     }
   ],
   "stage_timing_ns": {
     "market_update": {
-      "max_ns": 10181292,
-      "mean_ns": 3484.6304609139456,
-      "total_ns": 176834542
+      "max_ns": 4213416,
+      "mean_ns": 3063.2204465288587,
+      "total_ns": 155449248
     },
     "risk_checks": {
-      "max_ns": 5430042,
-      "mean_ns": 560.1248349656138,
-      "total_ns": 28424655
+      "max_ns": 520291,
+      "mean_ns": 431.3775395589887,
+      "total_ns": 21891116
     },
     "signal_path": {
-      "max_ns": 3715208,
-      "mean_ns": 2515.2458864563423,
-      "total_ns": 127641183
+      "max_ns": 2763916,
+      "mean_ns": 2320.4173054564803,
+      "total_ns": 117754217
     }
   },
   "starting_cash_usdt": 10000.0,
   "symbol": "BTCUSDT",
-  "total_pnl_usdt": 1.1055690879998876,
+  "total_pnl_usdt": -2.171695741505113,
   "trading_halted": false,
   "unrealized_pnl_usdt": -0.023686465999999202
 }

@@ -129,10 +129,16 @@ struct MarketMakingConfig {
     double half_spread_ticks = 1.0;
     double inventory_skew_ticks = 0.50;
     double max_inventory = 0.50;
-    // fee_bps is the passive/maker rate. The taker rate is exposed for
-    // aggressive strategies; current fills are all passive.
-    double fee_bps = 0.50;
-    double taker_fee_bps = 1.00;
+    // Fee defaults model Binance Spot VIP0 with the 25 percent BNB discount:
+    // maker 7.5 bps, taker 10.0 bps. Earlier revisions used 0.5 bps, which is
+    // roughly 15 times below the cheapest realistic retail rate and made every
+    // result look better than it was. Override these per venue and tier.
+    double fee_bps = 7.50;
+    double taker_fee_bps = 10.00;
+    // Extra slippage applied to forced closes. A market order crossing the
+    // spread pays the half spread plus impact, so closing at the touch alone
+    // understates the cost of flattening inventory.
+    double slippage_bps = 2.00;
 
     // Avellaneda-Stoikov parameters. kappa is calibrated so that the
     // log1p(gamma/kappa)/gamma term is a few ticks at BTC-scale prices.

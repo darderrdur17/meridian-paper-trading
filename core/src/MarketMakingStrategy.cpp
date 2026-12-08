@@ -252,9 +252,12 @@ void MarketMakingStrategy::on_end(double price) noexcept {
         return;
     }
     const double fee = std::fabs(inventory_) * close * cfg_.taker_fee_bps / 10000.0;
-    cash_ += inventory_ * close - fee;
-    fees_ += fee;
-    taker_fees_ += fee;
+    // A forced close is aggressive: it crosses the spread and pays impact.
+    // Charge the adverse side of slippage so the flat-out cost is realistic.
+    const double slip = std::fabs(inventory_) * close * cfg_.slippage_bps / 10000.0;
+    cash_ += inventory_ * close - fee - slip;
+    fees_ += fee + slip;
+    taker_fees_ += fee + slip;
     inventory_ = 0.0;
     ++fills_;
     last_mid_ = close;

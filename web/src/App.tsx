@@ -16,6 +16,12 @@ interface Metrics {
   realized_pnl_usdt: number;
   unrealized_pnl_usdt: number;
   total_pnl_usdt: number;
+  // Net (total_pnl_usdt) already has fees deducted. Gross and fees are
+  // optional so older metrics files still validate, but when present the
+  // dashboard shows the fee drag explicitly.
+  fee_bps?: number;
+  fees_usdt?: number;
+  gross_pnl_usdt?: number;
   starting_cash_usdt: number;
   ending_cash_usdt: number;
   last_price: number;
@@ -344,7 +350,12 @@ function App() {
         <Tile label="Position BTC" value={formatNumber(m?.position_btc, 6)} />
         <Tile label="Realized PnL" value={formatNumber(m?.realized_pnl_usdt)} />
         <Tile label="Unrealized PnL" value={formatNumber(m?.unrealized_pnl_usdt)} />
-        <Tile label="Total PnL" value={formatNumber(m?.total_pnl_usdt)} />
+        <Tile label="Total PnL (net)" value={formatNumber(m?.total_pnl_usdt)} />
+        <Tile label="Gross PnL" value={formatNumber(m?.gross_pnl_usdt)} />
+        <Tile
+          label={m?.fee_bps !== undefined ? `Fees (${m.fee_bps} bps)` : 'Fees'}
+          value={formatNumber(m?.fees_usdt)}
+        />
         <Tile label="Symbol" value={m?.symbol ?? '-'} />
         <Tile label="Malformed" value={m ? String(m.malformed_rows) : '-'} />
         <Tile label="Cash USDT" value={formatNumber(m?.ending_cash_usdt)} />

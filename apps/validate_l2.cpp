@@ -71,10 +71,23 @@ struct Comparison {
     double l2_mid = 0.0;
     double mid_error = 0.0;
     double spread_error = 0.0;
+    // Mismatches counted only within the top kTopLevels of each side. This is
+    // the part of the book that determines whether a resting quote would have
+    // been filled, so it is the only mismatch figure that validates fills.
     std::size_t top_price_mismatches = 0;
-    std::size_t levels_compared = 0;
+    std::size_t top_levels_compared = 0;
+    // Mismatches across the full depth. A model-reconstructed book is not
+    // expected to match a real snapshot level by level far from the touch, so
+    // this is reported for completeness, not as a pass/fail signal.
+    std::size_t all_price_mismatches = 0;
+    std::size_t all_levels_compared = 0;
     double size_rmse_scaled = 0.0;
 };
+
+// Number of levels per side treated as "top of book" for fill-relevant
+// validation. Five is deep enough to cover realistic quote placement while
+// staying close enough to the touch that a model book can plausibly match.
+constexpr std::size_t kTopLevels = 5;
 
 Comparison compare_at(const Options& opts,
                       const std::vector<lowlatency::TradeEvent>& trades,
@@ -120,18 +133,25 @@ Comparison compare_at(const Options& opts,
     const auto compare_levels = [&](const std::vector<lowlatency::InternalLevel>& left,
                                     const std::vector<lowlatency::InternalLevel>& right) {
         for (std::size_t i = 0; i < std::min(left.size(), right.size()); ++i) {
-            if (left[i].price_ticks != right[i].price_ticks) {
-                ++out.top_price_mismatches;
+            const bool price_differs = left[i].price_ticks != right[i].price_ticks;
+            if (price_differs) {
+                ++out.all_price_mismatches;
+            }
+            ++out.all_levels_compared;
+            if (i < kTopLevels) {
+                if (price_differs) {
+                    ++out.top_price_mismatches;
+                }
+                ++out.top_levels_compared;
             }
             const double diff = static_cast<double>(left[i].size_scaled - right[i].size_scaled);
             size_sq += diff * diff;
-            ++out.levels_compared;
         }
     };
     compare_levels(rb, lb);
     compare_levels(ra, la);
-    out.size_rmse_scaled = out.levels_compared > 0
-        ? std::sqrt(size_sq / static_cast<double>(out.levels_compared)) : 0.0;
+    out.size_rmse_scaled = out.all_levels_compared > 0
+        ? std::sqrt(size_sq / static_cast<double>(out.all_levels_compared)) : 0.0;
     return out;
 }
 
@@ -169,14 +189,18 @@ int main(int argc, char** argv) {
     double abs_mid_sum = 0.0;
     double abs_spread_sum = 0.0;
     double rmse_sum = 0.0;
-    std::size_t mismatch_sum = 0;
-    std::size_t level_sum = 0;
+    std::size_t top_mismatch_sum = 0;
+    std::size_t top_level_sum = 0;
+    std::size_t all_mismatch_sum = 0;
+    std::size_t all_level_sum = 0;
     for (const auto& c : comparisons) {
         abs_mid_sum += std::fabs(c.mid_error);
         abs_spread_sum += std::fabs(c.spread_error);
         rmse_sum += c.size_rmse_scaled;
-        mismatch_sum += c.top_price_mismatches;
-        level_sum += c.levels_compared;
+        top_mismatch_sum += c.top_price_mismatches;
+        top_level_sum += c.top_levels_compared;
+        all_mismatch_sum += c.all_price_mismatches;
+        all_level_sum += c.all_levels_compared;
     }
     const double n = static_cast<double>(comparisons.size());
 
@@ -189,8 +213,16 @@ int main(int argc, char** argv) {
     out << "  \"snapshots_compared\": " << comparisons.size() << ",\n";
     out << "  \"mean_abs_mid_error\": " << (n > 0.0 ? abs_mid_sum / n : 0.0) << ",\n";
     out << "  \"mean_abs_spread_error\": " << (n > 0.0 ? abs_spread_sum / n : 0.0) << ",\n";
+    out << "  \"top_levels_per_side\": " << kTopLevels << ",\n";
     out << "  \"top_price_mismatch_fraction\": "
-        << (level_sum > 0 ? static_cast<double>(mismatch_sum) / static_cast<double>(level_sum) : 0.0)
+        << (top_level_sum > 0
+                ? static_cast<double>(top_mismatch_sum) / static_cast<double>(top_level_sum)
+                : 0.0)
+        << ",\n";
+    out << "  \"all_levels_mismatch_fraction\": "
+        << (all_level_sum > 0
+                ? static_cast<double>(all_mismatch_sum) / static_cast<double>(all_level_sum)
+                : 0.0)
         << ",\n";
     out << "  \"mean_size_rmse_scaled\": " << (n > 0.0 ? rmse_sum / n : 0.0) << ",\n";
     out << "  \"snapshots\": [";
@@ -206,7 +238,9 @@ int main(int argc, char** argv) {
             << ", \"mid_error\": " << c.mid_error
             << ", \"spread_error\": " << c.spread_error
             << ", \"top_price_mismatches\": " << c.top_price_mismatches
-            << ", \"levels_compared\": " << c.levels_compared
+            << ", \"top_levels_compared\": " << c.top_levels_compared
+            << ", \"all_price_mismatches\": " << c.all_price_mismatches
+            << ", \"all_levels_compared\": " << c.all_levels_compared
             << ", \"size_rmse_scaled\": " << c.size_rmse_scaled << "}";
     }
     out << "\n  ]\n";

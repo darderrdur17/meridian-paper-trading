@@ -89,6 +89,10 @@ add_executable(multi_replay apps/multi_replay.cpp)
 target_link_libraries(multi_replay PRIVATE meridian_core)
 target_compile_options(multi_replay PRIVATE -Wall -Wextra -Wpedantic)
 
+add_executable(strategy_benchmark apps/benchmark.cpp)
+target_link_libraries(strategy_benchmark PRIVATE meridian_core)
+target_compile_options(strategy_benchmark PRIVATE -Wall -Wextra -Wpedantic)
+
 add_executable(meridianctl apps/meridianctl.cpp)
 target_link_libraries(meridianctl PRIVATE meridian_trading)
 target_compile_options(meridianctl PRIVATE -Wall -Wextra -Wpedantic)

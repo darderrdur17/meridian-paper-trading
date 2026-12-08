@@ -26,6 +26,10 @@ struct Config {
     double starting_cash_usdt{10000.0};
     double order_qty{0.001};
     double limit_offset_pct{0.0002};
+    // Per-fill fee in basis points. Defaults to Binance Spot VIP0 with the
+    // BNB discount (7.5 bps). Set to 0.0 only for explicitly labelled
+    // frictionless comparisons.
+    double fee_bps{7.5};
     int max_events{0};
     int signal_every_events{200};
     RiskLimits risk{RiskEngine::defaults()};

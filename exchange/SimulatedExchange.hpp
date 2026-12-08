@@ -24,6 +24,12 @@ public:
 
     void reset(double starting_cash_usdt);
 
+    // Fee charged on the notional of every fill, in basis points. Set from
+    // config so the simulator cannot silently report a fee-free profit.
+    void set_fee_bps(double fee_bps) { fee_bps_ = fee_bps; }
+    double fee_bps() const { return fee_bps_; }
+    double fees_paid() const { return fees_paid_; }
+
 private:
     struct Pending {
         OrderRequest request;
@@ -44,6 +50,8 @@ private:
     std::int64_t last_ts_ms_{0};
     double cash_{10000.0};
     double btc_{0.0};
+    double fee_bps_{0.0};
+    double fees_paid_{0.0};
     std::uint64_t exchange_id_counter_{0};
 };
 

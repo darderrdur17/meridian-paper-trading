@@ -14,7 +14,9 @@ namespace lowlatency {
 struct MomentumConfig {
     std::size_t window = 20;
     double qty = 0.01;
-    double fee_bps = 1.0;
+    // Binance Spot VIP0 with BNB discount. Was 1.0 bps, which understated the
+    // real cost by roughly 7.5 times.
+    double fee_bps = 7.5;
 };
 
 class MomentumStrategy {
