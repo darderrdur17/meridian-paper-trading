@@ -123,7 +123,7 @@ void MarketMakingStrategy::process_markouts(double mid) {
     }
     if (markout_qty_ > 0.0 && cooldown_until_event_ < event_index_) {
         const double avg = markout_sum_ / markout_qty_;
-        if (avg < -cfg_.markout_threshold_ticks * kTickSize) {
+        if (avg < -cfg_.markout_threshold_ticks * tick_size()) {
             cooldown_until_event_ = event_index_ + cfg_.markout_cooldown_events;
         }
     }
@@ -144,24 +144,28 @@ void MarketMakingStrategy::on_trade(const TradeEvent& event, const OrderBook& bo
     const double reservation = fair_ - risk_term;
 
     double as_half = cfg_.gamma * sigma_price * sigma_price * horizon / 2.0;
-    if (cfg_.gamma > 0.0 && cfg_.kappa > 0.0) {
-        as_half += std::log1p(cfg_.gamma / cfg_.kappa) / cfg_.gamma;
+    if (cfg_.gamma > 0.0 && cfg_.kappa > 0.0 && cfg_.as_price_reference > 0.0) {
+        // Rescale the absolute log term to the instrument's price level. At the
+        // reference price the factor is exactly 1.0, so BTC behaviour is
+        // unchanged; on a cheaper instrument the term no longer swamps price.
+        const double scale = fair_ / cfg_.as_price_reference;
+        as_half += std::log1p(cfg_.gamma / cfg_.kappa) / cfg_.gamma * scale;
     }
     double queue_widen = 0.0;
     if (cfg_.queue_position_enabled) {
         const double max_queue = std::max(queue_ahead_bid_, queue_ahead_ask_);
-        queue_widen = cfg_.queue_ahead_weight * kTickSize
+        queue_widen = cfg_.queue_ahead_weight * tick_size()
             * std::log2(1.0 + from_scaled_size(max_queue));
     }
-    const double cap = std::max(kTickSize, cfg_.max_half_spread_ticks * kTickSize);
-    const double raw_half = cfg_.half_spread_ticks * kTickSize + as_half + queue_widen
+    const double cap = std::max(tick_size(), cfg_.max_half_spread_ticks * tick_size());
+    const double raw_half = cfg_.half_spread_ticks * tick_size() + as_half + queue_widen
         + cfg_.vol_multiplier * cfg_.vol_weight * sigma_price
-        + cfg_.inventory_skew_ticks * kTickSize * std::fabs(inventory_);
+        + cfg_.inventory_skew_ticks * tick_size() * std::fabs(inventory_);
     if (raw_half > cap) {
         ++quote_saturation_events_;
     }
-    const double half = std::clamp(raw_half, kTickSize, cap);
-    const std::int64_t half_ticks = std::llround(half / kTickSize);
+    const double half = std::clamp(raw_half, tick_size(), cap);
+    const std::int64_t half_ticks = std::llround(half / tick_size());
 
     const std::int64_t reservation_ticks = to_ticks(reservation);
     const std::int64_t new_bid = reservation_ticks - half_ticks;

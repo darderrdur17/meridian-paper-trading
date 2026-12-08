@@ -146,6 +146,14 @@ struct MarketMakingConfig {
     double kappa = 50.0;
     double time_horizon = 1.0;
     double max_half_spread_ticks = 25.0;
+    // The A-S log term log1p(gamma/kappa)/gamma is an absolute price quantity
+    // whose scale depends on kappa, which has units of 1/price. kappa was
+    // calibrated at BTC-scale prices, so on a sub-dollar instrument the term
+    // becomes a large fraction of price and saturates the quote cap on every
+    // event. The term is rescaled by fair_value / as_price_reference so it
+    // stays a few ticks at any price level. The default preserves the original
+    // BTC calibration exactly.
+    double as_price_reference = 47000.0;
     FairValueSource fair_value_source = FairValueSource::L2Microprice;
 
     // Queue position and order-flow imbalance.
@@ -184,15 +192,33 @@ public:
     StrategyMetrics metrics() const noexcept { return StrategyMetrics{}; }
 };
 
+// Default tick size for BTCUSDT-style instruments. A run may target an
+// instrument with a different tick: call set_tick_size() before it starts.
+// Everything that converts between price and ticks reads the current value, so
+// a wide-tick instrument is modelled on its own grid instead of being
+// collapsed onto a 0.01 grid, which would make its spread meaningless.
 constexpr double kTickSize = 0.01;
 constexpr double kSizeScale = 1.0e8;
 
+inline double& tick_size_ref() noexcept {
+    static double value = kTickSize;
+    return value;
+}
+
+inline double tick_size() noexcept { return tick_size_ref(); }
+
+inline void set_tick_size(double value) noexcept {
+    if (value > 0.0) {
+        tick_size_ref() = value;
+    }
+}
+
 inline std::int64_t to_ticks(double price) noexcept {
-    return std::llround(price / kTickSize);
+    return std::llround(price / tick_size());
 }
 
 inline double from_ticks(std::int64_t ticks) noexcept {
-    return static_cast<double>(ticks) * kTickSize;
+    return static_cast<double>(ticks) * tick_size();
 }
 
 inline std::int64_t to_scaled_size(double qty) noexcept {

@@ -23,6 +23,9 @@ struct ReplayConfig {
     std::string strategy = "none";
     MarketMakingConfig mm_config;
     std::string l2_depth_path;
+    // Price increment of the instrument being replayed. Defaults to the
+    // BTCUSDT grid; set it before a run on a wide-tick instrument.
+    double tick_size = 0.01;
 };
 
 struct ReplayResult {

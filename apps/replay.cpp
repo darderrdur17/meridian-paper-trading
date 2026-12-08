@@ -28,6 +28,7 @@ struct Options {
     std::string output;
     std::string snapshots_output;
     int sample_seconds = 0;
+    double tick_size = 0.01;
     MarketMakingConfig mm;
     MomentumConfig momentum;
     bool help = false;
@@ -51,7 +52,8 @@ void print_help() {
     std::cout << "  --output <path>                Metrics JSON\n";
     std::cout << "  --snapshots-output <path>      Snapshots JSON\n";
     std::cout << "  --sample-seconds <N>           Profiling repeat window\n";
-    std::cout << "  --l2-depth <path>              Real L2 depth CSV, timestamp_ms,B|A,price,size\n\n";
+    std::cout << "  --l2-depth <path>              Real L2 depth CSV, timestamp_ms,B|A,price,size\n";
+    std::cout << "  --tick-size <X>                Instrument price increment (default 0.01)\n\n";
     std::cout << "Market-making flags:\n";
     std::cout << "  --mm-alpha <X> --mm-gamma <X> --mm-half-spread-ticks <X>\n";
     std::cout << "  --mm-inventory-skew-ticks <X> --mm-max-inventory <X> --mm-fee-bps <X>\n";
@@ -129,6 +131,7 @@ bool parse_args(int argc, char** argv, Options& o) {
         else if (flag == "--output") o.output = std::string(value);
         else if (flag == "--snapshots-output") o.snapshots_output = std::string(value);
         else if (flag == "--sample-seconds") { if (!parse_number(value, o.sample_seconds)) return false; }
+        else if (flag == "--tick-size") { if (!parse_double(value, o.tick_size)) return false; }
         else if (flag == "--mm-alpha") { if (!parse_double(value, o.mm.alpha)) return false; }
         else if (flag == "--mm-gamma") { if (!parse_double(value, o.mm.gamma)) return false; }
         else if (flag == "--mm-half-spread-ticks") { if (!parse_double(value, o.mm.half_spread_ticks)) return false; }
@@ -209,12 +212,16 @@ int main(int argc, char** argv) {
     cfg.sample_seconds = o.sample_seconds;
     cfg.strategy = o.strategy;
     cfg.mm_config = o.mm;
+    cfg.tick_size = o.tick_size;
     cfg.l2_depth_path = o.l2_depth_path;
     cfg.metrics_output = o.output;
     cfg.snapshots_output = o.snapshots_output.empty() && !o.output.empty()
         ? (std::filesystem::path(o.output).parent_path() / "book_snapshots.json").string()
         : o.snapshots_output;
 
+    // Set the price grid before any book or strategy object is constructed so
+    // every tick conversion in this run uses the instrument's real increment.
+    lowlatency::set_tick_size(cfg.tick_size);
     lowlatency::ReplayRunner runner(cfg);
     lowlatency::ReplayResult result;
     if (o.strategy == "momentum") {

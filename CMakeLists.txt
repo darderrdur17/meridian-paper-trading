@@ -97,6 +97,10 @@ add_executable(horizon_backtest apps/horizon_backtest.cpp)
 target_link_libraries(horizon_backtest PRIVATE meridian_core)
 target_compile_options(horizon_backtest PRIVATE -Wall -Wextra -Wpedantic)
 
+add_executable(tick_screen apps/tick_screen.cpp)
+target_link_libraries(tick_screen PRIVATE meridian_core)
+target_compile_options(tick_screen PRIVATE -Wall -Wextra -Wpedantic)
+
 add_executable(meridianctl apps/meridianctl.cpp)
 target_link_libraries(meridianctl PRIVATE meridian_trading)
 target_compile_options(meridianctl PRIVATE -Wall -Wextra -Wpedantic)

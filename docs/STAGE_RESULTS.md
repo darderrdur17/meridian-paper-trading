@@ -39,3 +39,39 @@ Running log of the six-stage PnL roadmap. Each stage records what was built, the
 - Volatility targeting was implemented but never bound (realised hourly sigma stayed below the 0.8% target), so it produced identical results and is not counted as an improvement.
 
 **Gate:** positive after fees on 3+ months (met), 60%+ positive folds (not met), drawdown under cap (met, worst fold 10.0%). **NOT PASSED.** Recorded as a failure rather than tuned into a pass, because tuning channel length against 7 folds would be curve fitting.
+
+## Stage 2: Universe (gate NOT passed)
+
+**Built**
+- `tick_screen` tool: ranks instruments by `tick_size / price` and reports how many ticks of spread are needed to cover a round-trip fee, filtered by a liquidity floor. Fixture `data/tick_screen_2026-12-08.csv` holds 21 verified instruments.
+- Configurable price grid: `set_tick_size()` plus `--tick-size` on `replay`. Previously `kTickSize` was a compile-time 0.01, so no instrument with a different increment could be modelled at all.
+- Price-scale-invariant A-S spread: the `log1p(gamma/kappa)/gamma` term is an absolute price quantity, so on a 0.042 asset it was 48 percent of price and saturated the quote cap on 12,000 of 12,000 events. It is now rescaled by `fair_value / as_price_reference` (default 47,000), which is exactly 1.0 at BTC prices, so BTC results are unchanged (verified: -93.5027 vs -93.504 before).
+
+**Measured**
+
+Screen at 7.5 bps per side, liquidity floor 5M USD:
+
+| Instrument | tick_bps | Ticks needed to cover a 15 bps round trip | Viable |
+|---|---|---|---|
+| PEPEUSDT | 26.95 | 0.6 | yes |
+| APEUSDT | 23.75 | 0.6 | yes |
+| BBUSDT | 23.42 | 0.6 | yes |
+| ENAUSDT | 10.63 | 1.4 | yes |
+| ALGOUSDT | 9.58 | 1.6 | yes |
+| ADAUSDT | 7.67 | 2.0 | yes |
+| BTCUSDT | 0.0021 | **7,164** | no |
+
+Six of 21 liquid instruments clear a one-tick spread against spot fees. BTC needs 7,164 ticks, which is the arithmetic behind the Stage 0 conclusion.
+
+Empirical test on a real 12,000-trade APEUSDT tape with the grid set to 0.0001:
+
+| Run | Fills | Gross | Net |
+|---|---|---|---|
+| Default inventory cap | 43 | -0.0073 | -0.0086 |
+| Notional-equivalent cap | 2 | -25.51 | -25.90 |
+
+Neither produced positive gross edge. Two reasons, both recorded as findings rather than tuned away:
+1. **Fills are adversely selected.** When a trade prints through a 23.75 bps quote, the mid has already moved further than the spread, so gross edge came out at -42 bps on the small-cap run.
+2. **`max_inventory` is in base units**, calibrated for 0.5 BTC. On APE that is 0.02 USDT of position. Scaling it to notional equivalence then lets a single position ride an 11 percent price fall, so inventory drift swamps spread capture and the accounting cannot isolate the spread.
+
+**Gate:** gross edge greater than fee on screened instruments. **NOT PASSED.** The screen correctly identifies candidates, but the strategy does not realise positive gross edge on a real wide-tick tape. A third scale bug (`max_inventory` in base units) is now documented for Stage 3.
