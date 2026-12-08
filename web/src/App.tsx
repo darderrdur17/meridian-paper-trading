@@ -45,6 +45,9 @@ interface Metrics {
   fee_stack?: string;
   fee_stacked?: boolean;
   fee_unverified_layer?: boolean;
+  fee_venue_counterfactual?: boolean;
+  fee_venue_note?: string;
+  data_source?: string;
   strategy?: string;
   ladder_levels?: number;
   // Safety counters and their limits. Optional so older metrics files and
@@ -461,6 +464,21 @@ function App() {
           regime filter: min {m.regime_min_move_bps ?? '-'} bps move, max{' '}
           {m.regime_max_trend_bps ?? '-'} bps trend, inventory cap{' '}
           {m.max_inventory_notional_usdt ?? '-'} USDT
+        </div>
+      ) : null}
+
+      {m?.fee_venue_counterfactual ? (
+        <div
+          className="badge warn"
+          style={{ display: 'inline-block', marginBottom: 16 }}
+          title={m.fee_venue_note ?? 'Fee venue does not match the replay tape'}
+        >
+          counterfactual fee venue
+        </div>
+      ) : null}
+      {m?.fee_venue_note ? (
+        <div className="hint" style={{ fontSize: 12, marginBottom: 16 }}>
+          {m.fee_venue_note} (data source: {m.data_source ?? 'unknown'})
         </div>
       ) : null}
 
