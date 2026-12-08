@@ -101,6 +101,12 @@ add_executable(tick_screen apps/tick_screen.cpp)
 target_link_libraries(tick_screen PRIVATE meridian_core)
 target_compile_options(tick_screen PRIVATE -Wall -Wextra -Wpedantic)
 
+add_executable(fee_tiers apps/fee_tiers.cpp)
+target_compile_options(fee_tiers PRIVATE -Wall -Wextra -Wpedantic)
+
+add_executable(portfolio_alloc apps/portfolio_alloc.cpp)
+target_compile_options(portfolio_alloc PRIVATE -Wall -Wextra -Wpedantic)
+
 add_executable(meridianctl apps/meridianctl.cpp)
 target_link_libraries(meridianctl PRIVATE meridian_trading)
 target_compile_options(meridianctl PRIVATE -Wall -Wextra -Wpedantic)

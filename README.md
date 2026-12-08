@@ -18,6 +18,21 @@ Meridian is a self-hosted, single-venue crypto trading system that turns signals
 
 > **Honest result.** The signal captures about 2.6 bps of notional per round trip. Binance Spot VIP0 charges 7.5 bps per side with the BNB discount, so a 15 bps round trip costs roughly six times what the signal earns. The strategy is net negative and the fee line is published on the dashboard rather than hidden. See `docs/PNL_ANALYSIS.md` for the full cost decomposition and the horizon analysis that explains why.
 
+## Strategy research outcomes
+
+A six-stage programme tested whether the strategy could be made profitable. Three of its six gates failed, and the failures are documented rather than tuned away. Summary in `docs/STAGE_RESULTS.md`:
+
+| Stage | Question | Outcome |
+|---|---|---|
+| 0 Truth | Are the published numbers fee-honest? | Passed. Net -2.17, not +1.11 |
+| 1 Horizon | Does a longer holding period clear the fee? | Failed. BTC 57% positive folds, ETH 43% |
+| 2 Universe | Do wide-tick instruments fix the spread? | Failed. APE gross edge -42 bps |
+| 3 Risk | Can any state escape the kill switch? | Passed. Found and fixed a real bypass |
+| 4 Fee tier | Is a sub-3 bps cost reachable? | Partial. Needs 400M USD monthly volume or a rebate venue |
+| 5 Portfolio | Does diversification help? | Passed as engineering. Correlation 0.937, no benefit |
+
+The one durable conclusion: on BTCUSDT spot at retail fees, the fee floor is larger than any edge available at short horizons, so the venue and the holding period must be decided before the signal is optimised.
+
 ## What is included
 
 - C++20 daemon with a deterministic replay core, signal loop and per-event latency measurement

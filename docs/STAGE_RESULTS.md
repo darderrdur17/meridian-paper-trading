@@ -97,3 +97,69 @@ The first drill run failed: **57 orders were submitted while the kill switch was
 | Kill switch cleared | 111 | false | PASS |
 
 **Gate:** no uncontrolled state across a stress replay. **PASSED.** 10/10 test suites still green, and the PnL accounting identity still holds exactly.
+
+## Stage 4: Fee tier (gate PARTIALLY passed)
+
+**Built**
+- `fee_tiers` tool: the verified Binance Spot VIP0-9 schedule with the 25 percent BNB discount, effective maker/taker and round-trip cost per tier, and the volume required to reach a target cost. Futures tiers above VIP0 are deliberately omitted because the source research marked them unverified.
+
+**Measured**
+
+| Tier | 30d volume USD | Maker (BNB) | Round trip |
+|---|---|---|---|
+| VIP0 | 0 | 7.50 bps | 15.00 bps |
+| VIP3 | 20M | 3.00 bps | 6.00 bps |
+| VIP6 | 400M | 1.50 bps | 3.00 bps |
+| VIP9 | 4B | 0.83 bps | 1.65 bps |
+
+A 3 bps round trip is reachable only at **VIP6, requiring 400M USD of 30-day volume**. That is not attainable for a solo project. The realistic alternatives are USD-M futures at VIP0 (2.0 bps maker, 4.0 bps round trip) and Hyperliquid perpetuals (1.5 bps maker, 3.0 bps round trip, with maker rebate tiers down to -0.3 bps at high maker volume share).
+
+**Gate:** effective cost under 3 bps. **PARTIALLY PASSED.** The model demonstrates the target is reachable only via Hyperliquid rebates or futures, not via Binance Spot tiers at any realistic volume. External execution was out of scope, so this is a modelled result, not a live one.
+
+## Stage 5: Portfolio (gate passed, outcome negative)
+
+**Built**
+- `portfolio_alloc` tool: per-strategy out-of-sample statistics, correlation matrix, and equal, inverse-variance and Sharpe-proportional allocations, with negative-expectancy strategies forced to zero weight.
+
+**Measured**, from the Stage 1 fold returns:
+
+| Strategy | Mean per fold | SD | Sharpe | Worst fold |
+|---|---|---|---|---|
+| trend_btc | +2.34% | 7.68 | 0.305 | -7.44% |
+| trend_eth | -0.82% | 5.48 | -0.149 | -9.30% |
+
+**Correlation: 0.937.**
+
+| Scheme | Mean per fold | Weights |
+|---|---|---|
+| Equal weight | +0.76% | 50 / 50 |
+| Inverse variance | +2.34% | 100 / 0 |
+| Sharpe proportional | +2.34% | 100 / 0 |
+
+Allocation adds nothing, for two independent reasons: the second strategy has negative expectancy so it earns zero weight, and the 0.937 correlation means both are effectively the same bet on BTC trend. There is no diversification to harvest.
+
+**Gate:** Sharpe-based allocation implemented and live gate verified. **PASSED as engineering, negative as a result.** Live refusal re-confirmed (exit code 2). 10/10 paper suites and 11/11 live suites pass.
+
+---
+
+## Overall outcome
+
+| Stage | Gate | Result |
+|---|---|---|
+| 0 Truth | Fees audited, no fee-free claims | **PASSED** |
+| 1 Horizon | 60% positive folds | **NOT PASSED** (BTC 57%, ETH 43%) |
+| 2 Universe | Gross edge > fee on screened instruments | **NOT PASSED** (APE gross edge -42 bps) |
+| 3 Execution and risk | No uncontrolled state | **PASSED** (found and fixed a real halt bypass) |
+| 4 Fee tier | Effective cost under 3 bps | **PARTIALLY PASSED** (needs 400M USD volume or a rebate venue) |
+| 5 Portfolio | Sharpe allocation, live gate intact | **PASSED** as engineering, negative as a result |
+
+Three gates failed. That is the honest outcome, and it is more informative than a clean sweep would have been.
+
+What the work established:
+
+1. **The binding constraint is cost, not signal.** At 15 bps round trip on BTC spot, the largest available 200-event move (10 bps) cannot pay for a trade. No signal improvement fixes that.
+2. **Two of the three fixes were real bugs, not calibration choices.** The engine hardcoded a 0.01 tick and an A-S term calibrated for BTC prices, so it could not represent any other instrument at all. Both are now fixed with BTC output unchanged.
+3. **The only strategy with positive expectancy is trend following**, and it is regime-dependent: it earned its return shorting one downtrend and failed to generalise to ETH.
+4. **The safety layer is the strongest part of the project.** The kill-switch drill found a genuine bypass where duplicate suppression ran before the risk check, letting a halted engine report 57 accepted orders. That is exactly the class of defect the drill exists to catch.
+
+The realistic next step is not another strategy. It is to decide the venue first (USD-M futures at 4 bps, or a rebate venue), then re-run Stages 1 and 2 on that cost structure, where the arithmetic is no longer hopeless.
