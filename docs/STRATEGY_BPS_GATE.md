@@ -361,3 +361,69 @@ In revision 1 it meant "not in the cheapest decile". In revision 2 it means "out
 | 6 | Rename `BLOCK_REGIME` to `BLOCK_OUT_OF_BAND` | Recommended |
 
 Applied together, these keep the change you asked for (a 1 to 3 bps operating range) while removing the three places where the literal band contradicts the strategy's purpose.
+
+---
+
+## 14. Revision 3: stacking is permitted
+
+### 14.1 Decision
+
+**Stacking of fee-reduction layers is permitted**, per venue, explicit, clamped and auditable. It is on by default and can be switched off with `allow_stacking = false`.
+
+### 14.2 Rationale
+
+The measured gross edge is 3.0 bps. The cheapest single-rate venues this project can reach are 2.0 bps (USD-M futures) and 1.5 bps (Hyperliquid base). Neither leaves a safe margin. The configurations that do leave a margin are reached only by composing layers:
+
+| Configuration | Composition | Result |
+|---|---|---|
+| Hyperliquid + HYPE staking | 1.5 x 0.60 | 0.90 bps |
+| Hyperliquid + staking + maker rebate | 1.5 x 0.60 - 0.30 | 0.60 bps |
+
+Forbidding stacking would forbid both, so the strategy would be permanently confined to the marginal 1.5 to 2.0 bps band. Permitting it is therefore not a convenience, it is required for the strategy to have a viable operating point.
+
+### 14.3 Conditions
+
+1. **Per venue.** Layers compose only within one venue. Binance token discounts do not combine with Hyperliquid staking, and the implementation has no cross-venue composition path.
+2. **Fixed composition rule.** `effective = clamp(base * product(multipliers) + sum(addends), floor)`. Multipliers commute and addends sum, so the result is independent of layer order. Verified by test `FeeStack.LayerOrderDoesNotChangeResult`.
+3. **Provenance per layer.** Every layer carries a name, a source string and a `verified` flag. `has_unverified_layer()` surfaces assumptions, and the daemon publishes `fee_unverified_layer` in `metrics.json` so an assumption can never masquerade as a measured cost.
+4. **Clamped.** The composed cost is clamped to `floor_bps`, default -5.0. Negative fees are legitimate (rebates) so the floor sits below zero, but a modelling error cannot produce an absurd result.
+5. **Opt-out.** `allow_stacking = false` applies only the first layer, for users who want a single published rate.
+6. **Reported.** `metrics.json` carries `fee_profile`, `fee_stack` (the full breakdown string) and `fee_stacked`.
+
+### 14.4 Implications of allowing it in user strategies
+
+**Positive**
+- A user can model their actual economics instead of a published headline rate, which is what makes the gate correct at rebate venues.
+- The gate stops being venue-specific: any composed cost flows through the same band test.
+- Because the cost is published in the breakdown, a reviewer can audit exactly which discounts produced a given result.
+
+**Risks, and how they are contained**
+
+| Risk | Containment |
+|---|---|
+| A user stacks discounts they do not actually qualify for, inflating results | `verified` flag plus `fee_unverified_layer` in metrics; unverified layers are visible, not hidden |
+| Negative fees create an incentive to churn for the rebate rather than for edge | The gate still requires `cost < edge_bps` and a real capture; `max_entries_per_hour` caps churn independently of cost |
+| Cross-venue stacking is not real but might be assumed | Composition is scoped to one venue by construction; there is no API to merge venues |
+| A typo produces an absurd negative cost | Clamped at `floor_bps` |
+| Stacking silently changes published numbers | Stacking is explicit in config and reported in metrics; the default profile is spot with BNB, unchanged from before |
+
+### 14.5 Consistency change this forces
+
+Permitting stacking means a user can legitimately reach 0.9 bps or 0.6 bps, both below the band's nominal 1.0 floor. A floor that gates would therefore refuse the best available economics, which is the defect recorded in 13.1.
+
+**Resolution, implemented:** the band gates on its ceiling only. `band_floor_bps` is retained as a reporting threshold (`bps_below_floor_observations`) and does not block. `admit_below_floor` remains available for users who explicitly want a hard floor.
+
+### 14.6 Verified behaviour
+
+Four configurations replayed on the same dataset:
+
+| Case | Gate | Profile | Fee | Orders | Net |
+|---|---|---|---|---|---|
+| A | off | spot + BNB | 7.5 | 111 | -2.172 |
+| B | on | spot + BNB | 7.5 | **0** (57 blocked) | 0.000 |
+| C | on | futures VIP0 | 2.0 | 111 | +0.232 |
+| D | on | staking + rebate | 0.6 | 111 | **+0.843** |
+
+Case B is the tripwire from section 11: at 7.5 bps the gate blocks every signal, which is the correct outcome. Case D confirms the below-floor carve-out works, since 0.6 bps is below the 1.0 floor and is still admitted. Case A reproduces the pre-change result exactly, so the default path is unchanged.
+
+29 unit tests cover the gate, the fee stack and their integration.

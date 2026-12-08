@@ -23,6 +23,8 @@
 #include "common/paths.hpp"
 #include "config/Config.hpp"
 #include "exchange/SimulatedExchange.hpp"
+#include <lowlatency/BpsGate.hpp>
+#include <lowlatency/FeeStack.hpp>
 #include "execution/OrderManager.hpp"
 #include "reconcile/Reconciler.hpp"
 #include "risk/RiskEngine.hpp"
@@ -104,6 +106,42 @@ bool write_json_atomic(const std::filesystem::path& path, const Json& value, std
     return true;
 }
 
+// Named fee stacks. Stacking is permitted by design: it is the only route to
+// the sub-1 bps costs that make a thin edge viable, so the profiles below
+// compose a base rate with token discounts and maker rebates.
+lowlatency::FeeStackConfig fee_stack_for(const std::string& profile) {
+    using lowlatency::FeeLayer;
+    lowlatency::FeeStackConfig cfg;
+    cfg.venue = profile;
+    if (profile == "spot_vip0") {
+        cfg.base_maker_bps = 10.0;
+    } else if (profile == "spot_vip0_bnb") {
+        cfg.base_maker_bps = 10.0;
+        cfg.layers.push_back(FeeLayer{"bnb_25pct", 0.75, 0.0,
+                                      "binance fee schedule 2026-12-08", true});
+    } else if (profile == "futures_vip0") {
+        cfg.base_maker_bps = 2.0;
+    } else if (profile == "hl_base") {
+        cfg.base_maker_bps = 1.5;
+    } else if (profile == "hl_staked") {
+        cfg.base_maker_bps = 1.5;
+        cfg.layers.push_back(FeeLayer{"hype_stake_40pct", 0.60, 0.0,
+                                      "hyperliquid docs 2026-12-08", true});
+    } else if (profile == "hl_rebate") {
+        cfg.base_maker_bps = 1.5;
+        cfg.layers.push_back(FeeLayer{"hype_stake_40pct", 0.60, 0.0,
+                                      "hyperliquid docs 2026-12-08", true});
+        cfg.layers.push_back(FeeLayer{"maker_rebate", 1.0, -0.30,
+                                      "hyperliquid docs 2026-12-08", true});
+    } else {
+        // Unknown profile: fall back to spot with the BNB discount rather than
+        // silently assuming a favourable rate.
+        cfg.base_maker_bps = 10.0;
+        cfg.layers.push_back(FeeLayer{"bnb_25pct", 0.75, 0.0, "fallback", false});
+    }
+    return cfg;
+}
+
 struct Signal {
     bool should_trade{false};
     std::string side;
@@ -177,8 +215,27 @@ int main(int argc, char** argv) {
         return 2;
     }
 
+    // Compose the named fee stack. This overrides the flat fee_bps so stacking
+    // is applied consistently wherever the cost is reported.
+    const lowlatency::FeeStack fee_stack(fee_stack_for(config.fee_profile));
+    const double effective_fee_bps = fee_stack.effective_bps();
+
+    lowlatency::BpsGateConfig gate_cfg;
+    gate_cfg.fee_bps = effective_fee_bps;
+    gate_cfg.edge_bps = config.bps_edge_bps;
+    gate_cfg.band_floor_bps = config.bps_band_floor;
+    gate_cfg.band_ceil_bps = config.bps_band_ceil;
+    gate_cfg.min_capture_bps = config.bps_min_capture;
+    gate_cfg.stability_samples = static_cast<std::size_t>(std::max(1, config.bps_stability_samples));
+    gate_cfg.window = static_cast<std::size_t>(std::max(1, config.bps_window));
+    gate_cfg.warmup = static_cast<std::size_t>(std::max(0, config.bps_warmup));
+    lowlatency::BpsGate bps_gate(gate_cfg);
+    // The signal quotes limit_offset_pct away from the last price, so that
+    // offset is the half spread it can capture per fill.
+    const double capture_bps = config.limit_offset_pct * 10000.0;
+
     meridian::SimulatedExchange exchange(config.starting_cash_usdt);
-    exchange.set_fee_bps(config.fee_bps);
+    exchange.set_fee_bps(effective_fee_bps);
     meridian::RiskEngine risk(config.risk);
     meridian::AuditLog audit(config.audit_path);
     meridian::Storage storage(config.db_path);
@@ -242,6 +299,8 @@ int main(int argc, char** argv) {
     std::uint64_t accepted_orders = 0;
     std::uint64_t risk_rejected = 0;
     std::uint64_t post_only_rejected = 0;
+    std::uint64_t bps_blocked = 0;
+    std::uint64_t last_price_event = 0;
     std::int64_t last_ts_ms = 0;
     double last_price = 0.0;
     std::int64_t current_day = -1;
@@ -269,6 +328,7 @@ int main(int argc, char** argv) {
             }
 
             exchange.on_market_price(last_price, last_ts_ms);
+            last_price_event = events;
             orders.apply_updates(exchange.poll_updates());
             prices.push_back(last_price);
             if (prices.size() > 240) {
@@ -302,6 +362,9 @@ int main(int argc, char** argv) {
                 std::chrono::steady_clock::now() - risk_start).count());
 
             const auto signal_start = std::chrono::steady_clock::now();
+            // Feed the gate every event so its distribution comes from the
+            // whole stream rather than only from signal points.
+            bps_gate.observe(effective_fee_bps, capture_bps, events);
             if (static_cast<int>(events) % config.signal_every_events == 0) {
                 const Signal signal = make_signal(prices, last_price, orders.position_btc(),
                                                   config.order_qty, config.limit_offset_pct);
@@ -313,10 +376,16 @@ int main(int argc, char** argv) {
                     // pay the 10 bps taker fee instead of the 7.5 bps maker
                     // fee. With a positive limit_offset_pct this never fires,
                     // which is exactly what makes it a safe invariant.
+                    const bool gate_allows =
+                        !config.bps_gate_enabled ||
+                        bps_gate.decide(events, last_price_event) ==
+                            lowlatency::GateDecision::Allow;
                     const bool would_cross =
                         (signal.side == "BUY" && signal.price >= last_price) ||
                         (signal.side == "SELL" && signal.price <= last_price);
-                    if (would_cross) {
+                    if (!gate_allows) {
+                        ++bps_blocked;
+                    } else if (would_cross) {
                         ++post_only_rejected;
                         audit.append("post_only_rejected",
                                      Json{{"side", signal.side},
@@ -418,9 +487,22 @@ int main(int argc, char** argv) {
     metrics["realized_pnl_usdt"] = gross_realized - fees;
     metrics["unrealized_pnl_usdt"] = unrealized;
     metrics["total_pnl_usdt"] = gross_realized - fees + unrealized;
-    metrics["fee_bps"] = config.fee_bps;
+    metrics["fee_bps"] = effective_fee_bps;
     metrics["fees_usdt"] = fees;
     metrics["gross_pnl_usdt"] = gross_realized + unrealized;
+    // Fee stack provenance and cost-floor gate telemetry. Publishing the
+    // breakdown makes it auditable which discounts were composed.
+    metrics["fee_profile"] = config.fee_profile;
+    metrics["fee_stack"] = fee_stack.breakdown();
+    metrics["fee_stacked"] = fee_stack.stacked();
+    metrics["fee_unverified_layer"] = fee_stack.has_unverified_layer();
+    metrics["bps_gate_enabled"] = config.bps_gate_enabled;
+    metrics["bps_current"] = bps_gate.current_cost_bps();
+    metrics["bps_min_observed"] = bps_gate.min_observed_bps();
+    metrics["bps_p50"] = bps_gate.p50_bps();
+    metrics["bps_gate_allowed"] = bps_gate.allowed();
+    metrics["bps_gate_blocked"] = bps_blocked;
+    metrics["bps_below_floor_observations"] = bps_gate.below_floor_observations();
     metrics["starting_cash_usdt"] = config.starting_cash_usdt;
     metrics["ending_cash_usdt"] = ending_cash;
     metrics["last_price"] = last_price;

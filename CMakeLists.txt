@@ -23,6 +23,7 @@ add_library(meridian_core STATIC
     core/src/MarketMakingStrategy.cpp
     core/src/PairsStrategy.cpp
     core/src/L2DepthSource.cpp
+    core/src/BpsGate.cpp
 )
 target_include_directories(meridian_core PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/core/include"
@@ -128,6 +129,7 @@ set(MERIDIAN_CORE_TESTS
     test_momentum_strategy
     test_pairs_strategy
     test_l2_depth_source
+    test_bps_gate
 )
 foreach(test_name IN LISTS MERIDIAN_CORE_TESTS)
     add_executable(${test_name} "core/tests/${test_name}.cpp")

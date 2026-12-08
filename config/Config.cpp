@@ -103,6 +103,15 @@ Config Config::load(const std::string& path, std::string& error) {
         if (get_number(raw, "order_qty", config.order_qty, error) == false) return config;
         if (get_number(raw, "limit_offset_pct", config.limit_offset_pct, error) == false) return config;
         if (get_number(raw, "fee_bps", config.fee_bps, error) == false) return config;
+        if (get_string(raw, "fee_profile", config.fee_profile, error) == false) return config;
+        if (get_bool(raw, "bps_gate_enabled", config.bps_gate_enabled, error) == false) return config;
+        if (get_number(raw, "bps_edge_bps", config.bps_edge_bps, error) == false) return config;
+        if (get_number(raw, "bps_band_floor", config.bps_band_floor, error) == false) return config;
+        if (get_number(raw, "bps_band_ceil", config.bps_band_ceil, error) == false) return config;
+        if (get_number(raw, "bps_min_capture", config.bps_min_capture, error) == false) return config;
+        if (get_number(raw, "bps_stability_samples", config.bps_stability_samples, error) == false) return config;
+        if (get_number(raw, "bps_window", config.bps_window, error) == false) return config;
+        if (get_number(raw, "bps_warmup", config.bps_warmup, error) == false) return config;
         if (get_number(raw, "max_events", config.max_events, error) == false) return config;
         if (get_number(raw, "signal_every_events", config.signal_every_events, error) == false) return config;
 

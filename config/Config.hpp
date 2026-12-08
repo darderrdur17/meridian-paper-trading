@@ -30,6 +30,19 @@ struct Config {
     // BNB discount (7.5 bps). Set to 0.0 only for explicitly labelled
     // frictionless comparisons.
     double fee_bps{7.5};
+    // Named fee stack. When set, overrides fee_bps with the composed cost.
+    // Permitted values: spot_vip0, spot_vip0_bnb, futures_vip0, hl_base,
+    // hl_staked, hl_rebate.
+    std::string fee_profile{"spot_vip0_bnb"};
+    // Cost-floor gate. Disabled by default so published behaviour is unchanged.
+    bool bps_gate_enabled{false};
+    double bps_edge_bps{3.0};
+    double bps_band_floor{1.0};
+    double bps_band_ceil{3.0};
+    double bps_min_capture{0.5};
+    int bps_stability_samples{20};
+    int bps_window{5000};
+    int bps_warmup{500};
     int max_events{0};
     int signal_every_events{200};
     RiskLimits risk{RiskEngine::defaults()};
