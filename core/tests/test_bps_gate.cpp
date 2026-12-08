@@ -1,9 +1,11 @@
 #include <gtest/gtest.h>
 
 #include <deque>
+#include <string>
 
 #include <lowlatency/BpsGate.hpp>
 #include <lowlatency/FeeStack.hpp>
+#include <lowlatency/FeeVenue.hpp>
 #include <lowlatency/RegimeFilter.hpp>
 
 using lowlatency::BpsGate;
@@ -432,4 +434,37 @@ TEST(RegimeFilter, SameInputProducesSameDecision) {
                                               kMaxTrendBps, second);
     EXPECT_EQ(a, b);
     EXPECT_DOUBLE_EQ(first, second);
+}
+
+// --- fee venue labelling ------------------------------------------------
+
+TEST(FeeVenue, HlProfileOnBinanceTapeIsCounterfactual) {
+    EXPECT_EQ(lowlatency::data_source_from_path("/data/btcusdt_2026-12-08_full.csv"),
+              "binance");
+    EXPECT_TRUE(lowlatency::fee_venue_counterfactual("hl_rebate", "binance", true));
+    EXPECT_TRUE(lowlatency::fee_venue_counterfactual("hl_staked", "unknown", true));
+    const std::string note = lowlatency::fee_venue_note("hl_rebate", "binance", true);
+    EXPECT_NE(note.find("counterfactual simulation"), std::string::npos);
+    EXPECT_NE(note.find("not live validated"), std::string::npos);
+}
+
+TEST(FeeVenue, SpotProfileOnBinanceTapeIsNotCounterfactual) {
+    EXPECT_FALSE(lowlatency::fee_venue_counterfactual("spot_vip0", "binance", true));
+    EXPECT_FALSE(lowlatency::fee_venue_counterfactual("futures_vip0", "binance", true));
+}
+
+TEST(FeeVenue, HlProfileOnHyperliquidTapeIsNotCounterfactual) {
+    EXPECT_EQ(lowlatency::data_source_from_path("data/hyperliquid_btcusdt.csv"),
+              "hyperliquid");
+    EXPECT_FALSE(lowlatency::fee_venue_counterfactual("hl_rebate", "hyperliquid", true));
+}
+
+TEST(FeeVenue, LiveStartRefusedForCounterfactualProfile) {
+    // This is the predicate main() uses before constructing any exchange or
+    // storage object. Live mode is refused even on a Hyperliquid-sourced tape
+    // because no live venue validation exists in this build.
+    EXPECT_TRUE(lowlatency::live_start_forbidden("hl_rebate", "binance", "live"));
+    EXPECT_TRUE(lowlatency::live_start_forbidden("hl_rebate", "hyperliquid", "live"));
+    EXPECT_FALSE(lowlatency::live_start_forbidden("hl_rebate", "binance", "paper"));
+    EXPECT_FALSE(lowlatency::live_start_forbidden("spot_vip0", "binance", "live"));
 }

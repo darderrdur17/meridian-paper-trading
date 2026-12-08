@@ -25,6 +25,7 @@
 #include "exchange/SimulatedExchange.hpp"
 #include <lowlatency/BpsGate.hpp>
 #include <lowlatency/FeeStack.hpp>
+#include <lowlatency/FeeVenue.hpp>
 #include <lowlatency/LatencySampling.hpp>
 #include <lowlatency/RegimeFilter.hpp>
 #include "execution/OrderManager.hpp"
@@ -202,6 +203,19 @@ int main(int argc, char** argv) {
     const auto config = meridian::Config::load(args.config_path, error);
     if (error.empty() == false) {
         std::cerr << "config error: " << error << "\n";
+        return 2;
+    }
+
+    // Label the venue before any exchange, audit or storage object exists.
+    // A modeled Hyperliquid fee on Binance tape must never be paired with a
+    // live config, even if the existing live triple gate were misused.
+    const std::string data_source = lowlatency::data_source_from_path(config.data_path);
+    const bool fee_venue_counterfactual = lowlatency::fee_venue_counterfactual(
+        config.fee_profile, data_source, config.mode == "paper");
+    if (lowlatency::live_start_forbidden(config.fee_profile, data_source, config.mode)) {
+        std::cerr << "refusing to start: fee_profile " << config.fee_profile
+                  << " is counterfactual for data source " << data_source
+                  << " and cannot be used with mode=" << config.mode << "\n";
         return 2;
     }
 
@@ -695,6 +709,10 @@ int main(int argc, char** argv) {
     // Fee stack provenance and cost-floor gate telemetry. Publishing the
     // breakdown makes it auditable which discounts were composed.
     metrics["fee_profile"] = config.fee_profile;
+    metrics["data_source"] = data_source;
+    metrics["fee_venue_counterfactual"] = fee_venue_counterfactual;
+    metrics["fee_venue_note"] = lowlatency::fee_venue_note(
+        config.fee_profile, data_source, fee_venue_counterfactual);
     metrics["strategy"] = config.strategy;
     metrics["ladder_levels"] = config.ladder_levels;
     metrics["fee_stack"] = fee_stack.breakdown();
