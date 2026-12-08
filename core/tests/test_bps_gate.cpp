@@ -331,6 +331,23 @@ TEST(BpsGateLifecycle, HoldingTimeExit) {
     EXPECT_TRUE(gate.should_exit(2.0, 11, false));
 }
 
+TEST(BpsGateLifecycle, ExitStaysTrueEveryEventUntilOnExit) {
+    BpsGateConfig cfg = base_config();
+    cfg.max_hold_events = 10;
+    BpsGate gate(cfg);
+    gate.observe(2.0, 2.0, 1);
+    gate.on_entry(1);
+    // The exit side stays true on every later event until on_exit, which is
+    // why the daemon's flatten_pending flag is required: one accepted SELL
+    // must suppress duplicate flattens while it rests.
+    for (std::uint64_t event = 11; event <= 20; ++event) {
+        gate.observe(2.0, 2.0, event);
+        EXPECT_TRUE(gate.should_exit(2.0, event, false));
+    }
+    gate.on_exit();
+    EXPECT_FALSE(gate.should_exit(2.0, 21, false));
+}
+
 TEST(BpsGateLifecycle, OnExitResetsHoldingState) {
     BpsGateConfig cfg = base_config();
     cfg.max_hold_events = 10;
