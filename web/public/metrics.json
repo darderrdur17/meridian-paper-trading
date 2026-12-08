@@ -7,13 +7,13 @@
   "fee_bps": 7.5,
   "fees_usdt": 61.25108688573905,
   "fills_this_run": 1724,
-  "generated_ms": 1796739653203,
+  "generated_ms": 1796739684762,
   "gross_pnl_usdt": 24.507623783999698,
   "last_event_ms": 1796738439338,
   "last_price": 47610.49,
   "latency_ns": {
-    "median": 7541,
-    "p99": 18209
+    "median": 7208,
+    "p99": 16625
   },
   "malformed_rows": 0,
   "mode": "paper",
@@ -27,77 +27,77 @@
   "signals_generated": 1762,
   "spike_attribution": [
     {
-      "market_update_ns": 32390542,
-      "risk_checks_ns": 41,
-      "sample_index": 263060,
-      "signal_path_ns": 42,
-      "total_ns": 32390709
-    },
-    {
-      "market_update_ns": 7375,
-      "risk_checks_ns": 3625,
-      "sample_index": 342800,
-      "signal_path_ns": 27223750,
-      "total_ns": 27234833
-    },
-    {
-      "market_update_ns": 11375,
-      "risk_checks_ns": 4916,
-      "sample_index": 695200,
-      "signal_path_ns": 26122834,
-      "total_ns": 26139208
-    },
-    {
-      "market_update_ns": 11875,
-      "risk_checks_ns": 20940250,
-      "sample_index": 733000,
-      "signal_path_ns": 667,
-      "total_ns": 20952875
-    },
-    {
-      "market_update_ns": 11875,
-      "risk_checks_ns": 6667,
-      "sample_index": 733400,
-      "signal_path_ns": 17753833,
-      "total_ns": 17772500
-    },
-    {
-      "market_update_ns": 10853709,
+      "market_update_ns": 27743833,
       "risk_checks_ns": 0,
-      "sample_index": 263134,
-      "signal_path_ns": 42,
-      "total_ns": 10853834
+      "sample_index": 203068,
+      "signal_path_ns": 41,
+      "total_ns": 27744000
     },
     {
-      "market_update_ns": 9707584,
+      "market_update_ns": 8500,
+      "risk_checks_ns": 995125,
+      "sample_index": 502000,
+      "signal_path_ns": 25607583,
+      "total_ns": 26611250
+    },
+    {
+      "market_update_ns": 21672875,
       "risk_checks_ns": 42,
-      "sample_index": 377886,
-      "signal_path_ns": 42,
-      "total_ns": 9707750
+      "sample_index": 203502,
+      "signal_path_ns": 41,
+      "total_ns": 21673041
     },
     {
-      "market_update_ns": 5250,
-      "risk_checks_ns": 1258584,
-      "sample_index": 263000,
-      "signal_path_ns": 8329166,
-      "total_ns": 9593083
+      "market_update_ns": 18274375,
+      "risk_checks_ns": 0,
+      "sample_index": 644220,
+      "signal_path_ns": 41,
+      "total_ns": 18274500
+    },
+    {
+      "market_update_ns": 18152667,
+      "risk_checks_ns": 41,
+      "sample_index": 644214,
+      "signal_path_ns": 42,
+      "total_ns": 18152834
+    },
+    {
+      "market_update_ns": 13757959,
+      "risk_checks_ns": 41,
+      "sample_index": 203261,
+      "signal_path_ns": 42,
+      "total_ns": 13758084
+    },
+    {
+      "market_update_ns": 11950625,
+      "risk_checks_ns": 42,
+      "sample_index": 644367,
+      "signal_path_ns": 0,
+      "total_ns": 11950791
+    },
+    {
+      "market_update_ns": 8370666,
+      "risk_checks_ns": 42,
+      "sample_index": 263328,
+      "signal_path_ns": 0,
+      "total_ns": 8370791
     }
   ],
   "stage_timing_ns": {
     "market_update": {
-      "max_ns": 32390542,
-      "mean_ns": 10219.40504275447,
-      "total_ns": 7823302020
+      "max_ns": 27743833,
+      "mean_ns": 9884.009051198249,
+      "total_ns": 7566544985
     },
     "risk_checks": {
-      "max_ns": 20940250,
-      "mean_ns": 945.4891696515112,
-      "total_ns": 723804106
+      "max_ns": 1586666,
+      "mean_ns": 889.0718661744612,
+      "total_ns": 680614742
     },
     "signal_path": {
-      "max_ns": 27223750,
-      "mean_ns": 2873.6195113476347,
-      "total_ns": 2199853439
+      "max_ns": 25607583,
+      "mean_ns": 2633.80948592747,
+      "total_ns": 2016270711
     }
   },
   "starting_cash_usdt": 10000.0,
