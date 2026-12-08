@@ -55,6 +55,11 @@ struct StrategySnapshot {
     double ask_quote = 0.0;
     double inventory = 0.0;
     double equity = 0.0;
+    double ofi = 0.0;
+    double sigma = 0.0;
+    double queue_ahead_bid = 0.0;
+    double queue_ahead_ask = 0.0;
+    double markout_avg = 0.0;
 };
 
 struct LatencyStats {
@@ -81,6 +86,11 @@ struct StrategyMetrics {
     double adverse_selection_cost = 0.0;
     double on_trade_total_ns = 0.0;
     std::uint64_t on_trade_calls = 0;
+    std::uint64_t suppressed_fills = 0;
+    double final_sigma = 0.0;
+    double final_ofi = 0.0;
+    double markout_avg = 0.0;
+    bool halted = false;
 };
 
 struct InputValidationStats {
@@ -111,6 +121,30 @@ struct MarketMakingConfig {
     double inventory_skew_ticks = 0.50;
     double max_inventory = 0.50;
     double fee_bps = 0.50;
+
+    // Avellaneda-Stoikov parameters.
+    double sigma_window = 50.0;
+    double kappa = 1.0;
+    double time_horizon = 1.0;
+
+    // Queue position and order-flow imbalance.
+    bool queue_position_enabled = true;
+    double queue_ahead_weight = 1.0;
+    double ofi_weight = 0.20;
+    double ofi_window = 50.0;
+
+    // Volatility adaptation.
+    double vol_weight = 0.50;
+    double vol_multiplier = 2.0;
+
+    // Adverse-selection markout filter.
+    std::size_t markout_events = 5;
+    double markout_threshold_ticks = 2.0;
+    std::size_t markout_cooldown_events = 50;
+
+    // Inventory budget and kill switch.
+    double drawdown_limit = 50.0;
+    bool dynamic_inventory_budget = true;
 };
 
 class OrderBook;

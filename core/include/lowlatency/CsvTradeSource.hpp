@@ -24,10 +24,11 @@ public:
     ParseResult produce(SpscRingBuffer<TradeEvent, Capacity>& out,
                         const std::atomic<bool>& stop);
 
+    static bool parse_line(std::string_view line, TradeEvent& out) noexcept;
+
     const std::string& path() const noexcept { return path_; }
 
 private:
-    bool parse_line(std::string_view line, TradeEvent& out) const noexcept;
     std::string path_;
     std::size_t max_events_;
 };

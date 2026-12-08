@@ -13,8 +13,13 @@ MarketMakingStrategy::MarketMakingStrategy(MarketMakingConfig cfg) noexcept
 
 void MarketMakingStrategy::reset() noexcept {
     seeded_ = false;
+    halted_ = false;
     fair_ = 0.0;
+    last_price_ = 0.0;
     last_mid_ = 0.0;
+    ofi_ewma_ = 0.0;
+    return_variance_ = 0.0;
+    sigma_ = 0.0;
     inventory_ = 0.0;
     cash_ = 0.0;
     peak_equity_ = 0.0;
@@ -28,66 +33,168 @@ void MarketMakingStrategy::reset() noexcept {
     fills_ = 0;
     buy_fills_ = 0;
     sell_fills_ = 0;
+    suppressed_fills_ = 0;
+    event_index_ = 0;
+    cooldown_until_event_ = 0;
+    markout_sum_ = 0.0;
+    markout_qty_ = 0.0;
     bid_quote_ticks_ = 0;
     ask_quote_ticks_ = 0;
+    queue_ahead_bid_ = 0;
+    queue_ahead_ask_ = 0;
+    pending_markouts_.clear();
     equity_curve_.clear();
+}
+
+std::int64_t MarketMakingStrategy::level_size_at(const OrderBook& book, Side side,
+                                                  std::int64_t price_ticks) const noexcept {
+    const auto& levels = side == Side::Buy ? book.bids() : book.asks();
+    for (const auto& level : levels) {
+        if (level.price_ticks == price_ticks) {
+            return level.size_scaled;
+        }
+    }
+    return 0;
+}
+
+void MarketMakingStrategy::update_signals(const TradeEvent& event) {
+    if (!seeded_) {
+        fair_ = event.price;
+        last_price_ = event.price;
+        seeded_ = true;
+    } else {
+        const double log_return = std::log(event.price / last_price_);
+        const double var_alpha = 1.0 / std::max(2.0, cfg_.sigma_window);
+        return_variance_ = (1.0 - var_alpha) * return_variance_ + var_alpha * log_return * log_return;
+        sigma_ = std::sqrt(return_variance_);
+        last_price_ = event.price;
+    }
+
+    const double signed_qty = event.is_buyer_maker ? -event.qty : event.qty;
+    const double ofi_alpha = 1.0 / std::max(2.0, cfg_.ofi_window);
+    ofi_ewma_ = (1.0 - ofi_alpha) * ofi_ewma_ + ofi_alpha * signed_qty;
+
+    fair_ = cfg_.alpha * event.price + (1.0 - cfg_.alpha) * fair_;
+    const double ofi_norm = ofi_ewma_ / (1.0 + std::fabs(ofi_ewma_));
+    const double sigma_price = sigma_ * fair_;
+    fair_ += cfg_.ofi_weight * ofi_norm * sigma_price;
+}
+
+void MarketMakingStrategy::process_markouts(double mid) {
+    while (!pending_markouts_.empty() && pending_markouts_.front().due_event <= event_index_) {
+        const PendingMarkout item = pending_markouts_.front();
+        pending_markouts_.pop_front();
+        const double pnl_per_qty = item.side == Side::Buy
+            ? (mid - item.price) : (item.price - mid);
+        markout_sum_ += pnl_per_qty * item.qty;
+        markout_qty_ += item.qty;
+    }
+    if (markout_qty_ > 0.0 && cooldown_until_event_ < event_index_) {
+        const double avg = markout_sum_ / markout_qty_;
+        if (avg < -cfg_.markout_threshold_ticks * kTickSize) {
+            cooldown_until_event_ = event_index_ + cfg_.markout_cooldown_events;
+        }
+    }
 }
 
 void MarketMakingStrategy::on_trade(const TradeEvent& event, const OrderBook& book) {
     const auto t0 = std::chrono::steady_clock::now();
     ++on_trade_calls_;
+    ++event_index_;
 
-    if (!seeded_) {
-        fair_ = event.price;
-        seeded_ = true;
-    }
-    fair_ = cfg_.alpha * event.price + (1.0 - cfg_.alpha) * fair_;
+    update_signals(event);
     last_mid_ = book.mid() > 0.0 ? book.mid() : fair_;
+    process_markouts(last_mid_);
 
-    // Reservation price shifts against inventory. The penalty is expressed in
-    // dollars per BTC of inventory at the configured risk aversion, which is
-    // about one tick for the default 0.10 gamma and 0.10 BTC inventory.
-    const double reservation = fair_ - cfg_.gamma * inventory_;
-    const std::int64_t reservation_ticks = to_ticks(reservation);
+    const double sigma_price = sigma_ * fair_;
+    const double horizon = std::max(0.0, cfg_.time_horizon);
+    const double risk_term = cfg_.gamma * inventory_ * sigma_price * sigma_price * horizon;
+    const double reservation = fair_ - risk_term;
+
+    double as_half = cfg_.gamma * sigma_price * sigma_price * horizon / 2.0;
+    if (cfg_.gamma > 0.0 && cfg_.kappa > 0.0) {
+        as_half += std::log1p(cfg_.gamma / cfg_.kappa) / cfg_.gamma;
+    }
+    double queue_widen = 0.0;
+    if (cfg_.queue_position_enabled) {
+        const double max_queue = static_cast<double>(
+            std::max(queue_ahead_bid_, queue_ahead_ask_));
+        queue_widen = cfg_.queue_ahead_weight * kTickSize * std::log2(1.0 + max_queue);
+    }
     const double half = std::clamp(
-        cfg_.half_spread_ticks + cfg_.inventory_skew_ticks * std::fabs(inventory_),
-        1.0, 50.0);
-    const std::int64_t half_ticks = std::llround(half);
-    bid_quote_ticks_ = reservation_ticks - half_ticks;
-    ask_quote_ticks_ = reservation_ticks + half_ticks;
+        cfg_.half_spread_ticks * kTickSize + as_half + queue_widen
+            + cfg_.vol_multiplier * cfg_.vol_weight * sigma_price
+            + cfg_.inventory_skew_ticks * kTickSize * std::fabs(inventory_),
+        kTickSize, 100.0 * kTickSize);
+    const std::int64_t half_ticks = std::llround(half / kTickSize);
+
+    const std::int64_t reservation_ticks = to_ticks(reservation);
+    const std::int64_t new_bid = reservation_ticks - half_ticks;
+    const std::int64_t new_ask = reservation_ticks + half_ticks;
+    if (new_bid != bid_quote_ticks_) {
+        bid_quote_ticks_ = new_bid;
+        queue_ahead_bid_ = level_size_at(book, Side::Buy, new_bid);
+    }
+    if (new_ask != ask_quote_ticks_) {
+        ask_quote_ticks_ = new_ask;
+        queue_ahead_ask_ = level_size_at(book, Side::Sell, new_ask);
+    }
+
+    double dynamic_cap = cfg_.max_inventory;
+    if (cfg_.dynamic_inventory_budget && cfg_.drawdown_limit > 0.0) {
+        const double remaining = std::max(0.1, 1.0 - max_drawdown_ / cfg_.drawdown_limit);
+        dynamic_cap *= remaining;
+    }
+    if (cfg_.drawdown_limit > 0.0 && max_drawdown_ >= cfg_.drawdown_limit) {
+        halted_ = true;
+    }
+    const bool can_trade = !halted_ && event_index_ >= cooldown_until_event_;
 
     const std::int64_t trade_ticks = to_ticks(event.price);
     const double qty = std::max(0.0, event.qty);
+    const std::int64_t traded_scaled = to_scaled_size(qty);
 
-    if (event.is_buyer_maker && trade_ticks >= bid_quote_ticks_
-        && inventory_ < cfg_.max_inventory) {
-        const double allowed = std::min(qty, cfg_.max_inventory - inventory_);
-        if (allowed > 0.0) {
-            const double fill_price = from_ticks(bid_quote_ticks_);
-            const double fee = fill_price * allowed * cfg_.fee_bps / 10000.0;
-            const double realized = (last_mid_ - fill_price) * allowed;
-            cash_ -= fill_price * allowed + fee;
-            inventory_ += allowed;
-            fees_ += fee;
-            gross_pnl_ += realized;
-            adverse_selection_ -= realized;
-            ++fills_;
-            ++buy_fills_;
+    if (event.is_buyer_maker && trade_ticks >= bid_quote_ticks_) {
+        queue_ahead_bid_ = std::max<std::int64_t>(0, queue_ahead_bid_ - traded_scaled);
+        if (can_trade && queue_ahead_bid_ <= 0 && inventory_ < dynamic_cap) {
+            const double allowed = std::min(qty, dynamic_cap - inventory_);
+            if (allowed > 0.0) {
+                const double fill_price = from_ticks(bid_quote_ticks_);
+                const double fee = fill_price * allowed * cfg_.fee_bps / 10000.0;
+                const double realized = (last_mid_ - fill_price) * allowed;
+                cash_ -= fill_price * allowed + fee;
+                inventory_ += allowed;
+                fees_ += fee;
+                gross_pnl_ += realized;
+                adverse_selection_ -= realized;
+                ++fills_;
+                ++buy_fills_;
+                pending_markouts_.push_back(PendingMarkout{
+                    event_index_ + cfg_.markout_events, fill_price, allowed, Side::Buy});
+            }
+        } else if (!can_trade) {
+            ++suppressed_fills_;
         }
-    } else if (!event.is_buyer_maker && trade_ticks <= ask_quote_ticks_
-               && inventory_ > -cfg_.max_inventory) {
-        const double allowed = std::min(qty, cfg_.max_inventory + inventory_);
-        if (allowed > 0.0) {
-            const double fill_price = from_ticks(ask_quote_ticks_);
-            const double fee = fill_price * allowed * cfg_.fee_bps / 10000.0;
-            const double realized = (fill_price - last_mid_) * allowed;
-            cash_ += fill_price * allowed - fee;
-            inventory_ -= allowed;
-            fees_ += fee;
-            gross_pnl_ += realized;
-            adverse_selection_ -= realized;
-            ++fills_;
-            ++sell_fills_;
+    } else if (!event.is_buyer_maker && trade_ticks <= ask_quote_ticks_) {
+        queue_ahead_ask_ = std::max<std::int64_t>(0, queue_ahead_ask_ - traded_scaled);
+        if (can_trade && queue_ahead_ask_ <= 0 && inventory_ > -dynamic_cap) {
+            const double allowed = std::min(qty, dynamic_cap + inventory_);
+            if (allowed > 0.0) {
+                const double fill_price = from_ticks(ask_quote_ticks_);
+                const double fee = fill_price * allowed * cfg_.fee_bps / 10000.0;
+                const double realized = (fill_price - last_mid_) * allowed;
+                cash_ += fill_price * allowed - fee;
+                inventory_ -= allowed;
+                fees_ += fee;
+                gross_pnl_ += realized;
+                adverse_selection_ -= realized;
+                ++fills_;
+                ++sell_fills_;
+                pending_markouts_.push_back(PendingMarkout{
+                    event_index_ + cfg_.markout_events, fill_price, allowed, Side::Sell});
+            }
+        } else if (!can_trade) {
+            ++suppressed_fills_;
         }
     }
 
@@ -117,6 +224,11 @@ StrategyMetrics MarketMakingStrategy::metrics() const noexcept {
     out.adverse_selection_cost = adverse_selection_;
     out.on_trade_total_ns = on_trade_total_ns_;
     out.on_trade_calls = on_trade_calls_;
+    out.suppressed_fills = suppressed_fills_;
+    out.final_sigma = sigma_;
+    out.final_ofi = ofi_ewma_;
+    out.markout_avg = markout_qty_ > 0.0 ? markout_sum_ / markout_qty_ : 0.0;
+    out.halted = halted_;
 
     if (equity_curve_.size() > 1) {
         double sum = 0.0;
@@ -147,6 +259,11 @@ StrategySnapshot MarketMakingStrategy::snapshot(std::uint64_t event_index) const
     out.ask_quote = from_ticks(ask_quote_ticks_);
     out.inventory = inventory_;
     out.equity = cash_ + inventory_ * last_mid_;
+    out.ofi = ofi_ewma_;
+    out.sigma = sigma_;
+    out.queue_ahead_bid = static_cast<double>(queue_ahead_bid_);
+    out.queue_ahead_ask = static_cast<double>(queue_ahead_ask_);
+    out.markout_avg = markout_qty_ > 0.0 ? markout_sum_ / markout_qty_ : 0.0;
     return out;
 }
 

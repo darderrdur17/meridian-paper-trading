@@ -74,7 +74,12 @@ void MetricsJsonWriter::write(const ReplayResult& result, const ReplayConfig& cf
     metrics += "    \"sharpe_event_scaled\": " + num(s.sharpe_event_scaled) + ",\n";
     metrics += "    \"adverse_selection_cost\": " + num(s.adverse_selection_cost) + ",\n";
     metrics += "    \"on_trade_total_ns\": " + num(s.on_trade_total_ns) + ",\n";
-    metrics += "    \"on_trade_calls\": " + std::to_string(s.on_trade_calls) + "\n";
+    metrics += "    \"on_trade_calls\": " + std::to_string(s.on_trade_calls) + ",\n";
+    metrics += "    \"suppressed_fills\": " + std::to_string(s.suppressed_fills) + ",\n";
+    metrics += "    \"final_sigma\": " + num(s.final_sigma) + ",\n";
+    metrics += "    \"final_ofi\": " + num(s.final_ofi) + ",\n";
+    metrics += "    \"markout_avg\": " + num(s.markout_avg) + ",\n";
+    metrics += "    \"halted\": " + std::string(s.halted ? "true" : "false") + "\n";
     metrics += "  },\n";
     metrics += "  \"latency_histogram\": {\n";
     metrics += "    \"bucket_width_power\": 2,\n";
@@ -161,7 +166,12 @@ void MetricsJsonWriter::write(const ReplayResult& result, const ReplayConfig& cf
         snapshots += "      \"bid_quote\": " + num(snap.bid_quote) + ",\n";
         snapshots += "      \"ask_quote\": " + num(snap.ask_quote) + ",\n";
         snapshots += "      \"inventory\": " + num(snap.inventory) + ",\n";
-        snapshots += "      \"equity\": " + num(snap.equity) + "\n";
+        snapshots += "      \"equity\": " + num(snap.equity) + ",\n";
+        snapshots += "      \"ofi\": " + num(snap.ofi) + ",\n";
+        snapshots += "      \"sigma\": " + num(snap.sigma) + ",\n";
+        snapshots += "      \"queue_ahead_bid\": " + num(snap.queue_ahead_bid) + ",\n";
+        snapshots += "      \"queue_ahead_ask\": " + num(snap.queue_ahead_ask) + ",\n";
+        snapshots += "      \"markout_avg\": " + num(snap.markout_avg) + "\n";
         snapshots += "    }";
     }
     snapshots += "\n  ]\n";

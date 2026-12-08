@@ -91,6 +91,19 @@ strategy_fills: 0
 
 ## 6. Verification Gate
 
+## Strategy research implementation (added after v2)
+
+All six strategy recommendations and the research-tooling recommendations were implemented:
+
+1. `MarketMakingStrategy` now uses Avellaneda-Stoikov reservation price and spread, with `kappa`, `time_horizon`, EWMA volatility and queue-ahead estimates. Queue position widens quotes when our order is deep in the queue and delays fills until traded volume clears the queue ahead.
+2. Order-flow imbalance is an EWMA of signed volume and tilts fair value before quoting.
+3. Volatility adaptation scales the half spread through EWMA log-return variance.
+4. Markout filtering buffers fills for `markout_events`, evaluates mid after the buffer and triggers a cooldown when average markout is worse than the configured tick threshold.
+5. Inventory budget scales `max_inventory` by remaining drawdown and halts the strategy at `drawdown_limit`.
+6. `PairsStrategy` and `multi_replay` implement two-symbol log-ratio z-score entries and exits.
+
+Research tooling: `L2DepthSource`, `validate_l2`, matched-time Binance trades and depth fixtures, and `scripts/walk_forward.py` for out-of-sample fold testing.
+
 A version is accepted only if:
 
 1. `cmake --build build` succeeds with no warnings treated as errors.

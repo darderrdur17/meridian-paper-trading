@@ -106,6 +106,39 @@ Secrets are not used in paper mode. `.env.example` shows placeholder names only.
 
 The extracted C++20 replay core under `core/` now includes the v2 improvements: configurable SPSC ring capacity, explicit order book consumption, trade sequence validation, flow-aware liquidity replenishment and a simulated market-making strategy with inventory risk, fees, PnL and risk metrics. See `docs/ENGINE_V2_IMPROVEMENTS.md` for scope, constraints, output format and trade-offs.
 
+## Strategy research toolkit
+
+The replay core now includes the full research roadmap:
+
+- Avellaneda-Stoikov reservation price and optimal spread, with volatility and queue-position adjustments.
+- Order-flow imbalance and volatility EWMA signals, exposed in strategy snapshots.
+- Markout-based adverse-selection cooldown and dynamic inventory budget with a drawdown kill switch.
+- A two-symbol pairs strategy with z-score entries and exits.
+- A real L2 depth adapter and validation tool, with matched-time Binance fixtures under `data/`.
+- Walk-forward validation across contiguous folds.
+
+Build and run examples:
+
+```bash
+./build/replay --input data/btcusdt_2024-01-01_sample.csv \
+  --seed 42 --events 10000 --strategy market-maker \
+  --mm-gamma 0.08 --mm-ofi-weight 0.25 --mm-vol-weight 0.6 \
+  --mm-markout-events 5 --mm-drawdown-limit 100 \
+  --output results/metrics.json
+
+./build/validate_l2 --trades data/btcusdt_live_trades_sample.csv \
+  --l2 data/btcusdt_depth_sample.csv --events 500 --output results/l2_validation.json
+
+./build/multi_replay --a /tmp/a.csv --b /tmp/b.csv \
+  --symbol-a A --symbol-b B --output results/pairs.json
+
+python3 scripts/walk_forward.py --dataset data/btcusdt_2024-01-01_sample.csv \
+  --binary build/replay --folds 5 --strategy market-maker \
+  --strategy-args "--mm-gamma 0.08" --output results/walk_forward.json
+```
+
+All strategy PnL is simulated on a reconstructed book. The L2 fixture is a real Binance depth snapshot, but a continuous time-matched depth feed is required for a rigorous book-reconstruction study.
+
 ## Documentation
 
 - `docs/ARCHITECTURE.md`: data flow, components and order state machine

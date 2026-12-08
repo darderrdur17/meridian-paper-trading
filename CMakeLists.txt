@@ -21,6 +21,8 @@ add_library(meridian_core STATIC
     core/src/MetricsJsonWriter.cpp
     core/src/MomentumStrategy.cpp
     core/src/MarketMakingStrategy.cpp
+    core/src/PairsStrategy.cpp
+    core/src/L2DepthSource.cpp
 )
 target_include_directories(meridian_core PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/core/include"
@@ -75,6 +77,18 @@ if(ENABLE_LIVE_GATEWAY)
     target_compile_options(meridian_live_app PRIVATE -Wall -Wextra -Wpedantic)
 endif()
 
+add_executable(replay apps/replay.cpp)
+target_link_libraries(replay PRIVATE meridian_core)
+target_compile_options(replay PRIVATE -Wall -Wextra -Wpedantic)
+
+add_executable(validate_l2 apps/validate_l2.cpp)
+target_link_libraries(validate_l2 PRIVATE meridian_core)
+target_compile_options(validate_l2 PRIVATE -Wall -Wextra -Wpedantic)
+
+add_executable(multi_replay apps/multi_replay.cpp)
+target_link_libraries(multi_replay PRIVATE meridian_core)
+target_compile_options(multi_replay PRIVATE -Wall -Wextra -Wpedantic)
+
 add_executable(meridianctl apps/meridianctl.cpp)
 target_link_libraries(meridianctl PRIVATE meridian_trading)
 target_compile_options(meridianctl PRIVATE -Wall -Wextra -Wpedantic)
@@ -93,6 +107,8 @@ set(MERIDIAN_CORE_TESTS
     test_matching_engine
     test_latency
     test_market_making
+    test_pairs_strategy
+    test_l2_depth_source
 )
 foreach(test_name IN LISTS MERIDIAN_CORE_TESTS)
     add_executable(${test_name} "core/tests/${test_name}.cpp")

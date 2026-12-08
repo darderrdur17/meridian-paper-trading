@@ -15,7 +15,7 @@ namespace lowlatency {
 CsvTradeSource::CsvTradeSource(std::string path, std::size_t max_events)
     : path_(std::move(path)), max_events_(max_events) {}
 
-bool CsvTradeSource::parse_line(std::string_view line, TradeEvent& out) const noexcept {
+bool CsvTradeSource::parse_line(std::string_view line, TradeEvent& out) noexcept {
     if (!line.empty() && line.back() == '\r') {
         line.remove_suffix(1);
     }
