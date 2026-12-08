@@ -108,9 +108,12 @@ PY
 # and metrics.json still carries full-run totals, so capping the arrays keeps
 # frequent refreshes from bloating the repository. A full day of trades is
 # roughly 130k JSON lines; the caps below hold each refresh to a few hundred.
+# Latency is exempt: the daemon already publishes a deterministic ~20k-point
+# stride-plus-tail sample, and cutting it to 2k points makes the chart p99
+# disagree with metrics.json by an order of magnitude.
 python3 - <<'PY'
 import json, pathlib
-caps = {"orders.json": 400, "fills.json": 400, "audit.json": 600, "latency.json": 2000}
+caps = {"orders.json": 400, "fills.json": 400, "audit.json": 600}
 for name, cap in caps.items():
     p = pathlib.Path("web/public") / name
     if not p.exists():
