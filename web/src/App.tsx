@@ -47,6 +47,16 @@ interface Metrics {
   fee_unverified_layer?: boolean;
   strategy?: string;
   ladder_levels?: number;
+  // Safety counters and their limits. Optional so older metrics files and
+  // runs with the filters disabled still validate.
+  regime_filtered?: number;
+  inventory_capped?: number;
+  forced_flatten?: number;
+  bps_gate_allowed?: number;
+  regime_filter_enabled?: boolean;
+  regime_min_move_bps?: number;
+  regime_max_trend_bps?: number;
+  max_inventory_notional_usdt?: number;
 }
 
 interface StageStats {
@@ -155,25 +165,36 @@ function formatTime(ms: number | undefined): string {
   return `${new Date(ms).toISOString().replace('T', ' ').slice(0, 23)} UTC`;
 }
 
-// Explains a zero-order run that was stopped by the cost-floor gate. Returns
-// null when the run was not gated, so callers keep their original wording.
+// Explains a zero-order run stopped by the cost-floor gate or the regime
+// filter. Returns null when neither applied, so callers keep their wording.
 function gatedEmptyText(m: Metrics | null): string | null {
   if (!m || m.orders_submitted !== 0) {
     return null;
   }
   const blocked = m.bps_gate_blocked ?? 0;
-  if (blocked <= 0) {
+  const filtered = m.regime_filtered ?? 0;
+  if (blocked <= 0 && filtered <= 0) {
     return null;
   }
-  const detail: string[] = [];
-  if (m.fee_bps !== undefined) {
-    detail.push(`${formatNumber(m.fee_bps, 1)} bps cost`);
+  const reasons: string[] = [];
+  if (blocked > 0) {
+    const detail: string[] = [];
+    if (m.fee_bps !== undefined) {
+      detail.push(`${formatNumber(m.fee_bps, 1)} bps cost`);
+    }
+    if (m.bps_edge_bps !== undefined) {
+      detail.push(`${formatNumber(m.bps_edge_bps, 1)} bps edge`);
+    }
+    const suffix = detail.length > 0 ? ` (${detail.join(' vs ')})` : '';
+    reasons.push(`All ${blocked} signals blocked by the cost gate${suffix}`);
   }
-  if (m.bps_edge_bps !== undefined) {
-    detail.push(`${formatNumber(m.bps_edge_bps, 1)} bps edge`);
+  if (filtered > 0) {
+    const limits = m.regime_min_move_bps !== undefined && m.regime_max_trend_bps !== undefined
+      ? ` (minimum ${m.regime_min_move_bps} bps move, maximum ${m.regime_max_trend_bps} bps trend)`
+      : '';
+    reasons.push(`All ${filtered} signals filtered by the regime filter${limits}`);
   }
-  const suffix = detail.length > 0 ? ` (${detail.join(' vs ')})` : '';
-  return `All ${blocked} signals blocked by the cost gate${suffix}`;
+  return reasons.join('; ');
 }
 
 function percentile(values: number[], q: number): number {
@@ -363,7 +384,8 @@ function App() {
             <span className={`badge ${m?.audit_valid ? '' : 'warn'}`}>
               {m?.audit_valid ? 'audit ok' : 'audit check'}
             </span>
-            {m && (m.bps_gate_blocked ?? 0) > 0 && m.orders_submitted === 0 ? (
+            {m && m.orders_submitted === 0 &&
+              ((m.bps_gate_blocked ?? 0) > 0 || (m.regime_filtered ?? 0) > 0) ? (
               <span className="badge warn">gated</span>
             ) : null}
           </div>
@@ -407,6 +429,18 @@ function App() {
           label="Fee stacked"
           value={m?.fee_stacked !== undefined ? (m.fee_stacked ? 'yes' : 'no') : '-'}
         />
+        <Tile
+          label="Regime filtered"
+          value={m?.regime_filtered !== undefined ? String(m.regime_filtered) : '-'}
+        />
+        <Tile
+          label="Inventory capped"
+          value={m?.inventory_capped !== undefined ? String(m.inventory_capped) : '-'}
+        />
+        <Tile
+          label="Forced flatten"
+          value={m?.forced_flatten !== undefined ? String(m.forced_flatten) : '-'}
+        />
         <Tile label="Symbol" value={m?.symbol ?? '-'} />
         <Tile label="Malformed" value={m ? String(m.malformed_rows) : '-'} />
         <Tile label="Cash USDT" value={formatNumber(m?.ending_cash_usdt)} />
@@ -419,6 +453,14 @@ function App() {
         <div className="hint" style={{ fontSize: 12, marginBottom: 16 }}>
           fee stack: {m.fee_stack}
           {m.fee_unverified_layer ? ' (warning: at least one layer is unverified)' : ''}
+        </div>
+      ) : null}
+
+      {m?.regime_filter_enabled ? (
+        <div className="hint" style={{ fontSize: 12, marginBottom: 16 }}>
+          regime filter: min {m.regime_min_move_bps ?? '-'} bps move, max{' '}
+          {m.regime_max_trend_bps ?? '-'} bps trend, inventory cap{' '}
+          {m.max_inventory_notional_usdt ?? '-'} USDT
         </div>
       ) : null}
 

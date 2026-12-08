@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
 # Fee profile against strategy sweep.
 #
+# Usage: scripts/sweep_matrix.sh [path/to/dataset.csv] [path/to/output.json]
+#
 # Runs every named fee profile against every placement strategy on the dataset
 # named by config/meridian.json, then writes results/pnl_matrix.json sorted by
-# net PnL and prints the same matrix as a table.
+# net PnL and prints the same matrix as a table. An optional dataset argument
+# overrides data_path, and an optional output argument overrides the result
+# file, so the same harness can sweep several full days independently.
 #
 # Each run gets its own config under config/ (the project root is inferred from
 # the config location, so it has to live there) and its own database, audit log
@@ -17,6 +21,9 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
+
+DATASET="${1:-}"
+OUT="${2:-$ROOT/results/pnl_matrix.json}"
 
 PROFILES=(spot_vip0 spot_vip0_bnb futures_vip0 hl_base hl_staked hl_rebate)
 STRATEGIES=(scalp ladder)
@@ -48,14 +55,16 @@ for profile in "${PROFILES[@]}"; do
     cfg="config/sweep_${slug}.json"
     CONFIGS+=("$cfg")
 
-    python3 - "$cfg" "$profile" "$strategy" "$run_dir" <<'PY'
+    python3 - "$cfg" "$profile" "$strategy" "$run_dir" "$DATASET" <<'PY'
 import json
 import sys
 
-cfg_path, profile, strategy, run_dir = sys.argv[1:5]
+cfg_path, profile, strategy, run_dir, dataset = sys.argv[1:6]
 cfg = json.load(open("config/meridian.json"))
 cfg["fee_profile"] = profile
 cfg["strategy"] = strategy
+if dataset:
+    cfg["data_path"] = dataset
 cfg["db_path"] = f"{run_dir}/meridian.db"
 cfg["audit_path"] = f"{run_dir}/audit.jsonl"
 cfg["dashboard_dir"] = f"{run_dir}/dash"
@@ -93,7 +102,7 @@ PY
   done
 done
 
-python3 - "$COLLECTED" "$ROOT/results/pnl_matrix.json" <<'PY'
+python3 - "$COLLECTED" "$OUT" <<'PY'
 import json
 import sys
 
