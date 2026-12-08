@@ -32,6 +32,21 @@ interface Metrics {
   audit_error: string;
   stage_timing_ns?: Record<string, StageStats>;
   spike_attribution?: SpikeRow[];
+  // Cost-floor gate and fee-stack economics. All optional: older metrics
+  // files do not carry them and the guard above ignores them.
+  bps_gate_enabled?: boolean;
+  bps_gate_blocked?: number;
+  bps_current?: number;
+  bps_min_observed?: number;
+  bps_p50?: number;
+  // Only present when the run reports it. The empty states fall back to a
+  // phrasing without the edge number rather than inventing a value.
+  bps_edge_bps?: number;
+  fee_stack?: string;
+  fee_stacked?: boolean;
+  fee_unverified_layer?: boolean;
+  strategy?: string;
+  ladder_levels?: number;
 }
 
 interface StageStats {
@@ -138,6 +153,27 @@ function formatTime(ms: number | undefined): string {
     return '-';
   }
   return `${new Date(ms).toISOString().replace('T', ' ').slice(0, 23)} UTC`;
+}
+
+// Explains a zero-order run that was stopped by the cost-floor gate. Returns
+// null when the run was not gated, so callers keep their original wording.
+function gatedEmptyText(m: Metrics | null): string | null {
+  if (!m || m.orders_submitted !== 0) {
+    return null;
+  }
+  const blocked = m.bps_gate_blocked ?? 0;
+  if (blocked <= 0) {
+    return null;
+  }
+  const detail: string[] = [];
+  if (m.fee_bps !== undefined) {
+    detail.push(`${formatNumber(m.fee_bps, 1)} bps cost`);
+  }
+  if (m.bps_edge_bps !== undefined) {
+    detail.push(`${formatNumber(m.bps_edge_bps, 1)} bps edge`);
+  }
+  const suffix = detail.length > 0 ? ` (${detail.join(' vs ')})` : '';
+  return `All ${blocked} signals blocked by the cost gate${suffix}`;
 }
 
 function percentile(values: number[], q: number): number {
@@ -327,6 +363,9 @@ function App() {
             <span className={`badge ${m?.audit_valid ? '' : 'warn'}`}>
               {m?.audit_valid ? 'audit ok' : 'audit check'}
             </span>
+            {m && (m.bps_gate_blocked ?? 0) > 0 && m.orders_submitted === 0 ? (
+              <span className="badge warn">gated</span>
+            ) : null}
           </div>
           <button type="button" onClick={() => void refresh()}>Refresh</button>
           <span className="updated">{loading ? 'loading' : `updated ${formatTime(updatedAt)}`}</span>
@@ -356,6 +395,18 @@ function App() {
           label={m?.fee_bps !== undefined ? `Fees (${m.fee_bps} bps)` : 'Fees'}
           value={formatNumber(m?.fees_usdt)}
         />
+        <Tile
+          label="Gate blocked"
+          value={m?.bps_gate_blocked !== undefined ? String(m.bps_gate_blocked) : '-'}
+        />
+        <Tile
+          label="Cost bps"
+          value={m?.bps_current !== undefined ? formatNumber(m.bps_current, 2) : '-'}
+        />
+        <Tile
+          label="Fee stacked"
+          value={m?.fee_stacked !== undefined ? (m.fee_stacked ? 'yes' : 'no') : '-'}
+        />
         <Tile label="Symbol" value={m?.symbol ?? '-'} />
         <Tile label="Malformed" value={m ? String(m.malformed_rows) : '-'} />
         <Tile label="Cash USDT" value={formatNumber(m?.ending_cash_usdt)} />
@@ -363,6 +414,13 @@ function App() {
         <Tile label="Last event" value={formatTime(m?.last_event_ms)} />
         <Tile label="Audit error" value={m?.audit_error || '-'} />
       </section>
+
+      {m?.fee_stack ? (
+        <div className="hint" style={{ fontSize: 12, marginBottom: 16 }}>
+          fee stack: {m.fee_stack}
+          {m.fee_unverified_layer ? ' (warning: at least one layer is unverified)' : ''}
+        </div>
+      ) : null}
 
       <section className="panel">
         <h2>Latency samples</h2>
@@ -403,7 +461,9 @@ function App() {
               </tbody>
             </table>
           </div>
-          {data.orders.length === 0 ? <div className="empty">No orders yet</div> : null}
+          {data.orders.length === 0 ? (
+            <div className="empty">{gatedEmptyText(m) ?? 'No orders yet'}</div>
+          ) : null}
         </section>
 
         <section className="panel">
@@ -437,7 +497,9 @@ function App() {
               </tbody>
             </table>
           </div>
-          {data.fills.length === 0 ? <div className="empty">No fills yet</div> : null}
+          {data.fills.length === 0 ? (
+            <div className="empty">{gatedEmptyText(m) ?? 'No fills yet'}</div>
+          ) : null}
         </section>
       </div>
 
