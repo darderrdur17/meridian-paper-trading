@@ -241,6 +241,7 @@ int main(int argc, char** argv) {
     std::uint64_t signal_counter = 0;
     std::uint64_t accepted_orders = 0;
     std::uint64_t risk_rejected = 0;
+    std::uint64_t post_only_rejected = 0;
     std::int64_t last_ts_ms = 0;
     double last_price = 0.0;
     std::int64_t current_day = -1;
@@ -305,24 +306,42 @@ int main(int argc, char** argv) {
                 const Signal signal = make_signal(prices, last_price, orders.position_btc(),
                                                   config.order_qty, config.limit_offset_pct);
                 if (signal.should_trade) {
-                    meridian::OrderRequest request;
-                    request.client_order_id = "CLI-" + std::to_string(++signal_counter);
-                    request.symbol = config.symbol;
-                    request.side = signal.side;
-                    request.type = "LIMIT";
-                    request.price = signal.price;
-                    request.qty = signal.qty;
-                    request.created_ms = last_ts_ms;
-                    const bool accepted = orders.submit(request, error);
-                    if (accepted) {
-                        ++accepted_orders;
+                    // Post-only guard. A passive quote must sit behind the
+                    // market: a BUY strictly below the last price, a SELL
+                    // strictly above it. Anything that would cross is dropped
+                    // rather than sent, so the strategy can never accidentally
+                    // pay the 10 bps taker fee instead of the 7.5 bps maker
+                    // fee. With a positive limit_offset_pct this never fires,
+                    // which is exactly what makes it a safe invariant.
+                    const bool would_cross =
+                        (signal.side == "BUY" && signal.price >= last_price) ||
+                        (signal.side == "SELL" && signal.price <= last_price);
+                    if (would_cross) {
+                        ++post_only_rejected;
+                        audit.append("post_only_rejected",
+                                     Json{{"side", signal.side},
+                                          {"price", signal.price},
+                                          {"last_price", last_price}});
                     } else {
-                        ++risk_rejected;
+                        meridian::OrderRequest request;
+                        request.client_order_id = "CLI-" + std::to_string(++signal_counter);
+                        request.symbol = config.symbol;
+                        request.side = signal.side;
+                        request.type = "LIMIT";
+                        request.price = signal.price;
+                        request.qty = signal.qty;
+                        request.created_ms = last_ts_ms;
+                        const bool accepted = orders.submit(request, error);
+                        if (accepted) {
+                            ++accepted_orders;
+                        } else {
+                            ++risk_rejected;
+                        }
+                        audit.append(accepted ? "signal_accepted" : "signal_rejected",
+                                     Json{{"side", signal.side},
+                                          {"price", signal.price},
+                                          {"reason", accepted ? "" : error}});
                     }
-                    audit.append(accepted ? "signal_accepted" : "signal_rejected",
-                                 Json{{"side", signal.side},
-                                      {"price", signal.price},
-                                      {"reason", accepted ? "" : error}});
                 }
             }
             signal_ns = static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
@@ -375,8 +394,16 @@ int main(int argc, char** argv) {
     metrics["events_processed"] = events;
     metrics["malformed_rows"] = parse_result.malformed_rows;
     metrics["signals_generated"] = signal_counter;
-    metrics["orders_submitted"] = accepted_orders;
+    // Duplicates return success for idempotency but are not new submissions.
+    // Reporting them as submitted overstated activity on any rerun, including
+    // reruns where trading was halted.
+    const std::uint64_t duplicates = orders.duplicates_suppressed();
+    metrics["orders_submitted"] = accepted_orders >= duplicates
+                                      ? accepted_orders - duplicates
+                                      : 0;
+    metrics["duplicates_suppressed"] = duplicates;
     metrics["risk_rejected"] = risk_rejected;
+    metrics["post_only_rejected"] = post_only_rejected;
     metrics["fills_this_run"] = orders.fills_this_run();
     metrics["latency_ns"] = Json{{"median", stats.median_ns}, {"p99", stats.p99_ns}};
     metrics["position_btc"] = orders.position_btc();

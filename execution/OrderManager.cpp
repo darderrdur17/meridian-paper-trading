@@ -49,6 +49,7 @@ bool OrderManager::submit(OrderRequest request, std::string& error) {
     if (orders_.find(request.client_order_id) != orders_.end() ||
         known_client_ids_.find(request.client_order_id) != known_client_ids_.end()) {
         audit_.append("duplicate_suppressed", Json{{"client_order_id", request.client_order_id}});
+        ++duplicates_suppressed_;
         return true;
     }
 

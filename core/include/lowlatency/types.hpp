@@ -129,6 +129,12 @@ struct MarketMakingConfig {
     double half_spread_ticks = 1.0;
     double inventory_skew_ticks = 0.50;
     double max_inventory = 0.50;
+    // Notional cap on inventory in quote currency. max_inventory is expressed
+    // in base units and was calibrated for 0.5 BTC, so on a cheaper instrument
+    // it becomes a meaningless position size. When this is positive the
+    // effective cap is the tighter of the two. Zero disables it, which
+    // preserves the original BTC-only behaviour.
+    double max_inventory_notional = 0.0;
     // Fee defaults model Binance Spot VIP0 with the 25 percent BNB discount:
     // maker 7.5 bps, taker 10.0 bps. Earlier revisions used 0.5 bps, which is
     // roughly 15 times below the cheapest realistic retail rate and made every

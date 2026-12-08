@@ -137,6 +137,7 @@ bool parse_args(int argc, char** argv, Options& o) {
         else if (flag == "--mm-half-spread-ticks") { if (!parse_double(value, o.mm.half_spread_ticks)) return false; }
         else if (flag == "--mm-inventory-skew-ticks") { if (!parse_double(value, o.mm.inventory_skew_ticks)) return false; }
         else if (flag == "--mm-max-inventory") { if (!parse_double(value, o.mm.max_inventory)) return false; }
+        else if (flag == "--mm-max-inventory-notional") { if (!parse_double(value, o.mm.max_inventory_notional)) return false; }
         else if (flag == "--mm-fee-bps") { if (!parse_double(value, o.mm.fee_bps)) return false; }
         else if (flag == "--mm-taker-fee-bps") { if (!parse_double(value, o.mm.taker_fee_bps)) return false; }
         else if (flag == "--mm-kappa") { if (!parse_double(value, o.mm.kappa)) return false; }

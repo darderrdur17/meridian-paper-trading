@@ -75,3 +75,25 @@ Neither produced positive gross edge. Two reasons, both recorded as findings rat
 2. **`max_inventory` is in base units**, calibrated for 0.5 BTC. On APE that is 0.02 USDT of position. Scaling it to notional equivalence then lets a single position ride an 11 percent price fall, so inventory drift swamps spread capture and the accounting cannot isolate the spread.
 
 **Gate:** gross edge greater than fee on screened instruments. **NOT PASSED.** The screen correctly identifies candidates, but the strategy does not realise positive gross edge on a real wide-tick tape. A third scale bug (`max_inventory` in base units) is now documented for Stage 3.
+
+## Stage 3: Execution and risk (PASSED)
+
+**Built**
+- Post-only guard in the paper daemon: a BUY at or above the last price, or a SELL at or below it, is dropped instead of sent, with a `post_only_rejected` counter and an audit event. This makes it structurally impossible to pay the 10 bps taker fee by accident.
+- `max_inventory_notional` on the market maker: caps inventory by notional as well as base units, fixing the third BTC-specific calibration found in Stage 2 (`max_inventory` of 0.5 is 23,500 USDT of BTC but 0.02 USDT of APE). Zero by default, so BTC behaviour is unchanged.
+- `scripts/kill_switch_drill.sh`: a two-phase drill that arms the kill switch and asserts zero orders plus a halted flag, then clears it and asserts trading resumes.
+
+**Bug found by the drill**
+
+The first drill run failed: **57 orders were submitted while the kill switch was armed**, even though `trading_halted` was true. Root cause was an ordering defect in `OrderManager::submit`: the duplicate-id check returns success *before* the risk check runs, so on a rerun against existing state every order was reported as accepted without ever reaching the halt. Two fixes:
+1. `duplicates_suppressed()` counter, and `orders_submitted` now excludes duplicates. This also corrects the inflated order count that the Stage 0 stale-state warning had been flagging.
+2. The drill now clears the database before phase 1, so duplicate suppression cannot mask a halt.
+
+**Measured**
+
+| Phase | Orders submitted | trading_halted | Result |
+|---|---|---|---|
+| Kill switch armed, clean state | 0 | true | PASS |
+| Kill switch cleared | 111 | false | PASS |
+
+**Gate:** no uncontrolled state across a stress replay. **PASSED.** 10/10 test suites still green, and the PnL accounting identity still holds exactly.

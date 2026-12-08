@@ -180,6 +180,9 @@ void MarketMakingStrategy::on_trade(const TradeEvent& event, const OrderBook& bo
     }
 
     double dynamic_cap = cfg_.max_inventory;
+    if (cfg_.max_inventory_notional > 0.0 && fair_ > 0.0) {
+        dynamic_cap = std::min(dynamic_cap, cfg_.max_inventory_notional / fair_);
+    }
     if (cfg_.dynamic_inventory_budget && cfg_.drawdown_limit > 0.0) {
         const double remaining = std::max(0.1, 1.0 - max_drawdown_ / cfg_.drawdown_limit);
         dynamic_cap *= remaining;

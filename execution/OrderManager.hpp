@@ -41,6 +41,11 @@ public:
     double unrealized_pnl_usdt(double last_price) const;
     double average_cost() const;
     std::uint64_t fills_this_run() const { return fills_this_run_; }
+    // Duplicates are suppressed before the risk check, because idempotency is
+    // a property of the order id rather than of trading state. They still
+    // return success, so callers must subtract this from their accepted count
+    // to report how many orders were genuinely submitted.
+    std::uint64_t duplicates_suppressed() const { return duplicates_suppressed_; }
     void set_clock(std::int64_t timestamp_ms);
     void reset_daily_pnl();
 
@@ -65,6 +70,7 @@ private:
     std::set<std::string> known_client_ids_;
     std::int64_t clock_ms_{0};
     std::uint64_t fills_this_run_{0};
+    std::uint64_t duplicates_suppressed_{0};
     double position_btc_{0.0};
     double cost_basis_total_{0.0};
     double realized_pnl_usdt_{0.0};
