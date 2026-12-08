@@ -93,6 +93,10 @@ add_executable(strategy_benchmark apps/benchmark.cpp)
 target_link_libraries(strategy_benchmark PRIVATE meridian_core)
 target_compile_options(strategy_benchmark PRIVATE -Wall -Wextra -Wpedantic)
 
+add_executable(horizon_backtest apps/horizon_backtest.cpp)
+target_link_libraries(horizon_backtest PRIVATE meridian_core)
+target_compile_options(horizon_backtest PRIVATE -Wall -Wextra -Wpedantic)
+
 add_executable(meridianctl apps/meridianctl.cpp)
 target_link_libraries(meridianctl PRIVATE meridian_trading)
 target_compile_options(meridianctl PRIVATE -Wall -Wextra -Wpedantic)
