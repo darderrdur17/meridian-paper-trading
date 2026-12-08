@@ -50,13 +50,17 @@ Both modes use the same detector. Only the cost formula changes. This spec state
 
 ### 2.3 Regime
 
-Three states, defined by percentile rank within the rolling window:
+Three states. As of revision 2, `LOW` is an **absolute band**, not a percentile rank:
 
 | Regime | Condition | Meaning |
 |---|---|---|
-| `LOW` | `cost_bps <= p10` | cost is in the cheapest decile observed |
-| `MID` | `p10 < cost_bps <= p50` | cost is typical or better |
-| `HIGH` | `cost_bps > p50` | cost is worse than typical |
+| `LOW` | `1.0 <= cost_bps <= 3.0` | cost sits in the viable band |
+| `MID` | `cost_bps > 3.0` | above the band, below break-even is impossible |
+| `HIGH` | `cost_bps > p50` | worse than typical for this venue |
+
+The band is the only change in revision 2. It replaces the percentile definition of `LOW` (`cost <= p10`) with a fixed range. Consequences, including three that break prior assumptions, are recorded in section 13.
+
+`MID` is retained as a label for reporting, but it can never be entered: the hard floor in section 5.1 blocks any cost above `edge_bps = 3.0`, and the band's upper bound is also 3.0, so the two conditions coincide and no trade occurs above the band.
 
 ---
 
@@ -148,18 +152,27 @@ should_exit():
 
 ## 6. Behaviour across BPS ranges
 
-Using the measured numbers, with `edge_bps = 3.0`:
+Using the measured numbers, with `edge_bps = 3.0` and the revision 2 band of `[1.0, 3.0]`:
 
 | `cost_bps` | Regime | Entry | Size | Rationale |
 |---|---|---|---|---|
-| ≤ 1.0 | LOW | yes | 1.00 | cost is a third of edge; best case |
-| 1.0 to 1.5 | LOW | yes | 1.00 | still leaves at least half the edge |
-| 1.5 to 3.0 | LOW or MID | only if in cheapest decile | 1.00 / 0.50 | thin but viable |
-| 3.0 to 5.0 | MID | no (`BLOCK_NO_EDGE`) | 0 | cost exceeds edge |
-| 5.0 to 7.5 | HIGH | no | 0 | current spot situation; loses by construction |
-| > 7.5 | HIGH | no | 0 | worse than spot VIP0 |
+| < 1.0 | outside band | **no** | 0 | cheaper than the band, yet blocked. See 13.1 |
+| 1.0 | LOW | yes | 1.00 | cost is a third of edge |
+| 1.0 to 2.0 | LOW | yes | 1.00 | leaves at least a third of the edge |
+| 2.0 to 3.0 | LOW | yes | 1.00 | marginal; net margin shrinks to zero at 3.0 |
+| exactly 3.0 | LOW | yes, zero margin | 1.00 | break-even. See 13.2 |
+| 3.0 to 7.5 | MID | no | 0 | cost exceeds edge |
+| > 7.5 | MID | no | 0 | worse than spot VIP0 |
 
-At the measured spot fee of 7.5 bps the gate would block **every** trade, which is the correct outcome and matches the empirical result. On a 2.0 bps venue it admits trades in `LOW` and `MID`. At 1.5 bps it admits most of the time.
+Venue mapping against the band:
+
+| Venue | `fee_bps` | In band? |
+|---|---|---|
+| Binance Spot VIP0 | 7.5 | no, blocked (correct) |
+| Binance USD-M futures VIP0 | 2.0 | **yes** |
+| Hyperliquid base | 1.5 | **yes** |
+| Hyperliquid with HYPE staking | 0.9 | **no, blocked (wrong)**. See 13.1 |
+| Hyperliquid maker rebate | -0.3 | **no, blocked (wrong)**. See 13.1 |
 
 ---
 
@@ -266,3 +279,85 @@ The headline metric is **`bps_median_entry` versus `edge_bps`**. If median entry
 This strategy cannot make a losing signal profitable. It can only stop a signal from trading when the cost environment guarantees a loss. The measured gross edge of 3.0 bps is the ceiling on what any gate can preserve.
 
 If the fill model overstates that edge, which it likely does because it ignores queue position, then the true break-even cost is below 3.0 bps and the gate must be tightened accordingly. Validating the fill model remains the prerequisite for trusting any threshold in this document.
+
+---
+
+## 13. Revision 2: LOW becomes the absolute band [1.0, 3.0]
+
+This is the **only** change. `LOW` was `cost <= p10` (adaptive, venue-agnostic). It is now `1.0 <= cost_bps <= 3.0` (fixed, venue-specific).
+
+### 13.1 The lower bound blocks the cheapest venues (breaks the objective)
+
+An absolute band with a floor of 1.0 refuses any cost **below** 1.0, which is strictly better than the band. Two concrete cases fail:
+
+| Venue | `fee_bps` | Band verdict | Correct verdict |
+|---|---|---|---|
+| Hyperliquid with HYPE staking | 0.9 | blocked | should trade |
+| Hyperliquid maker rebate tier | -0.3 | blocked | should trade, and be paid to trade |
+
+So the band admits 1.5 and 2.0 bps but excludes 0.9 and -0.3 bps. That is backwards: the strategy was built to find the cheapest cost, and the floor now refuses the two cheapest configurations available.
+
+This is not a theoretical edge case. Those two rows are exactly the venues section 3 of the PnL analysis identified as the only realistic path to a viable cost.
+
+**Minimal fix:** treat the band as an upper bound only, `cost_bps <= 3.0`. The floor then survives as a reporting label rather than a gate. If the floor must stay for some reason, add an explicit carve-out that `cost_bps < 1.0` is also `LOW`.
+
+**Why the floor is currently harmless in one narrow sense:** a venue fee alone is at least 1.5 bps on the venues this project can reach, so cost cannot fall below 1.0 unless the fee itself does. The floor only bites once you reach a rebate venue, which is precisely the target state. It is a rail that fails at the destination.
+
+### 13.2 The upper bound collides with `edge_bps` (breaks the margin assumption)
+
+The band's top is 3.0 and `edge_bps` is 3.0, so a trade at exactly 3.0 is admitted by the band and admitted by the hard floor, while having **zero expected margin**. Trading at zero expectation while carrying real risk is worse than not trading.
+
+**Minimal fix:** make the hard floor a strict inequality, `cost_bps >= edge_bps` blocks, or lower the band's top to 2.5. Either restores a margin without changing the band's character.
+
+### 13.3 Percentiles become vestigial, and the cost-based exit goes inert (breaks the exit rule)
+
+`LOW` no longer needs `p10` or `min_observed`. The ring buffer survives only for `p50`, which the exit rule uses (`cost_bps > p50`). But in maker mode the per-fill cost is the venue fee, which is **constant**, so the distribution has zero variance, `p50 == cost_bps` for every observation, and the exit condition `cost_bps > p50` can never fire.
+
+The exit therefore degenerates to the time stop and the kill switch. That was already latent in revision 1 and the absolute band makes it unavoidable.
+
+**Minimal fix:** move the cost-based exit onto the varying quantity, `capture_bps` (half spread). Exit when `capture_bps < min_capture_bps`, which is already in the config. Keep `cost_bps` as the entry gate only.
+
+### 13.4 Warmup loses its justification for entry (behaviour change)
+
+`warmup` existed because percentile classification needs history. An absolute band needs none, so entry could be permitted from `event_index == 0`. Keeping warmup is still correct, but now only to populate the exit distribution. State it that way, or the parameter looks arbitrary.
+
+### 13.5 Impact accounting would exclude every venue (breaks the cost formula)
+
+If `impact_bps = 2.0` is charged per fill, Hyperliquid's 1.5 bps fee becomes 3.5 bps of cost and falls **outside** the band. Every venue would then be blocked and the strategy would never trade.
+
+Maker mode must charge **fee only** per fill, with slippage applied to the exit leg where it actually occurs. This is not a change to the band; it is a correction the band exposes.
+
+### 13.6 The strategy changes character (adheres, but differently)
+
+It still adheres to the existing ideas in the ways that matter:
+
+| Existing idea | Status |
+|---|---|
+| Gate on cost versus edge | **unchanged** |
+| Hard floor at `edge_bps` | **unchanged** |
+| Size by regime | **unchanged** |
+| Post-only, no crossing | **unchanged** |
+| Exit precedence: kill switch, exit, entry | **unchanged** |
+| Determinism guarantees | **unchanged, slightly stronger** (no percentile tie-breaking on the entry path) |
+| Stability requirement before entry | **unchanged** |
+| Rate cap and sustained-low decay | **unchanged** |
+| Rolling window and distribution | **retained, but now only for exit and reporting** |
+
+What changes is the question it answers. Revision 1 asked *"is cost unusually low for this venue right now"*, which is a timing question. Revision 2 asks *"is this venue's cost inside a viable range"*, which is an eligibility question. Both are coherent, but only revision 1 adapts to a new venue automatically. Revision 2 must be re-tuned whenever the venue changes, because the band is hard-coded to today's economics.
+
+### 13.7 `BLOCK_REGIME` now means something different
+
+In revision 1 it meant "not in the cheapest decile". In revision 2 it means "outside the absolute band". The metric name should be `BLOCK_OUT_OF_BAND` to avoid misreading old logs.
+
+### 13.8 Summary of what must be adjusted
+
+| # | Adjustment | Required? |
+|---|---|---|
+| 1 | Band becomes upper-bound only, or carve out `cost < 1.0` | **Yes**, otherwise the cheapest venues are refused |
+| 2 | Strict inequality at `edge_bps`, or band top at 2.5 | **Yes**, otherwise zero-margin trades |
+| 3 | Cost-based exit moves to `capture_bps` | **Yes**, otherwise the exit never fires in maker mode |
+| 4 | Maker-mode cost is fee-only, slippage on the exit leg | **Yes**, otherwise no venue passes |
+| 5 | Restate the `warmup` rationale | Recommended |
+| 6 | Rename `BLOCK_REGIME` to `BLOCK_OUT_OF_BAND` | Recommended |
+
+Applied together, these keep the change you asked for (a 1 to 3 bps operating range) while removing the three places where the literal band contradicts the strategy's purpose.
