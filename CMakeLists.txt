@@ -141,6 +141,11 @@ add_executable(test_trading "tests/test_trading.cpp")
 target_link_libraries(test_trading PRIVATE meridian_trading GTest::gtest_main)
 add_test(NAME test_trading COMMAND test_trading)
 
+# Exchange tests need the trading library, which the core test targets do not link.
+add_executable(test_exchange_active_index "core/tests/test_exchange_active_index.cpp")
+target_link_libraries(test_exchange_active_index PRIVATE meridian_trading GTest::gtest_main)
+add_test(NAME test_exchange_active_index COMMAND test_exchange_active_index)
+
 if(ENABLE_LIVE_GATEWAY)
     add_executable(test_binance_exchange tests/test_binance_exchange.cpp)
     target_link_libraries(test_binance_exchange PRIVATE meridian_live GTest::gtest_main)

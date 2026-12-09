@@ -19,6 +19,7 @@ SimulatedExchange::SimulatedExchange(double starting_cash_usdt) {
 
 void SimulatedExchange::reset(double starting_cash_usdt) {
     orders_.clear();
+    active_order_ids_.clear();
     updates_.clear();
     last_price_ = 0.0;
     last_ts_ms_ = 0;
@@ -83,6 +84,12 @@ bool SimulatedExchange::place_order(const OrderRequest& request, std::string& er
     }
 
     orders_.emplace(request.client_order_id, pending);
+    // MARKET orders fill (or are rejected) at placement and never need a
+    // scan on later market events. LIMIT orders are indexed here so the
+    // scanner never has to walk the full history.
+    if (request.type == "LIMIT") {
+        active_order_ids_.insert(request.client_order_id);
+    }
     return true;
 }
 
@@ -98,6 +105,7 @@ bool SimulatedExchange::cancel_order(const std::string& client_order_id, std::st
     }
     it->second.status = OrderStatus::Cancelled;
     it->second.updated_ms = last_ts_ms_;
+    active_order_ids_.erase(client_order_id);
     push_update(it->second, "cancelled by client");
     return true;
 }
@@ -135,14 +143,23 @@ void SimulatedExchange::on_market_price(double price, std::int64_t timestamp_ms)
     }
     last_price_ = price;
     last_ts_ms_ = timestamp_ms;
-    for (auto& entry : orders_) {
-        Pending& pending = entry.second;
-        if (!is_active(pending.status) || pending.request.type == "MARKET") {
+    for (auto id_it = active_order_ids_.begin(); id_it != active_order_ids_.end();) {
+        auto order_it = orders_.find(*id_it);
+        if (order_it == orders_.end()) {
+            id_it = active_order_ids_.erase(id_it);
+            continue;
+        }
+        Pending& pending = order_it->second;
+        if (!is_active(pending.status) || pending.request.type != "LIMIT") {
+            id_it = active_order_ids_.erase(id_it);
             continue;
         }
         const bool should_fill = pending.request.side == "BUY"
                                      ? price <= pending.request.price
                                      : price >= pending.request.price;
+        // try_fill can erase the current id when it fills or rejects, so
+        // advance first and keep the iterator independent of that erasure.
+        ++id_it;
         if (should_fill) {
             try_fill(pending, pending.request.price, timestamp_ms);
         }
@@ -161,6 +178,7 @@ void SimulatedExchange::try_fill(Pending& pending, double price, std::int64_t ti
         if (cost + fee > cash_) {
             pending.status = OrderStatus::Rejected;
             pending.updated_ms = timestamp_ms;
+            active_order_ids_.erase(pending.request.client_order_id);
             push_update(pending, "insufficient USDT");
             return;
         }
@@ -171,6 +189,7 @@ void SimulatedExchange::try_fill(Pending& pending, double price, std::int64_t ti
         if (remaining > btc_) {
             pending.status = OrderStatus::Rejected;
             pending.updated_ms = timestamp_ms;
+            active_order_ids_.erase(pending.request.client_order_id);
             push_update(pending, "insufficient BTC");
             return;
         }
@@ -186,6 +205,7 @@ void SimulatedExchange::try_fill(Pending& pending, double price, std::int64_t ti
     pending.filled_qty = total_qty;
     pending.status = OrderStatus::Filled;
     pending.updated_ms = timestamp_ms;
+    active_order_ids_.erase(pending.request.client_order_id);
     push_update(pending, "filled");
 }
 

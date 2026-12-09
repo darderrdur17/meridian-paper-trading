@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <map>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -45,6 +46,9 @@ private:
     void try_fill(Pending& pending, double price, std::int64_t timestamp_ms);
 
     std::map<std::string, Pending> orders_;
+    // Active LIMIT ids only, ordered like orders_ so that same-event fills
+    // keep the exact previous tie break when cash or inventory is scarce.
+    std::set<std::string> active_order_ids_;
     std::vector<OrderUpdate> updates_;
     double last_price_{0.0};
     std::int64_t last_ts_ms_{0};
