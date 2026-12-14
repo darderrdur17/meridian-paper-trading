@@ -1,7 +1,7 @@
 {
   "audit_error": "",
   "audit_valid": true,
-  "bps_below_floor_observations": 655480,
+  "bps_below_floor_observations": 657082,
   "bps_current": 0.6,
   "bps_gate_allowed": 16,
   "bps_gate_blocked": 0,
@@ -12,8 +12,8 @@
   "duplicates_suppressed": 0,
   "end_of_run_flatten": 1,
   "end_of_run_flatten_error": "",
-  "ending_cash_usdt": 9999.90843649775,
-  "events_processed": 655480,
+  "ending_cash_usdt": 9999.906376621351,
+  "events_processed": 657082,
   "fee_bps": 0.6,
   "fee_profile": "hl_rebate",
   "fee_stack": "1.5 * 0.6 + -0.3 = 0.6 [hype_stake_40pct, maker_rebate]",
@@ -21,20 +21,20 @@
   "fee_unverified_layer": false,
   "fee_venue_counterfactual": true,
   "fee_venue_note": "hl_* fee profile models Hyperliquid economics on a non-Hyperliquid tape; net PnL is a counterfactual simulation, not live validated",
-  "fees_usdt": 0.019919164250040002,
+  "fees_usdt": 0.01991904065004,
   "fills_this_run": 26,
   "forced_flatten": 11,
-  "generated_ms": 1797253238774,
-  "gross_pnl_usdt": -0.07164433799999281,
+  "generated_ms": 1797258173654,
+  "gross_pnl_usdt": -0.0737043379999923,
   "inventory_capped": 0,
   "ladder_levels": 3,
-  "last_event_ms": 1797253089612,
-  "last_price": 46840.52,
+  "last_event_ms": 1797253240406,
+  "last_price": 46832.28,
   "latency_ns": {
     "median": 125,
-    "p99": 13458
+    "p99": 13542
   },
-  "latency_sample_count": 20501,
+  "latency_sample_count": 20550,
   "latency_sampling": "stride_plus_top20",
   "malformed_rows": 0,
   "max_inventory_notional_usdt": 1000.0,
@@ -43,9 +43,9 @@
   "position_btc": 0.0,
   "position_btc_at_end": 0.0,
   "post_only_rejected": 0,
-  "realized_pnl_usdt": -0.09156350225003282,
+  "realized_pnl_usdt": -0.09362337865003231,
   "regime_filter_enabled": true,
-  "regime_filtered": 3253,
+  "regime_filtered": 3261,
   "regime_max_trend_bps": 15.0,
   "regime_min_move_bps": 8.0,
   "risk_rejected": 0,
@@ -54,83 +54,83 @@
   "signals_generated": 16,
   "spike_attribution": [
     {
+      "market_update_ns": 0,
+      "risk_checks_ns": 8582833,
+      "sample_index": 216000,
+      "signal_path_ns": 250,
+      "total_ns": 8583167
+    },
+    {
       "market_update_ns": 42,
-      "risk_checks_ns": 5449292,
-      "sample_index": 127000,
-      "signal_path_ns": 166,
-      "total_ns": 5449500
+      "risk_checks_ns": 7160208,
+      "sample_index": 252000,
+      "signal_path_ns": 291,
+      "total_ns": 7160583
+    },
+    {
+      "market_update_ns": 1047000,
+      "risk_checks_ns": 5466458,
+      "sample_index": 127951,
+      "signal_path_ns": 42,
+      "total_ns": 6513542
     },
     {
       "market_update_ns": 0,
-      "risk_checks_ns": 5273375,
-      "sample_index": 75000,
-      "signal_path_ns": 83,
-      "total_ns": 5273542
+      "risk_checks_ns": 6433625,
+      "sample_index": 136000,
+      "signal_path_ns": 542,
+      "total_ns": 6434250
     },
     {
       "market_update_ns": 959,
-      "risk_checks_ns": 4306041,
-      "sample_index": 444000,
-      "signal_path_ns": 83,
-      "total_ns": 4307125
+      "risk_checks_ns": 6217709,
+      "sample_index": 438000,
+      "signal_path_ns": 125,
+      "total_ns": 6218834
     },
     {
-      "market_update_ns": 41,
-      "risk_checks_ns": 4218125,
-      "sample_index": 329000,
-      "signal_path_ns": 83,
-      "total_ns": 4218291
+      "market_update_ns": 0,
+      "risk_checks_ns": 792,
+      "sample_index": 154400,
+      "signal_path_ns": 5340250,
+      "total_ns": 5341125
+    },
+    {
+      "market_update_ns": 0,
+      "risk_checks_ns": 4864209,
+      "sample_index": 69000,
+      "signal_path_ns": 125,
+      "total_ns": 4864416
     },
     {
       "market_update_ns": 42,
-      "risk_checks_ns": 3508500,
-      "sample_index": 156000,
+      "risk_checks_ns": 4844375,
+      "sample_index": 82000,
       "signal_path_ns": 83,
-      "total_ns": 3508709
-    },
-    {
-      "market_update_ns": 0,
-      "risk_checks_ns": 3484958,
-      "sample_index": 37000,
-      "signal_path_ns": 83,
-      "total_ns": 3485083
-    },
-    {
-      "market_update_ns": 0,
-      "risk_checks_ns": 1125,
-      "sample_index": 129800,
-      "signal_path_ns": 3358583,
-      "total_ns": 3359750
-    },
-    {
-      "market_update_ns": 0,
-      "risk_checks_ns": 3304541,
-      "sample_index": 270000,
-      "signal_path_ns": 84,
-      "total_ns": 3304667
+      "total_ns": 4844584
     }
   ],
   "stage_timing_ns": {
     "market_update": {
-      "max_ns": 2680208,
-      "mean_ns": 462.4689784585342,
-      "total_ns": 303139166
+      "max_ns": 2856584,
+      "mean_ns": 499.0792610359133,
+      "total_ns": 327935999
     },
     "risk_checks": {
-      "max_ns": 5449292,
-      "mean_ns": 414.5373482028437,
-      "total_ns": 271720941
+      "max_ns": 8582833,
+      "mean_ns": 507.17757296653997,
+      "total_ns": 333257254
     },
     "signal_path": {
-      "max_ns": 3358583,
-      "mean_ns": 251.75599713187282,
-      "total_ns": 165021021
+      "max_ns": 5340250,
+      "mean_ns": 274.01883174398324,
+      "total_ns": 180052842
     }
   },
   "starting_cash_usdt": 10000.0,
   "strategy": "scalp",
   "symbol": "BTCUSDT",
-  "total_pnl_usdt": -0.09156350225003282,
+  "total_pnl_usdt": -0.09362337865003231,
   "trading_halted": false,
   "unrealized_pnl_usdt": 0.0
 }

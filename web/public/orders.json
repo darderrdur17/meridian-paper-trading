@@ -322,7 +322,7 @@
     "status": "CANCELLED",
     "symbol": "BTCUSDT",
     "type": "LIMIT",
-    "updated_ms": 1797253089612
+    "updated_ms": 1797253240406
   },
   {
     "avg_price": 46843.789368000005,
@@ -351,16 +351,16 @@
     "updated_ms": 1797250548055
   },
   {
-    "avg_price": 46840.52,
+    "avg_price": 46832.28,
     "client_id": "CLI-28",
-    "created_ms": 1797253089612,
+    "created_ms": 1797253240406,
     "filled_qty": 0.00025,
-    "price": 46840.52,
+    "price": 46832.28,
     "qty": 0.00025,
     "side": "SELL",
     "status": "FILLED",
     "symbol": "BTCUSDT",
     "type": "MARKET",
-    "updated_ms": 1797253089612
+    "updated_ms": 1797253240406
   }
 ]
