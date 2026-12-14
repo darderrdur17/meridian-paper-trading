@@ -258,5 +258,44 @@
     "symbol": "BTCUSDT",
     "type": "LIMIT",
     "updated_ms": 1797228425134
+  },
+  {
+    "avg_price": 47464.855129999996,
+    "client_id": "CLI-21",
+    "created_ms": 1797234060234,
+    "filled_qty": 0.00025,
+    "price": 47464.855129999996,
+    "qty": 0.00025,
+    "side": "BUY",
+    "status": "FILLED",
+    "symbol": "BTCUSDT",
+    "type": "LIMIT",
+    "updated_ms": 1797234061696
+  },
+  {
+    "avg_price": 47425.902922,
+    "client_id": "CLI-22",
+    "created_ms": 1797234066735,
+    "filled_qty": 0.00025,
+    "price": 47425.902922,
+    "qty": 0.00025,
+    "side": "BUY",
+    "status": "FILLED",
+    "symbol": "BTCUSDT",
+    "type": "LIMIT",
+    "updated_ms": 1797234078162
+  },
+  {
+    "avg_price": 47395.02711,
+    "client_id": "CLI-23",
+    "created_ms": 1797234169567,
+    "filled_qty": 0.0005,
+    "price": 47395.02711,
+    "qty": 0.0005,
+    "side": "SELL",
+    "status": "FILLED",
+    "symbol": "BTCUSDT",
+    "type": "LIMIT",
+    "updated_ms": 1797234934886
   }
 ]
