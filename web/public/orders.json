@@ -166,7 +166,7 @@
     "status": "CANCELLED",
     "symbol": "BTCUSDT",
     "type": "LIMIT",
-    "updated_ms": 1797324552830
+    "updated_ms": 1797328863066
   },
   {
     "avg_price": 45574.213334,
@@ -1271,7 +1271,7 @@
     "status": "CANCELLED",
     "symbol": "BTCUSDT",
     "type": "LIMIT",
-    "updated_ms": 1797324552830
+    "updated_ms": 1797328863066
   },
   {
     "avg_price": 43724.19308999999,
@@ -1846,16 +1846,68 @@
     "updated_ms": 1797324548832
   },
   {
-    "avg_price": 44747.03,
+    "avg_price": 44647.097634,
     "client_id": "CLI-146",
-    "created_ms": 1797324552830,
-    "filled_qty": 0.0066875000000000025,
-    "price": 44747.03,
-    "qty": 0.0066875000000000025,
+    "created_ms": 1797325211395,
+    "filled_qty": 0.00025,
+    "price": 44647.097634,
+    "qty": 0.00025,
+    "side": "SELL",
+    "status": "FILLED",
+    "symbol": "BTCUSDT",
+    "type": "LIMIT",
+    "updated_ms": 1797325232948
+  },
+  {
+    "avg_price": 44695.917396000004,
+    "client_id": "CLI-147",
+    "created_ms": 1797325237869,
+    "filled_qty": 0.00025,
+    "price": 44695.917396000004,
+    "qty": 0.00025,
+    "side": "SELL",
+    "status": "FILLED",
+    "symbol": "BTCUSDT",
+    "type": "LIMIT",
+    "updated_ms": 1797325247625
+  },
+  {
+    "avg_price": 44692.406694,
+    "client_id": "CLI-148",
+    "created_ms": 1797325436719,
+    "filled_qty": 0.00025,
+    "price": 44692.406694,
+    "qty": 0.00025,
+    "side": "SELL",
+    "status": "FILLED",
+    "symbol": "BTCUSDT",
+    "type": "LIMIT",
+    "updated_ms": 1797325746339
+  },
+  {
+    "avg_price": 44692.706754,
+    "client_id": "CLI-149",
+    "created_ms": 1797326787617,
+    "filled_qty": 0.00025,
+    "price": 44692.706754,
+    "qty": 0.00025,
+    "side": "SELL",
+    "status": "FILLED",
+    "symbol": "BTCUSDT",
+    "type": "LIMIT",
+    "updated_ms": 1797326792495
+  },
+  {
+    "avg_price": 44922.69,
+    "client_id": "CLI-150",
+    "created_ms": 1797328863066,
+    "filled_qty": 0.005687500000000002,
+    "price": 44922.69,
+    "qty": 0.005687500000000002,
     "side": "SELL",
     "status": "FILLED",
     "symbol": "BTCUSDT",
     "type": "MARKET",
-    "updated_ms": 1797324552830
+    "updated_ms": 1797328863066
   }
 ]
