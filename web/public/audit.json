@@ -1,7 +1,7 @@
 [
   {
     "event": "run_started",
-    "hash": "98a2cb25d1ffe257",
+    "hash": "993fb7476e4b7deb",
     "payload": {
       "config": "config/run_config.json",
       "mode": "paper",
@@ -10,374 +10,374 @@
     },
     "prev_hash": "0",
     "seq": 1,
-    "ts_ms": 1797483638980
+    "ts_ms": 1797487248121
   },
   {
     "event": "reconcile_ok",
-    "hash": "4cc80f8f0734df9e",
+    "hash": "230585b60c76b40a",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "98a2cb25d1ffe257",
+    "prev_hash": "993fb7476e4b7deb",
     "seq": 2,
     "ts_ms": 1797465601040
   },
   {
     "event": "reconcile_ok",
-    "hash": "be81cb9ec5a7d2b5",
+    "hash": "c8aa5c92aa94ea1d",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "4cc80f8f0734df9e",
+    "prev_hash": "230585b60c76b40a",
     "seq": 3,
     "ts_ms": 1797465640700
   },
   {
     "event": "reconcile_ok",
-    "hash": "2eee2e88eeb3aba3",
+    "hash": "738b8602ef7a0a07",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "be81cb9ec5a7d2b5",
+    "prev_hash": "c8aa5c92aa94ea1d",
     "seq": 4,
     "ts_ms": 1797465704687
   },
   {
     "event": "reconcile_ok",
-    "hash": "4ecd6af5c8a3fbbf",
+    "hash": "98af722dfe769f9b",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "2eee2e88eeb3aba3",
+    "prev_hash": "738b8602ef7a0a07",
     "seq": 5,
     "ts_ms": 1797465772874
   },
   {
     "event": "reconcile_ok",
-    "hash": "78bf086cb4d8f5ae",
+    "hash": "bf494abd2f5c7efa",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "4ecd6af5c8a3fbbf",
+    "prev_hash": "98af722dfe769f9b",
     "seq": 6,
     "ts_ms": 1797465844566
   },
   {
     "event": "reconcile_ok",
-    "hash": "6a6e148eaa067f5f",
+    "hash": "154726e57259f203",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "78bf086cb4d8f5ae",
+    "prev_hash": "bf494abd2f5c7efa",
     "seq": 7,
     "ts_ms": 1797465911411
   },
   {
     "event": "reconcile_ok",
-    "hash": "acea8a7f9ba1d777",
+    "hash": "436a3270c250114b",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "6a6e148eaa067f5f",
+    "prev_hash": "154726e57259f203",
     "seq": 8,
     "ts_ms": 1797466006900
   },
   {
     "event": "reconcile_ok",
-    "hash": "70450af5b827bbe5",
+    "hash": "9d187fa94aa56a55",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "acea8a7f9ba1d777",
+    "prev_hash": "436a3270c250114b",
     "seq": 9,
     "ts_ms": 1797466149844
   },
   {
     "event": "reconcile_ok",
-    "hash": "bc51597127763e29",
+    "hash": "1eb9556d28bf47f9",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "70450af5b827bbe5",
+    "prev_hash": "9d187fa94aa56a55",
     "seq": 10,
     "ts_ms": 1797466223265
   },
   {
     "event": "reconcile_ok",
-    "hash": "1cbda61966b188dd",
+    "hash": "e12fb31e7e71335",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "bc51597127763e29",
+    "prev_hash": "1eb9556d28bf47f9",
     "seq": 11,
     "ts_ms": 1797466299544
   },
   {
     "event": "reconcile_ok",
-    "hash": "b2cf8b176faf119",
+    "hash": "eaeb84476bae4d23",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "1cbda61966b188dd",
+    "prev_hash": "e12fb31e7e71335",
     "seq": 12,
     "ts_ms": 1797466401632
   },
   {
     "event": "reconcile_ok",
-    "hash": "8cdb3178d8bf2b83",
+    "hash": "a287946635c0cc53",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "b2cf8b176faf119",
+    "prev_hash": "eaeb84476bae4d23",
     "seq": 13,
     "ts_ms": 1797466439445
   },
   {
     "event": "reconcile_ok",
-    "hash": "360ad2fb53aa9702",
+    "hash": "f806983c2f70013a",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "8cdb3178d8bf2b83",
+    "prev_hash": "a287946635c0cc53",
     "seq": 14,
     "ts_ms": 1797466506358
   },
   {
     "event": "reconcile_ok",
-    "hash": "5c6c741a406d219",
+    "hash": "4396dddc9ff7fd61",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "360ad2fb53aa9702",
+    "prev_hash": "f806983c2f70013a",
     "seq": 15,
     "ts_ms": 1797466577545
   },
   {
     "event": "reconcile_ok",
-    "hash": "e3c7dd3944eb5bdf",
+    "hash": "f0dbd9f92cc508b1",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "5c6c741a406d219",
+    "prev_hash": "4396dddc9ff7fd61",
     "seq": 16,
     "ts_ms": 1797466646958
   },
   {
     "event": "reconcile_ok",
-    "hash": "7d29db4ef51cda60",
+    "hash": "e53e498345d58344",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "e3c7dd3944eb5bdf",
+    "prev_hash": "f0dbd9f92cc508b1",
     "seq": 17,
     "ts_ms": 1797466733999
   },
   {
     "event": "reconcile_ok",
-    "hash": "d4dcb988dbdc9937",
+    "hash": "24ab1fd387b5b343",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "7d29db4ef51cda60",
+    "prev_hash": "e53e498345d58344",
     "seq": 18,
     "ts_ms": 1797466825869
   },
   {
     "event": "reconcile_ok",
-    "hash": "7fb9b3980a1de801",
+    "hash": "41119096982fd2dd",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "d4dcb988dbdc9937",
+    "prev_hash": "24ab1fd387b5b343",
     "seq": 19,
     "ts_ms": 1797466866650
   },
   {
     "event": "reconcile_ok",
-    "hash": "f8f7e8edc9a85bc1",
+    "hash": "e7cfe813f97d5bb5",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "7fb9b3980a1de801",
+    "prev_hash": "41119096982fd2dd",
     "seq": 20,
     "ts_ms": 1797466961465
   },
   {
     "event": "reconcile_ok",
-    "hash": "e40851becaefe1b5",
+    "hash": "1f0228b95b3e639d",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "f8f7e8edc9a85bc1",
+    "prev_hash": "e7cfe813f97d5bb5",
     "seq": 21,
     "ts_ms": 1797467082748
   },
   {
     "event": "reconcile_ok",
-    "hash": "a88c1b717cf51013",
+    "hash": "e615b1054ae133eb",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "e40851becaefe1b5",
+    "prev_hash": "1f0228b95b3e639d",
     "seq": 22,
     "ts_ms": 1797467167013
   },
   {
     "event": "reconcile_ok",
-    "hash": "ccc1518ea2617b95",
+    "hash": "9de7cbe97803c11",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "a88c1b717cf51013",
+    "prev_hash": "e615b1054ae133eb",
     "seq": 23,
     "ts_ms": 1797467273869
   },
   {
     "event": "reconcile_ok",
-    "hash": "919d059c9f507d4b",
+    "hash": "fc89d19b808ba6fb",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "ccc1518ea2617b95",
+    "prev_hash": "9de7cbe97803c11",
     "seq": 24,
     "ts_ms": 1797467288516
   },
   {
     "event": "reconcile_ok",
-    "hash": "ef501a8161c67353",
+    "hash": "eb875de11d979877",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "919d059c9f507d4b",
+    "prev_hash": "fc89d19b808ba6fb",
     "seq": 25,
     "ts_ms": 1797467296473
   },
   {
     "event": "reconcile_ok",
-    "hash": "3b3949a7143b670b",
+    "hash": "583f0a413572b687",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "ef501a8161c67353",
+    "prev_hash": "eb875de11d979877",
     "seq": 26,
     "ts_ms": 1797467315353
   },
   {
     "event": "reconcile_ok",
-    "hash": "ee1c541c7c3d148a",
+    "hash": "69462e2cf0a8dada",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "3b3949a7143b670b",
+    "prev_hash": "583f0a413572b687",
     "seq": 27,
     "ts_ms": 1797467346812
   },
   {
     "event": "reconcile_ok",
-    "hash": "1a3356756161f3d9",
+    "hash": "9f0620c84411a379",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "ee1c541c7c3d148a",
+    "prev_hash": "69462e2cf0a8dada",
     "seq": 28,
     "ts_ms": 1797467366492
   },
   {
     "event": "reconcile_ok",
-    "hash": "6e90b7a32217c298",
+    "hash": "9a665db53ad2c38",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "1a3356756161f3d9",
+    "prev_hash": "9f0620c84411a379",
     "seq": 29,
     "ts_ms": 1797467400068
   },
   {
     "event": "reconcile_ok",
-    "hash": "bd20d9f172cd3b7b",
+    "hash": "85eb63fa35b5d669",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "6e90b7a32217c298",
+    "prev_hash": "9a665db53ad2c38",
     "seq": 30,
     "ts_ms": 1797467419771
   },
   {
     "event": "reconcile_ok",
-    "hash": "5da1c90a6dfe0ffd",
+    "hash": "d1d7b55bf870f205",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "bd20d9f172cd3b7b",
+    "prev_hash": "85eb63fa35b5d669",
     "seq": 31,
     "ts_ms": 1797467449434
   },
   {
     "event": "reconcile_ok",
-    "hash": "ee50cc2228d4092c",
+    "hash": "416804a7283db870",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "5da1c90a6dfe0ffd",
+    "prev_hash": "d1d7b55bf870f205",
     "seq": 32,
     "ts_ms": 1797467487814
   },
   {
     "event": "reconcile_ok",
-    "hash": "af1c056184d97019",
+    "hash": "3c18463e334d2ee1",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "ee50cc2228d4092c",
+    "prev_hash": "416804a7283db870",
     "seq": 33,
     "ts_ms": 1797467506070
   },
   {
     "event": "reconcile_ok",
-    "hash": "94de7be23fdc7875",
+    "hash": "683fdb1f1ca7a29",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "af1c056184d97019",
+    "prev_hash": "3c18463e334d2ee1",
     "seq": 34,
     "ts_ms": 1797467515561
   },
   {
     "event": "order_submitted",
-    "hash": "e942879007090412",
+    "hash": "1601e7f3fba432f0",
     "payload": {
       "client_order_id": "CLI-1",
       "price": 44299.308366,
@@ -385,25 +385,25 @@
       "side": "BUY",
       "type": "LIMIT"
     },
-    "prev_hash": "94de7be23fdc7875",
+    "prev_hash": "683fdb1f1ca7a29",
     "seq": 35,
     "ts_ms": 1797467515561
   },
   {
     "event": "signal_accepted",
-    "hash": "971370a5e4b986fb",
+    "hash": "a9af8063d4f8deff",
     "payload": {
       "price": 44299.308366,
       "reason": "",
       "side": "BUY"
     },
-    "prev_hash": "e942879007090412",
+    "prev_hash": "1601e7f3fba432f0",
     "seq": 36,
     "ts_ms": 1797467515561
   },
   {
     "event": "fill",
-    "hash": "dc68a3fee494d540",
+    "hash": "9f4d841c1df092ec",
     "payload": {
       "client_order_id": "CLI-1",
       "price": 44299.308366,
@@ -411,13 +411,13 @@
       "side": "BUY",
       "ts_ms": 1797467515561
     },
-    "prev_hash": "971370a5e4b986fb",
+    "prev_hash": "a9af8063d4f8deff",
     "seq": 37,
     "ts_ms": 1797467515923
   },
   {
     "event": "order_update",
-    "hash": "351a6241797ee2b3",
+    "hash": "7345c1e7c5799a33",
     "payload": {
       "avg_price": 44299.308366,
       "client_order_id": "CLI-1",
@@ -425,13 +425,13 @@
       "reason": "filled",
       "status": "FILLED"
     },
-    "prev_hash": "dc68a3fee494d540",
+    "prev_hash": "9f4d841c1df092ec",
     "seq": 38,
     "ts_ms": 1797467515923
   },
   {
     "event": "order_submitted",
-    "hash": "62463b51788cf3b7",
+    "hash": "a76ca7072e638cd7",
     "payload": {
       "client_order_id": "CLI-2",
       "price": 44271.863856,
@@ -439,25 +439,25 @@
       "side": "BUY",
       "type": "LIMIT"
     },
-    "prev_hash": "351a6241797ee2b3",
+    "prev_hash": "7345c1e7c5799a33",
     "seq": 39,
     "ts_ms": 1797467523485
   },
   {
     "event": "signal_accepted",
-    "hash": "58a27e6091e00706",
+    "hash": "e10ab9ef9631bf44",
     "payload": {
       "price": 44271.863856,
       "reason": "",
       "side": "BUY"
     },
-    "prev_hash": "62463b51788cf3b7",
+    "prev_hash": "a76ca7072e638cd7",
     "seq": 40,
     "ts_ms": 1797467523485
   },
   {
     "event": "fill",
-    "hash": "d96c70959dc478ec",
+    "hash": "7312ae8df0816958",
     "payload": {
       "client_order_id": "CLI-2",
       "price": 44271.863856,
@@ -465,13 +465,13 @@
       "side": "BUY",
       "ts_ms": 1797467523485
     },
-    "prev_hash": "58a27e6091e00706",
+    "prev_hash": "e10ab9ef9631bf44",
     "seq": 41,
     "ts_ms": 1797467525931
   },
   {
     "event": "order_update",
-    "hash": "f4019577e07c984b",
+    "hash": "2a3f30aa778f45e3",
     "payload": {
       "avg_price": 44271.863856,
       "client_order_id": "CLI-2",
@@ -479,35 +479,35 @@
       "reason": "filled",
       "status": "FILLED"
     },
-    "prev_hash": "d96c70959dc478ec",
+    "prev_hash": "7312ae8df0816958",
     "seq": 42,
     "ts_ms": 1797467525931
   },
   {
     "event": "reconcile_ok",
-    "hash": "4f51a88c5d926a3e",
+    "hash": "eab517eb2e4211ca",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "f4019577e07c984b",
+    "prev_hash": "2a3f30aa778f45e3",
     "seq": 43,
     "ts_ms": 1797467543042
   },
   {
     "event": "reconcile_ok",
-    "hash": "e7c367158a2932e7",
+    "hash": "1fcf445768070c3f",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "4f51a88c5d926a3e",
+    "prev_hash": "eab517eb2e4211ca",
     "seq": 44,
     "ts_ms": 1797467585219
   },
   {
     "event": "order_submitted",
-    "hash": "c4115018d8b5f76f",
+    "hash": "f10afad852874e21",
     "payload": {
       "client_order_id": "CLI-3",
       "price": 44260.290288000004,
@@ -515,25 +515,25 @@
       "side": "SELL",
       "type": "LIMIT"
     },
-    "prev_hash": "e7c367158a2932e7",
+    "prev_hash": "1fcf445768070c3f",
     "seq": 45,
     "ts_ms": 1797467595098
   },
   {
     "event": "signal_accepted",
-    "hash": "412c9c681cd3cd32",
+    "hash": "cc96b2bb1535ab9e",
     "payload": {
       "price": 44260.290288000004,
       "reason": "",
       "side": "SELL"
     },
-    "prev_hash": "c4115018d8b5f76f",
+    "prev_hash": "f10afad852874e21",
     "seq": 46,
     "ts_ms": 1797467595098
   },
   {
     "event": "fill",
-    "hash": "ea668d8bf14fa7a",
+    "hash": "dc833349f62c2e50",
     "payload": {
       "client_order_id": "CLI-3",
       "price": 44260.290288000004,
@@ -541,13 +541,13 @@
       "side": "SELL",
       "ts_ms": 1797467595098
     },
-    "prev_hash": "412c9c681cd3cd32",
+    "prev_hash": "cc96b2bb1535ab9e",
     "seq": 47,
     "ts_ms": 1797467596345
   },
   {
     "event": "order_update",
-    "hash": "24b03f5d8ee83a5c",
+    "hash": "36e65ba1f1cae138",
     "payload": {
       "avg_price": 44260.290288000004,
       "client_order_id": "CLI-3",
@@ -555,35 +555,35 @@
       "reason": "filled",
       "status": "FILLED"
     },
-    "prev_hash": "ea668d8bf14fa7a",
+    "prev_hash": "dc833349f62c2e50",
     "seq": 48,
     "ts_ms": 1797467596345
   },
   {
     "event": "reconcile_ok",
-    "hash": "b569af4e46f4784f",
+    "hash": "b37262f75741866b",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "24b03f5d8ee83a5c",
+    "prev_hash": "36e65ba1f1cae138",
     "seq": 49,
     "ts_ms": 1797467619683
   },
   {
     "event": "reconcile_ok",
-    "hash": "ccacb31ea06732e1",
+    "hash": "1565e2c20f745ae1",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "b569af4e46f4784f",
+    "prev_hash": "b37262f75741866b",
     "seq": 50,
     "ts_ms": 1797467648209
   },
   {
     "event": "order_submitted",
-    "hash": "82324039db280fc9",
+    "hash": "75e79eb5fe9b56f9",
     "payload": {
       "client_order_id": "CLI-4",
       "price": 44351.908608,
@@ -591,25 +591,25 @@
       "side": "SELL",
       "type": "LIMIT"
     },
-    "prev_hash": "ccacb31ea06732e1",
+    "prev_hash": "1565e2c20f745ae1",
     "seq": 51,
     "ts_ms": 1797467648209
   },
   {
     "event": "signal_accepted",
-    "hash": "bf14e67e166e8343",
+    "hash": "468b1b61f076ff1f",
     "payload": {
       "price": 44351.908608,
       "reason": "",
       "side": "SELL"
     },
-    "prev_hash": "82324039db280fc9",
+    "prev_hash": "75e79eb5fe9b56f9",
     "seq": 52,
     "ts_ms": 1797467648209
   },
   {
     "event": "fill",
-    "hash": "70fd19caa3ed60a",
+    "hash": "e16769a47aaaad46",
     "payload": {
       "client_order_id": "CLI-4",
       "price": 44351.908608,
@@ -617,13 +617,13 @@
       "side": "SELL",
       "ts_ms": 1797467648209
     },
-    "prev_hash": "bf14e67e166e8343",
+    "prev_hash": "468b1b61f076ff1f",
     "seq": 53,
     "ts_ms": 1797467648211
   },
   {
     "event": "order_update",
-    "hash": "4296fd9604dfc6cb",
+    "hash": "92e2c679e73efe11",
     "payload": {
       "avg_price": 44351.908608,
       "client_order_id": "CLI-4",
@@ -631,35 +631,35 @@
       "reason": "filled",
       "status": "FILLED"
     },
-    "prev_hash": "70fd19caa3ed60a",
+    "prev_hash": "e16769a47aaaad46",
     "seq": 54,
     "ts_ms": 1797467648211
   },
   {
     "event": "reconcile_ok",
-    "hash": "78cfd3667d34bc42",
+    "hash": "96d87a9aec0745b6",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "4296fd9604dfc6cb",
+    "prev_hash": "92e2c679e73efe11",
     "seq": 55,
     "ts_ms": 1797467675788
   },
   {
     "event": "reconcile_ok",
-    "hash": "738c52940805b8d4",
+    "hash": "68ba0a3588c9e608",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "78cfd3667d34bc42",
+    "prev_hash": "96d87a9aec0745b6",
     "seq": 56,
     "ts_ms": 1797467688424
   },
   {
     "event": "order_submitted",
-    "hash": "ebb0002e438001ce",
+    "hash": "889806693b996b8a",
     "payload": {
       "client_order_id": "CLI-5",
       "price": 44451.308483999994,
@@ -667,25 +667,25 @@
       "side": "SELL",
       "type": "LIMIT"
     },
-    "prev_hash": "738c52940805b8d4",
+    "prev_hash": "68ba0a3588c9e608",
     "seq": 57,
     "ts_ms": 1797467688424
   },
   {
     "event": "forced_flatten",
-    "hash": "574225b69b5c169f",
+    "hash": "9590fdfa7422ea7",
     "payload": {
       "price": 44451.308483999994,
       "qty": 0.00014062500000000007,
       "reason": ""
     },
-    "prev_hash": "ebb0002e438001ce",
+    "prev_hash": "889806693b996b8a",
     "seq": 58,
     "ts_ms": 1797467688424
   },
   {
     "event": "fill",
-    "hash": "d6a2fc64820c8186",
+    "hash": "968b197ef864c258",
     "payload": {
       "client_order_id": "CLI-5",
       "price": 44451.308483999994,
@@ -693,13 +693,13 @@
       "side": "SELL",
       "ts_ms": 1797467688424
     },
-    "prev_hash": "574225b69b5c169f",
+    "prev_hash": "9590fdfa7422ea7",
     "seq": 59,
     "ts_ms": 1797467688458
   },
   {
     "event": "order_update",
-    "hash": "c1db316a87ebacd7",
+    "hash": "e163936eaaa32731",
     "payload": {
       "avg_price": 44451.308483999994,
       "client_order_id": "CLI-5",
@@ -707,46 +707,46 @@
       "reason": "filled",
       "status": "FILLED"
     },
-    "prev_hash": "d6a2fc64820c8186",
+    "prev_hash": "968b197ef864c258",
     "seq": 60,
     "ts_ms": 1797467688458
   },
   {
     "event": "reconcile_ok",
-    "hash": "e15e605714760223",
+    "hash": "cd489d83ffcfcff7",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "c1db316a87ebacd7",
+    "prev_hash": "e163936eaaa32731",
     "seq": 61,
     "ts_ms": 1797467691296
   },
   {
     "event": "reconcile_ok",
-    "hash": "bdc485a5c34da184",
+    "hash": "88fc28f563217930",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "e15e605714760223",
+    "prev_hash": "cd489d83ffcfcff7",
     "seq": 62,
     "ts_ms": 1797467700035
   },
   {
     "event": "reconcile_ok",
-    "hash": "92fb4e3e00e5c807",
+    "hash": "c101c49b08a792ff",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "bdc485a5c34da184",
+    "prev_hash": "88fc28f563217930",
     "seq": 63,
     "ts_ms": 1797467706648
   },
   {
     "event": "order_submitted",
-    "hash": "1d2e09d425c1da1a",
+    "hash": "b512876c0f4a24ee",
     "payload": {
       "client_order_id": "CLI-6",
       "price": 44536.5909,
@@ -754,36 +754,36 @@
       "side": "BUY",
       "type": "LIMIT"
     },
-    "prev_hash": "92fb4e3e00e5c807",
+    "prev_hash": "c101c49b08a792ff",
     "seq": 64,
     "ts_ms": 1797467706648
   },
   {
     "event": "signal_accepted",
-    "hash": "fde1cbe9b443160a",
+    "hash": "10ae8ca2e847b75a",
     "payload": {
       "price": 44536.5909,
       "reason": "",
       "side": "BUY"
     },
-    "prev_hash": "1d2e09d425c1da1a",
+    "prev_hash": "b512876c0f4a24ee",
     "seq": 65,
     "ts_ms": 1797467706648
   },
   {
     "event": "reconcile_ok",
-    "hash": "9f1d286ea1fd4fd6",
+    "hash": "cb357a9b06da7466",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "fde1cbe9b443160a",
+    "prev_hash": "10ae8ca2e847b75a",
     "seq": 66,
     "ts_ms": 1797467716888
   },
   {
     "event": "fill",
-    "hash": "100b915e4d6e5d6f",
+    "hash": "e60a2a3b6566d3",
     "payload": {
       "client_order_id": "CLI-6",
       "price": 44536.5909,
@@ -791,13 +791,13 @@
       "side": "BUY",
       "ts_ms": 1797467706648
     },
-    "prev_hash": "9f1d286ea1fd4fd6",
+    "prev_hash": "cb357a9b06da7466",
     "seq": 67,
     "ts_ms": 1797467718311
   },
   {
     "event": "order_update",
-    "hash": "b8e55051e91675d8",
+    "hash": "630cf141890848d8",
     "payload": {
       "avg_price": 44536.5909,
       "client_order_id": "CLI-6",
@@ -805,24 +805,24 @@
       "reason": "filled",
       "status": "FILLED"
     },
-    "prev_hash": "100b915e4d6e5d6f",
+    "prev_hash": "e60a2a3b6566d3",
     "seq": 68,
     "ts_ms": 1797467718311
   },
   {
     "event": "reconcile_ok",
-    "hash": "5569b7768b1fa6b9",
+    "hash": "b3cc41b033bf941d",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "b8e55051e91675d8",
+    "prev_hash": "630cf141890848d8",
     "seq": 69,
     "ts_ms": 1797467732052
   },
   {
     "event": "order_submitted",
-    "hash": "be8781c5ceb66540",
+    "hash": "42d85c720d0a7698",
     "payload": {
       "client_order_id": "CLI-7",
       "price": 44498.237868,
@@ -830,25 +830,25 @@
       "side": "SELL",
       "type": "LIMIT"
     },
-    "prev_hash": "5569b7768b1fa6b9",
+    "prev_hash": "b3cc41b033bf941d",
     "seq": 70,
     "ts_ms": 1797467732052
   },
   {
     "event": "forced_flatten",
-    "hash": "370e3e0c54ddb391",
+    "hash": "ce3f51219b1386f9",
     "payload": {
       "price": 44498.237868,
       "qty": 0.00031640625,
       "reason": ""
     },
-    "prev_hash": "be8781c5ceb66540",
+    "prev_hash": "42d85c720d0a7698",
     "seq": 71,
     "ts_ms": 1797467732052
   },
   {
     "event": "fill",
-    "hash": "94a5cb22b18cefa6",
+    "hash": "a0fbf149121c232e",
     "payload": {
       "client_order_id": "CLI-7",
       "price": 44498.237868,
@@ -856,13 +856,13 @@
       "side": "SELL",
       "ts_ms": 1797467732052
     },
-    "prev_hash": "370e3e0c54ddb391",
+    "prev_hash": "ce3f51219b1386f9",
     "seq": 72,
     "ts_ms": 1797467735523
   },
   {
     "event": "order_update",
-    "hash": "6144e5a41a8ae8f1",
+    "hash": "13e714832ce52611",
     "payload": {
       "avg_price": 44498.237868,
       "client_order_id": "CLI-7",
@@ -870,13 +870,13 @@
       "reason": "filled",
       "status": "FILLED"
     },
-    "prev_hash": "94a5cb22b18cefa6",
+    "prev_hash": "a0fbf149121c232e",
     "seq": 73,
     "ts_ms": 1797467735523
   },
   {
     "event": "order_submitted",
-    "hash": "cd721a9d30ee5ad6",
+    "hash": "61976c478a018d46",
     "payload": {
       "client_order_id": "CLI-8",
       "price": 44450.478126,
@@ -884,58 +884,58 @@
       "side": "BUY",
       "type": "LIMIT"
     },
-    "prev_hash": "6144e5a41a8ae8f1",
+    "prev_hash": "13e714832ce52611",
     "seq": 74,
     "ts_ms": 1797467741725
   },
   {
     "event": "signal_accepted",
-    "hash": "40d9398faf6c8716",
+    "hash": "9f416e3bd03e0544",
     "payload": {
       "price": 44450.478126,
       "reason": "",
       "side": "BUY"
     },
-    "prev_hash": "cd721a9d30ee5ad6",
+    "prev_hash": "61976c478a018d46",
     "seq": 75,
     "ts_ms": 1797467741725
   },
   {
     "event": "reconcile_ok",
-    "hash": "d83fd5d44d2643a5",
+    "hash": "9bade94491eafa51",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "40d9398faf6c8716",
+    "prev_hash": "9f416e3bd03e0544",
     "seq": 76,
     "ts_ms": 1797467750927
   },
   {
     "event": "reconcile_ok",
-    "hash": "835a0e8202d27b2b",
+    "hash": "5631fb4582207b5b",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "d83fd5d44d2643a5",
+    "prev_hash": "9bade94491eafa51",
     "seq": 77,
     "ts_ms": 1797467769546
   },
   {
     "event": "reconcile_ok",
-    "hash": "1946931480d714ee",
+    "hash": "47e9be7511041d82",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "835a0e8202d27b2b",
+    "prev_hash": "5631fb4582207b5b",
     "seq": 78,
     "ts_ms": 1797467788558
   },
   {
     "event": "fill",
-    "hash": "11c11e45417f016d",
+    "hash": "b5d6040969cfce7d",
     "payload": {
       "client_order_id": "CLI-8",
       "price": 44450.478126,
@@ -943,13 +943,13 @@
       "side": "BUY",
       "ts_ms": 1797467741725
     },
-    "prev_hash": "1946931480d714ee",
+    "prev_hash": "47e9be7511041d82",
     "seq": 79,
     "ts_ms": 1797467808416
   },
   {
     "event": "order_update",
-    "hash": "18cf9989cc2c73ee",
+    "hash": "f5a121c68ba64022",
     "payload": {
       "avg_price": 44450.478126,
       "client_order_id": "CLI-8",
@@ -957,13 +957,13 @@
       "reason": "filled",
       "status": "FILLED"
     },
-    "prev_hash": "11c11e45417f016d",
+    "prev_hash": "b5d6040969cfce7d",
     "seq": 80,
     "ts_ms": 1797467808416
   },
   {
     "event": "order_submitted",
-    "hash": "236589271c39b793",
+    "hash": "f826a2b88dba209b",
     "payload": {
       "client_order_id": "CLI-9",
       "price": 44459.19006,
@@ -971,69 +971,69 @@
       "side": "SELL",
       "type": "LIMIT"
     },
-    "prev_hash": "18cf9989cc2c73ee",
+    "prev_hash": "f5a121c68ba64022",
     "seq": 81,
     "ts_ms": 1797467808416
   },
   {
     "event": "forced_flatten",
-    "hash": "1b4b67020b1ad2b0",
+    "hash": "335bb7719427fad8",
     "payload": {
       "price": 44459.19006,
       "qty": 0.00031640625,
       "reason": ""
     },
-    "prev_hash": "236589271c39b793",
+    "prev_hash": "f826a2b88dba209b",
     "seq": 82,
     "ts_ms": 1797467808416
   },
   {
     "event": "reconcile_ok",
-    "hash": "703e829cdfde2eef",
+    "hash": "91e4c8296d283ef",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "1b4b67020b1ad2b0",
+    "prev_hash": "335bb7719427fad8",
     "seq": 83,
     "ts_ms": 1797467816517
   },
   {
     "event": "reconcile_ok",
-    "hash": "e3ed5aa1b58c49db",
+    "hash": "d252b9b0e2787765",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "703e829cdfde2eef",
+    "prev_hash": "91e4c8296d283ef",
     "seq": 84,
     "ts_ms": 1797467849392
   },
   {
     "event": "reconcile_ok",
-    "hash": "7f9ca0c91f8608fd",
+    "hash": "9c93e59f881d31c5",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "e3ed5aa1b58c49db",
+    "prev_hash": "d252b9b0e2787765",
     "seq": 85,
     "ts_ms": 1797467884824
   },
   {
     "event": "reconcile_ok",
-    "hash": "3e3443ed1b21714e",
+    "hash": "ef631484c51c0e56",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "7f9ca0c91f8608fd",
+    "prev_hash": "9c93e59f881d31c5",
     "seq": 86,
     "ts_ms": 1797467926238
   },
   {
     "event": "fill",
-    "hash": "68a7d35602ddc941",
+    "hash": "74d46cc5b1a33e79",
     "payload": {
       "client_order_id": "CLI-9",
       "price": 44459.19006,
@@ -1041,13 +1041,13 @@
       "side": "SELL",
       "ts_ms": 1797467808416
     },
-    "prev_hash": "3e3443ed1b21714e",
+    "prev_hash": "ef631484c51c0e56",
     "seq": 87,
     "ts_ms": 1797467926244
   },
   {
     "event": "order_update",
-    "hash": "b986112dabba2340",
+    "hash": "8879bdefda3f07f0",
     "payload": {
       "avg_price": 44459.19006,
       "client_order_id": "CLI-9",
@@ -1055,321 +1055,321 @@
       "reason": "filled",
       "status": "FILLED"
     },
-    "prev_hash": "68a7d35602ddc941",
+    "prev_hash": "74d46cc5b1a33e79",
     "seq": 88,
     "ts_ms": 1797467926244
   },
   {
     "event": "reconcile_ok",
-    "hash": "6cdc2297851629e6",
+    "hash": "39ab7311232ecb1e",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "b986112dabba2340",
+    "prev_hash": "8879bdefda3f07f0",
     "seq": 89,
     "ts_ms": 1797467942609
   },
   {
     "event": "reconcile_ok",
-    "hash": "1be761826a23db97",
+    "hash": "790e7c0d60bc87af",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "6cdc2297851629e6",
+    "prev_hash": "39ab7311232ecb1e",
     "seq": 90,
     "ts_ms": 1797467999929
   },
   {
     "event": "reconcile_ok",
-    "hash": "f806718e2badde7a",
+    "hash": "977c518cdc63fe86",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "1be761826a23db97",
+    "prev_hash": "790e7c0d60bc87af",
     "seq": 91,
     "ts_ms": 1797468033185
   },
   {
     "event": "reconcile_ok",
-    "hash": "bc6c62f805389b60",
+    "hash": "6bd35718e7a1b598",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "f806718e2badde7a",
+    "prev_hash": "977c518cdc63fe86",
     "seq": 92,
     "ts_ms": 1797468092729
   },
   {
     "event": "reconcile_ok",
-    "hash": "bcf0a581556e8eed",
+    "hash": "cb29b991c3e711e9",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "bc6c62f805389b60",
+    "prev_hash": "6bd35718e7a1b598",
     "seq": 93,
     "ts_ms": 1797468125469
   },
   {
     "event": "reconcile_ok",
-    "hash": "970e50a4cd1b79cf",
+    "hash": "b444be74ef80d9db",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "bcf0a581556e8eed",
+    "prev_hash": "cb29b991c3e711e9",
     "seq": 94,
     "ts_ms": 1797468180191
   },
   {
     "event": "reconcile_ok",
-    "hash": "221fd82a4efcfc37",
+    "hash": "2682778700263adf",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "970e50a4cd1b79cf",
+    "prev_hash": "b444be74ef80d9db",
     "seq": 95,
     "ts_ms": 1797468214976
   },
   {
     "event": "reconcile_ok",
-    "hash": "4fe198c77c97eb42",
+    "hash": "7434da8cfcce8fca",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "221fd82a4efcfc37",
+    "prev_hash": "2682778700263adf",
     "seq": 96,
     "ts_ms": 1797468266533
   },
   {
     "event": "reconcile_ok",
-    "hash": "c6ec4745369123ce",
+    "hash": "a185e9f92cd9da06",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "4fe198c77c97eb42",
+    "prev_hash": "7434da8cfcce8fca",
     "seq": 97,
     "ts_ms": 1797468310758
   },
   {
     "event": "reconcile_ok",
-    "hash": "3b6cf321e176b404",
+    "hash": "a318d1fd7c46c94",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "c6ec4745369123ce",
+    "prev_hash": "a185e9f92cd9da06",
     "seq": 98,
     "ts_ms": 1797468367869
   },
   {
     "event": "reconcile_ok",
-    "hash": "b26d5cca932383a5",
+    "hash": "b79518a4c2dad1ff",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "3b6cf321e176b404",
+    "prev_hash": "a318d1fd7c46c94",
     "seq": 99,
     "ts_ms": 1797468420746
   },
   {
     "event": "reconcile_ok",
-    "hash": "589d14bbcfffa046",
+    "hash": "c458227fd8f50bfe",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "b26d5cca932383a5",
+    "prev_hash": "b79518a4c2dad1ff",
     "seq": 100,
     "ts_ms": 1797468490226
   },
   {
     "event": "reconcile_ok",
-    "hash": "21fcf33f91e3a4df",
+    "hash": "6e2566792581fb97",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "589d14bbcfffa046",
+    "prev_hash": "c458227fd8f50bfe",
     "seq": 101,
     "ts_ms": 1797468575785
   },
   {
     "event": "reconcile_ok",
-    "hash": "97375b648f8640f0",
+    "hash": "915e2d4ce0dd14e8",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "21fcf33f91e3a4df",
+    "prev_hash": "6e2566792581fb97",
     "seq": 102,
     "ts_ms": 1797468642436
   },
   {
     "event": "reconcile_ok",
-    "hash": "dfa47fd6085bfb14",
+    "hash": "9304d943923983e4",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "97375b648f8640f0",
+    "prev_hash": "915e2d4ce0dd14e8",
     "seq": 103,
     "ts_ms": 1797468677873
   },
   {
     "event": "reconcile_ok",
-    "hash": "baa8906bb87151e",
+    "hash": "1a0afce49966ea46",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "dfa47fd6085bfb14",
+    "prev_hash": "9304d943923983e4",
     "seq": 104,
     "ts_ms": 1797468734795
   },
   {
     "event": "reconcile_ok",
-    "hash": "437ab4c990b26020",
+    "hash": "41d9193c85d634ce",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "baa8906bb87151e",
+    "prev_hash": "1a0afce49966ea46",
     "seq": 105,
     "ts_ms": 1797468792062
   },
   {
     "event": "reconcile_ok",
-    "hash": "2734c918fa521378",
+    "hash": "8ad9e2a9813ae56c",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "437ab4c990b26020",
+    "prev_hash": "41d9193c85d634ce",
     "seq": 106,
     "ts_ms": 1797468864975
   },
   {
     "event": "reconcile_ok",
-    "hash": "5e7284741cc9f1a1",
+    "hash": "c9e78e74c5883c65",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "2734c918fa521378",
+    "prev_hash": "8ad9e2a9813ae56c",
     "seq": 107,
     "ts_ms": 1797468916139
   },
   {
     "event": "reconcile_ok",
-    "hash": "7c7b34a1e31d01c1",
+    "hash": "d1b41f91586034e9",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "5e7284741cc9f1a1",
+    "prev_hash": "c9e78e74c5883c65",
     "seq": 108,
     "ts_ms": 1797468975324
   },
   {
     "event": "reconcile_ok",
-    "hash": "32f226ca25370d8",
+    "hash": "260e683136c3499c",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "7c7b34a1e31d01c1",
+    "prev_hash": "d1b41f91586034e9",
     "seq": 109,
     "ts_ms": 1797469065178
   },
   {
     "event": "reconcile_ok",
-    "hash": "a0b39fad412185df",
+    "hash": "e45b40c1d5cbb771",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "32f226ca25370d8",
+    "prev_hash": "260e683136c3499c",
     "seq": 110,
     "ts_ms": 1797469168386
   },
   {
     "event": "reconcile_ok",
-    "hash": "c957752059f7072c",
+    "hash": "4c5e90b8620580ac",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "a0b39fad412185df",
+    "prev_hash": "e45b40c1d5cbb771",
     "seq": 111,
     "ts_ms": 1797469214122
   },
   {
     "event": "reconcile_ok",
-    "hash": "c48c2723723896ba",
+    "hash": "a3ac6984cb75cea6",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "c957752059f7072c",
+    "prev_hash": "4c5e90b8620580ac",
     "seq": 112,
     "ts_ms": 1797469236202
   },
   {
     "event": "reconcile_ok",
-    "hash": "681b9591356331ff",
+    "hash": "aa3755f18e4b4dc3",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "c48c2723723896ba",
+    "prev_hash": "a3ac6984cb75cea6",
     "seq": 113,
     "ts_ms": 1797469268845
   },
   {
     "event": "reconcile_ok",
-    "hash": "90d1a8f9845b01e3",
+    "hash": "1a33d318e5ca01bf",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "681b9591356331ff",
+    "prev_hash": "aa3755f18e4b4dc3",
     "seq": 114,
     "ts_ms": 1797469279310
   },
   {
     "event": "reconcile_ok",
-    "hash": "2d91c9b104c71880",
+    "hash": "d2e453929845d220",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "90d1a8f9845b01e3",
+    "prev_hash": "1a33d318e5ca01bf",
     "seq": 115,
     "ts_ms": 1797469288776
   },
   {
     "event": "reconcile_ok",
-    "hash": "ef5196781676a361",
+    "hash": "ea88e3ab17eb7c2d",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "2d91c9b104c71880",
+    "prev_hash": "d2e453929845d220",
     "seq": 116,
     "ts_ms": 1797469294364
   },
   {
     "event": "order_submitted",
-    "hash": "f9bc11dac1500573",
+    "hash": "7bb3c54d42696e07",
     "payload": {
       "client_order_id": "CLI-10",
       "price": 44659.596294,
@@ -1377,36 +1377,36 @@
       "side": "BUY",
       "type": "LIMIT"
     },
-    "prev_hash": "ef5196781676a361",
+    "prev_hash": "ea88e3ab17eb7c2d",
     "seq": 117,
     "ts_ms": 1797469294364
   },
   {
     "event": "signal_accepted",
-    "hash": "2788a8558f2911f2",
+    "hash": "cb05a4285a31cc0e",
     "payload": {
       "price": 44659.596294,
       "reason": "",
       "side": "BUY"
     },
-    "prev_hash": "f9bc11dac1500573",
+    "prev_hash": "7bb3c54d42696e07",
     "seq": 118,
     "ts_ms": 1797469294364
   },
   {
     "event": "reconcile_ok",
-    "hash": "bf05190d00a2f3df",
+    "hash": "6c27de72f3e52927",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "2788a8558f2911f2",
+    "prev_hash": "cb05a4285a31cc0e",
     "seq": 119,
     "ts_ms": 1797469305077
   },
   {
     "event": "order_submitted",
-    "hash": "c2a0dab54bb1eee4",
+    "hash": "c238e2eaa9ed9488",
     "payload": {
       "client_order_id": "CLI-11",
       "price": 44690.75006200001,
@@ -1414,25 +1414,25 @@
       "side": "BUY",
       "type": "LIMIT"
     },
-    "prev_hash": "bf05190d00a2f3df",
+    "prev_hash": "6c27de72f3e52927",
     "seq": 120,
     "ts_ms": 1797469312452
   },
   {
     "event": "signal_accepted",
-    "hash": "19a13c97ec1cbc94",
+    "hash": "cbb0af7482764c28",
     "payload": {
       "price": 44690.75006200001,
       "reason": "",
       "side": "BUY"
     },
-    "prev_hash": "c2a0dab54bb1eee4",
+    "prev_hash": "c238e2eaa9ed9488",
     "seq": 121,
     "ts_ms": 1797469312452
   },
   {
     "event": "fill",
-    "hash": "1d6f851d430abdd8",
+    "hash": "1104b744ea94f45c",
     "payload": {
       "client_order_id": "CLI-11",
       "price": 44690.75006200001,
@@ -1440,13 +1440,13 @@
       "side": "BUY",
       "ts_ms": 1797469312452
     },
-    "prev_hash": "19a13c97ec1cbc94",
+    "prev_hash": "cbb0af7482764c28",
     "seq": 122,
     "ts_ms": 1797469321252
   },
   {
     "event": "order_update",
-    "hash": "d115c8484b014921",
+    "hash": "7d0d9ae69968de1d",
     "payload": {
       "avg_price": 44690.75006200001,
       "client_order_id": "CLI-11",
@@ -1454,24 +1454,24 @@
       "reason": "filled",
       "status": "FILLED"
     },
-    "prev_hash": "1d6f851d430abdd8",
+    "prev_hash": "1104b744ea94f45c",
     "seq": 123,
     "ts_ms": 1797469321252
   },
   {
     "event": "reconcile_ok",
-    "hash": "6d2ef0c10d32cba8",
+    "hash": "6926d0b867db67dc",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "d115c8484b014921",
+    "prev_hash": "7d0d9ae69968de1d",
     "seq": 124,
     "ts_ms": 1797469321698
   },
   {
     "event": "order_submitted",
-    "hash": "5ad0f31cb15789f9",
+    "hash": "8e689542e4be3901",
     "payload": {
       "client_order_id": "CLI-12",
       "price": 44751.358482,
@@ -1479,25 +1479,25 @@
       "side": "SELL",
       "type": "LIMIT"
     },
-    "prev_hash": "6d2ef0c10d32cba8",
+    "prev_hash": "6926d0b867db67dc",
     "seq": 125,
     "ts_ms": 1797469324026
   },
   {
     "event": "signal_accepted",
-    "hash": "d3f4f685b3998342",
+    "hash": "59beeb47cc3225c2",
     "payload": {
       "price": 44751.358482,
       "reason": "",
       "side": "SELL"
     },
-    "prev_hash": "5ad0f31cb15789f9",
+    "prev_hash": "8e689542e4be3901",
     "seq": 126,
     "ts_ms": 1797469324026
   },
   {
     "event": "fill",
-    "hash": "40cac9eaf5270603",
+    "hash": "d225dabd9f0b02cb",
     "payload": {
       "client_order_id": "CLI-12",
       "price": 44751.358482,
@@ -1505,13 +1505,13 @@
       "side": "SELL",
       "ts_ms": 1797469324026
     },
-    "prev_hash": "d3f4f685b3998342",
+    "prev_hash": "59beeb47cc3225c2",
     "seq": 127,
     "ts_ms": 1797469326585
   },
   {
     "event": "order_update",
-    "hash": "afd16362ef5d44c8",
+    "hash": "5e187ef5973f1be6",
     "payload": {
       "avg_price": 44751.358482,
       "client_order_id": "CLI-12",
@@ -1519,57 +1519,57 @@
       "reason": "filled",
       "status": "FILLED"
     },
-    "prev_hash": "40cac9eaf5270603",
+    "prev_hash": "d225dabd9f0b02cb",
     "seq": 128,
     "ts_ms": 1797469326585
   },
   {
     "event": "reconcile_ok",
-    "hash": "9fafb53ea26dd29a",
+    "hash": "4ae4cf280ce3056",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "afd16362ef5d44c8",
+    "prev_hash": "5e187ef5973f1be6",
     "seq": 129,
     "ts_ms": 1797469337463
   },
   {
     "event": "reconcile_ok",
-    "hash": "e4f4bbe98dbbed92",
+    "hash": "549320a934f32c9c",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "9fafb53ea26dd29a",
+    "prev_hash": "4ae4cf280ce3056",
     "seq": 130,
     "ts_ms": 1797469353799
   },
   {
     "event": "reconcile_ok",
-    "hash": "f5c3042589d8491b",
+    "hash": "670e3e6c4cb0b0ef",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "e4f4bbe98dbbed92",
+    "prev_hash": "549320a934f32c9c",
     "seq": 131,
     "ts_ms": 1797469381725
   },
   {
     "event": "reconcile_ok",
-    "hash": "6135de6e1e307426",
+    "hash": "f3bdf9c816c8f36e",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "f5c3042589d8491b",
+    "prev_hash": "670e3e6c4cb0b0ef",
     "seq": 132,
     "ts_ms": 1797469412360
   },
   {
     "event": "fill",
-    "hash": "7f26cee3a11a29b3",
+    "hash": "7748a53da5a16d93",
     "payload": {
       "client_order_id": "CLI-10",
       "price": 44659.596294,
@@ -1577,13 +1577,13 @@
       "side": "BUY",
       "ts_ms": 1797469294364
     },
-    "prev_hash": "6135de6e1e307426",
+    "prev_hash": "f3bdf9c816c8f36e",
     "seq": 133,
     "ts_ms": 1797469412796
   },
   {
     "event": "order_update",
-    "hash": "5d527d99ce4ce53b",
+    "hash": "316959136e2b7953",
     "payload": {
       "avg_price": 44659.596294,
       "client_order_id": "CLI-10",
@@ -1591,90 +1591,90 @@
       "reason": "filled",
       "status": "FILLED"
     },
-    "prev_hash": "7f26cee3a11a29b3",
+    "prev_hash": "7748a53da5a16d93",
     "seq": 134,
     "ts_ms": 1797469412796
   },
   {
     "event": "reconcile_ok",
-    "hash": "51af1e5ba3896825",
+    "hash": "f5cac7005ea1490d",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "5d527d99ce4ce53b",
+    "prev_hash": "316959136e2b7953",
     "seq": 135,
     "ts_ms": 1797469446265
   },
   {
     "event": "reconcile_ok",
-    "hash": "348b146f23aac118",
+    "hash": "69598526b2dc4ec0",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "51af1e5ba3896825",
+    "prev_hash": "f5cac7005ea1490d",
     "seq": 136,
     "ts_ms": 1797469488223
   },
   {
     "event": "reconcile_ok",
-    "hash": "9ca2adb72216584c",
+    "hash": "546eda9baac2e8fc",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "348b146f23aac118",
+    "prev_hash": "69598526b2dc4ec0",
     "seq": 137,
     "ts_ms": 1797469524605
   },
   {
     "event": "reconcile_ok",
-    "hash": "c16227ba5ab2110f",
+    "hash": "1ef6df616f4f0053",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "9ca2adb72216584c",
+    "prev_hash": "546eda9baac2e8fc",
     "seq": 138,
     "ts_ms": 1797469555470
   },
   {
     "event": "reconcile_ok",
-    "hash": "e3aa898875c98089",
+    "hash": "fd10e0259ccc9999",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "c16227ba5ab2110f",
+    "prev_hash": "1ef6df616f4f0053",
     "seq": 139,
     "ts_ms": 1797469577253
   },
   {
     "event": "reconcile_ok",
-    "hash": "47c2cc181803d4e7",
+    "hash": "4dca6574cee6f837",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "e3aa898875c98089",
+    "prev_hash": "fd10e0259ccc9999",
     "seq": 140,
     "ts_ms": 1797469586314
   },
   {
     "event": "reconcile_ok",
-    "hash": "b46c114ba1ab3f44",
+    "hash": "d2c6b397fd4935b4",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "47c2cc181803d4e7",
+    "prev_hash": "4dca6574cee6f837",
     "seq": 141,
     "ts_ms": 1797469607983
   },
   {
     "event": "order_submitted",
-    "hash": "335f51795549e7d1",
+    "hash": "61dda444148baee1",
     "payload": {
       "client_order_id": "CLI-13",
       "price": 44744.929224,
@@ -1682,25 +1682,25 @@
       "side": "BUY",
       "type": "LIMIT"
     },
-    "prev_hash": "b46c114ba1ab3f44",
+    "prev_hash": "d2c6b397fd4935b4",
     "seq": 142,
     "ts_ms": 1797469612077
   },
   {
     "event": "signal_accepted",
-    "hash": "99eb393d528e652f",
+    "hash": "ae3775f9debdb073",
     "payload": {
       "price": 44744.929224,
       "reason": "",
       "side": "BUY"
     },
-    "prev_hash": "335f51795549e7d1",
+    "prev_hash": "61dda444148baee1",
     "seq": 143,
     "ts_ms": 1797469612077
   },
   {
     "event": "fill",
-    "hash": "75efc9f5af08782f",
+    "hash": "f56190ce814e27bd",
     "payload": {
       "client_order_id": "CLI-13",
       "price": 44744.929224,
@@ -1708,13 +1708,13 @@
       "side": "BUY",
       "ts_ms": 1797469612077
     },
-    "prev_hash": "99eb393d528e652f",
+    "prev_hash": "ae3775f9debdb073",
     "seq": 144,
     "ts_ms": 1797469612660
   },
   {
     "event": "order_update",
-    "hash": "bde3041afd349e7c",
+    "hash": "31c97efbc96c0b70",
     "payload": {
       "avg_price": 44744.929224,
       "client_order_id": "CLI-13",
@@ -1722,35 +1722,35 @@
       "reason": "filled",
       "status": "FILLED"
     },
-    "prev_hash": "75efc9f5af08782f",
+    "prev_hash": "f56190ce814e27bd",
     "seq": 145,
     "ts_ms": 1797469612660
   },
   {
     "event": "reconcile_ok",
-    "hash": "6a19e90685cbd00e",
+    "hash": "6242b77059fbe576",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "bde3041afd349e7c",
+    "prev_hash": "31c97efbc96c0b70",
     "seq": 146,
     "ts_ms": 1797469632267
   },
   {
     "event": "reconcile_ok",
-    "hash": "caec2b48ca7af092",
+    "hash": "da96b2f4112e633e",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "6a19e90685cbd00e",
+    "prev_hash": "6242b77059fbe576",
     "seq": 147,
     "ts_ms": 1797469659665
   },
   {
     "event": "order_submitted",
-    "hash": "bb608a78f59e5273",
+    "hash": "c889dd0e04448f09",
     "payload": {
       "client_order_id": "CLI-14",
       "price": 44742.306672,
@@ -1758,91 +1758,91 @@
       "side": "SELL",
       "type": "LIMIT"
     },
-    "prev_hash": "caec2b48ca7af092",
+    "prev_hash": "da96b2f4112e633e",
     "seq": 148,
     "ts_ms": 1797469666660
   },
   {
     "event": "forced_flatten",
-    "hash": "c23ae9383db96e88",
+    "hash": "ed39df87146c36c0",
     "payload": {
       "price": 44742.306672,
       "qty": 0.0005,
       "reason": ""
     },
-    "prev_hash": "bb608a78f59e5273",
+    "prev_hash": "c889dd0e04448f09",
     "seq": 149,
     "ts_ms": 1797469666660
   },
   {
     "event": "reconcile_ok",
-    "hash": "cb4e92795bdbe272",
+    "hash": "6ee2905f603ba626",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "c23ae9383db96e88",
+    "prev_hash": "ed39df87146c36c0",
     "seq": 150,
     "ts_ms": 1797469691392
   },
   {
     "event": "reconcile_ok",
-    "hash": "3c5ae7cdfce59eb",
+    "hash": "968f637bcde9b117",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "cb4e92795bdbe272",
+    "prev_hash": "6ee2905f603ba626",
     "seq": 151,
     "ts_ms": 1797469727774
   },
   {
     "event": "reconcile_ok",
-    "hash": "62a7991492ae9077",
+    "hash": "5dfa933c817ce12b",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "3c5ae7cdfce59eb",
+    "prev_hash": "968f637bcde9b117",
     "seq": 152,
     "ts_ms": 1797469772735
   },
   {
     "event": "reconcile_ok",
-    "hash": "f9defc405dfd6899",
+    "hash": "f11790dce77e56c9",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "62a7991492ae9077",
+    "prev_hash": "5dfa933c817ce12b",
     "seq": 153,
     "ts_ms": 1797469821360
   },
   {
     "event": "reconcile_ok",
-    "hash": "efd7b4bff50ba403",
+    "hash": "21a22a0b29cbe063",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "f9defc405dfd6899",
+    "prev_hash": "f11790dce77e56c9",
     "seq": 154,
     "ts_ms": 1797469871030
   },
   {
     "event": "reconcile_ok",
-    "hash": "43d2951f0b539d60",
+    "hash": "6495488ab6962674",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "efd7b4bff50ba403",
+    "prev_hash": "21a22a0b29cbe063",
     "seq": 155,
     "ts_ms": 1797469923782
   },
   {
     "event": "order_submitted",
-    "hash": "e9e7a2df10e17a19",
+    "hash": "932b4d7bee0828c1",
     "payload": {
       "client_order_id": "CLI-15",
       "price": 44691.056424,
@@ -1850,25 +1850,25 @@
       "side": "SELL",
       "type": "LIMIT"
     },
-    "prev_hash": "43d2951f0b539d60",
+    "prev_hash": "6495488ab6962674",
     "seq": 156,
     "ts_ms": 1797469931359
   },
   {
     "event": "signal_accepted",
-    "hash": "a67bf34e45244061",
+    "hash": "46ce6e5edbe5d449",
     "payload": {
       "price": 44691.056424,
       "reason": "",
       "side": "SELL"
     },
-    "prev_hash": "e9e7a2df10e17a19",
+    "prev_hash": "932b4d7bee0828c1",
     "seq": 157,
     "ts_ms": 1797469931359
   },
   {
     "event": "fill",
-    "hash": "f47efe39fbc49ff6",
+    "hash": "72b145e1326b14fa",
     "payload": {
       "client_order_id": "CLI-15",
       "price": 44691.056424,
@@ -1876,13 +1876,13 @@
       "side": "SELL",
       "ts_ms": 1797469931359
     },
-    "prev_hash": "a67bf34e45244061",
+    "prev_hash": "46ce6e5edbe5d449",
     "seq": 158,
     "ts_ms": 1797469943989
   },
   {
     "event": "order_update",
-    "hash": "3fea259858fd6d4e",
+    "hash": "3726a9664029f90",
     "payload": {
       "avg_price": 44691.056424,
       "client_order_id": "CLI-15",
@@ -1890,35 +1890,35 @@
       "reason": "filled",
       "status": "FILLED"
     },
-    "prev_hash": "f47efe39fbc49ff6",
+    "prev_hash": "72b145e1326b14fa",
     "seq": 159,
     "ts_ms": 1797469943989
   },
   {
     "event": "reconcile_ok",
-    "hash": "71dff5dbf3f84750",
+    "hash": "5d66adef6571a218",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "3fea259858fd6d4e",
+    "prev_hash": "3726a9664029f90",
     "seq": 160,
     "ts_ms": 1797469975518
   },
   {
     "event": "reconcile_ok",
-    "hash": "7d68788d1fb8db16",
+    "hash": "e1b987a9be8c29de",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "71dff5dbf3f84750",
+    "prev_hash": "5d66adef6571a218",
     "seq": 161,
     "ts_ms": 1797470041159
   },
   {
     "event": "order_submitted",
-    "hash": "2efb0e3b1d5480c6",
+    "hash": "58fade219e781446",
     "payload": {
       "client_order_id": "CLI-16",
       "price": 44651.268467999995,
@@ -1926,58 +1926,58 @@
       "side": "SELL",
       "type": "LIMIT"
     },
-    "prev_hash": "7d68788d1fb8db16",
+    "prev_hash": "e1b987a9be8c29de",
     "seq": 162,
     "ts_ms": 1797470045886
   },
   {
     "event": "signal_accepted",
-    "hash": "4e00eafe10c75c5f",
+    "hash": "2db57a429653d283",
     "payload": {
       "price": 44651.268467999995,
       "reason": "",
       "side": "SELL"
     },
-    "prev_hash": "2efb0e3b1d5480c6",
+    "prev_hash": "58fade219e781446",
     "seq": 163,
     "ts_ms": 1797470045886
   },
   {
     "event": "reconcile_ok",
-    "hash": "795231ce71f77f03",
+    "hash": "c99831423fbf70bf",
     "payload": {
       "open_orders": 2,
       "reason": "periodic"
     },
-    "prev_hash": "4e00eafe10c75c5f",
+    "prev_hash": "2db57a429653d283",
     "seq": 164,
     "ts_ms": 1797470094143
   },
   {
     "event": "reconcile_ok",
-    "hash": "d8010a397d93edde",
+    "hash": "6749e0c24ee7a212",
     "payload": {
       "open_orders": 2,
       "reason": "periodic"
     },
-    "prev_hash": "795231ce71f77f03",
+    "prev_hash": "c99831423fbf70bf",
     "seq": 165,
     "ts_ms": 1797470157213
   },
   {
     "event": "reconcile_ok",
-    "hash": "89b7ce0ba37baca4",
+    "hash": "ec3ec82efe006a64",
     "payload": {
       "open_orders": 2,
       "reason": "periodic"
     },
-    "prev_hash": "d8010a397d93edde",
+    "prev_hash": "6749e0c24ee7a212",
     "seq": 166,
     "ts_ms": 1797470220101
   },
   {
     "event": "order_submitted",
-    "hash": "1aa1826c28dc0b98",
+    "hash": "86f7fab186ca063c",
     "payload": {
       "client_order_id": "CLI-17",
       "price": 44631.374489999995,
@@ -1985,36 +1985,36 @@
       "side": "SELL",
       "type": "LIMIT"
     },
-    "prev_hash": "89b7ce0ba37baca4",
+    "prev_hash": "ec3ec82efe006a64",
     "seq": 167,
     "ts_ms": 1797470250413
   },
   {
     "event": "signal_accepted",
-    "hash": "ab5bc54c3c5e688c",
+    "hash": "f730a15eea117030",
     "payload": {
       "price": 44631.374489999995,
       "reason": "",
       "side": "SELL"
     },
-    "prev_hash": "1aa1826c28dc0b98",
+    "prev_hash": "86f7fab186ca063c",
     "seq": 168,
     "ts_ms": 1797470250413
   },
   {
     "event": "reconcile_ok",
-    "hash": "2bbd7b2b4fc7f60d",
+    "hash": "d835a87534009d6d",
     "payload": {
       "open_orders": 3,
       "reason": "periodic"
     },
-    "prev_hash": "ab5bc54c3c5e688c",
+    "prev_hash": "f730a15eea117030",
     "seq": 169,
     "ts_ms": 1797470257373
   },
   {
     "event": "fill",
-    "hash": "b896017a54907f2c",
+    "hash": "186459cd318f9a8",
     "payload": {
       "client_order_id": "CLI-17",
       "price": 44631.374489999995,
@@ -2022,13 +2022,13 @@
       "side": "SELL",
       "ts_ms": 1797470250413
     },
-    "prev_hash": "2bbd7b2b4fc7f60d",
+    "prev_hash": "d835a87534009d6d",
     "seq": 170,
     "ts_ms": 1797470268823
   },
   {
     "event": "order_update",
-    "hash": "163846a82bed3975",
+    "hash": "3823931026f257ef",
     "payload": {
       "avg_price": 44631.374489999995,
       "client_order_id": "CLI-17",
@@ -2036,79 +2036,79 @@
       "reason": "filled",
       "status": "FILLED"
     },
-    "prev_hash": "b896017a54907f2c",
+    "prev_hash": "186459cd318f9a8",
     "seq": 171,
     "ts_ms": 1797470268823
   },
   {
     "event": "reconcile_ok",
-    "hash": "107edbec5a9ecda0",
+    "hash": "5d964bc6eadd425c",
     "payload": {
       "open_orders": 2,
       "reason": "periodic"
     },
-    "prev_hash": "163846a82bed3975",
+    "prev_hash": "3823931026f257ef",
     "seq": 172,
     "ts_ms": 1797470304918
   },
   {
     "event": "reconcile_ok",
-    "hash": "568fb380c46de567",
+    "hash": "75d12630f5544fa7",
     "payload": {
       "open_orders": 2,
       "reason": "periodic"
     },
-    "prev_hash": "107edbec5a9ecda0",
+    "prev_hash": "5d964bc6eadd425c",
     "seq": 173,
     "ts_ms": 1797470344217
   },
   {
     "event": "reconcile_ok",
-    "hash": "923b593c4ed516e6",
+    "hash": "e121f3d6e3f235d2",
     "payload": {
       "open_orders": 2,
       "reason": "periodic"
     },
-    "prev_hash": "568fb380c46de567",
+    "prev_hash": "75d12630f5544fa7",
     "seq": 174,
     "ts_ms": 1797470413735
   },
   {
     "event": "reconcile_ok",
-    "hash": "4cd59cadd92e89c2",
+    "hash": "a8bdbed807a2851e",
     "payload": {
       "open_orders": 2,
       "reason": "periodic"
     },
-    "prev_hash": "923b593c4ed516e6",
+    "prev_hash": "e121f3d6e3f235d2",
     "seq": 175,
     "ts_ms": 1797470489131
   },
   {
     "event": "reconcile_ok",
-    "hash": "6eaa017055c2d75f",
+    "hash": "f8dc9d65cfe9c9c7",
     "payload": {
       "open_orders": 2,
       "reason": "periodic"
     },
-    "prev_hash": "4cd59cadd92e89c2",
+    "prev_hash": "a8bdbed807a2851e",
     "seq": 176,
     "ts_ms": 1797470564825
   },
   {
     "event": "reconcile_ok",
-    "hash": "e873d58d2faeeac",
+    "hash": "9a1586be19dfc044",
     "payload": {
       "open_orders": 2,
       "reason": "periodic"
     },
-    "prev_hash": "6eaa017055c2d75f",
+    "prev_hash": "f8dc9d65cfe9c9c7",
     "seq": 177,
     "ts_ms": 1797470605825
   },
   {
     "event": "order_update",
-    "hash": "75651252358fc6e4",
+    "hash": "e82e51d0da399e9e",
     "payload": {
       "avg_price": 0.0,
       "client_order_id": "CLI-16",
@@ -2116,101 +2116,101 @@
       "reason": "insufficient BTC",
       "status": "REJECTED"
     },
-    "prev_hash": "e873d58d2faeeac",
+    "prev_hash": "9a1586be19dfc044",
     "seq": 178,
     "ts_ms": 1797470636162
   },
   {
     "event": "reconcile_ok",
-    "hash": "e053d9064ccf722",
+    "hash": "5409aa7b37cf3ca6",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "75651252358fc6e4",
+    "prev_hash": "e82e51d0da399e9e",
     "seq": 179,
     "ts_ms": 1797470662526
   },
   {
     "event": "reconcile_ok",
-    "hash": "a8c72da8ed1895ec",
+    "hash": "7ba1f9e921c2497a",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "e053d9064ccf722",
+    "prev_hash": "5409aa7b37cf3ca6",
     "seq": 180,
     "ts_ms": 1797470706655
   },
   {
     "event": "reconcile_ok",
-    "hash": "6e18a39f0a63f13b",
+    "hash": "966d04b067f8bb33",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "a8c72da8ed1895ec",
+    "prev_hash": "7ba1f9e921c2497a",
     "seq": 181,
     "ts_ms": 1797470747254
   },
   {
     "event": "reconcile_ok",
-    "hash": "24a904dd2759dc43",
+    "hash": "ceeeb0342accc613",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "6e18a39f0a63f13b",
+    "prev_hash": "966d04b067f8bb33",
     "seq": 182,
     "ts_ms": 1797470777405
   },
   {
     "event": "reconcile_ok",
-    "hash": "ae1d47742a63bd62",
+    "hash": "6f7b254366529eca",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "24a904dd2759dc43",
+    "prev_hash": "ceeeb0342accc613",
     "seq": 183,
     "ts_ms": 1797470848233
   },
   {
     "event": "reconcile_ok",
-    "hash": "a3a9ca715b0d17ed",
+    "hash": "7ee08bf6e75006dd",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "ae1d47742a63bd62",
+    "prev_hash": "6f7b254366529eca",
     "seq": 184,
     "ts_ms": 1797470912240
   },
   {
     "event": "reconcile_ok",
-    "hash": "26e6dc67734bc1f7",
+    "hash": "7f4250b7ec1afb6f",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "a3a9ca715b0d17ed",
+    "prev_hash": "7ee08bf6e75006dd",
     "seq": 185,
     "ts_ms": 1797470977857
   },
   {
     "event": "reconcile_ok",
-    "hash": "eeaa54d4636e3445",
+    "hash": "c3b2f5d31ae8b575",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "26e6dc67734bc1f7",
+    "prev_hash": "7f4250b7ec1afb6f",
     "seq": 186,
     "ts_ms": 1797471034701
   },
   {
     "event": "order_update",
-    "hash": "6335d6dd4f2753e",
+    "hash": "18ccfb5b63c91772",
     "payload": {
       "avg_price": 0.0,
       "client_order_id": "CLI-14",
@@ -2218,134 +2218,134 @@
       "reason": "insufficient BTC",
       "status": "REJECTED"
     },
-    "prev_hash": "eeaa54d4636e3445",
+    "prev_hash": "c3b2f5d31ae8b575",
     "seq": 187,
     "ts_ms": 1797471042319
   },
   {
     "event": "reconcile_ok",
-    "hash": "4388d77f212ed1c4",
+    "hash": "f38188222f93540",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "6335d6dd4f2753e",
+    "prev_hash": "18ccfb5b63c91772",
     "seq": 188,
     "ts_ms": 1797471086658
   },
   {
     "event": "reconcile_ok",
-    "hash": "2811513f542ed894",
+    "hash": "cc9411f35eb0ded8",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "4388d77f212ed1c4",
+    "prev_hash": "f38188222f93540",
     "seq": 189,
     "ts_ms": 1797471114493
   },
   {
     "event": "reconcile_ok",
-    "hash": "638346cee50eb248",
+    "hash": "b847d2bbca99df64",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "2811513f542ed894",
+    "prev_hash": "cc9411f35eb0ded8",
     "seq": 190,
     "ts_ms": 1797471139173
   },
   {
     "event": "reconcile_ok",
-    "hash": "1b02366583ff4020",
+    "hash": "d417db498c0927e4",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "638346cee50eb248",
+    "prev_hash": "b847d2bbca99df64",
     "seq": 191,
     "ts_ms": 1797471193499
   },
   {
     "event": "reconcile_ok",
-    "hash": "fd4795f43611fd8d",
+    "hash": "12e772c14fa91d15",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "1b02366583ff4020",
+    "prev_hash": "d417db498c0927e4",
     "seq": 192,
     "ts_ms": 1797471231285
   },
   {
     "event": "reconcile_ok",
-    "hash": "22215c6d2fb97ad8",
+    "hash": "dc50e3cdc7180fcc",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "fd4795f43611fd8d",
+    "prev_hash": "12e772c14fa91d15",
     "seq": 193,
     "ts_ms": 1797471276123
   },
   {
     "event": "reconcile_ok",
-    "hash": "f816dfedda6eb2ac",
+    "hash": "67404d821f47343c",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "22215c6d2fb97ad8",
+    "prev_hash": "dc50e3cdc7180fcc",
     "seq": 194,
     "ts_ms": 1797471332130
   },
   {
     "event": "reconcile_ok",
-    "hash": "271b952afe3a4e91",
+    "hash": "8e77b12c13d1e7c9",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "f816dfedda6eb2ac",
+    "prev_hash": "67404d821f47343c",
     "seq": 195,
     "ts_ms": 1797471383903
   },
   {
     "event": "reconcile_ok",
-    "hash": "b500c73da9aad7a6",
+    "hash": "c09e7257c10e6496",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "271b952afe3a4e91",
+    "prev_hash": "8e77b12c13d1e7c9",
     "seq": 196,
     "ts_ms": 1797471397346
   },
   {
     "event": "reconcile_ok",
-    "hash": "d7b4cf58582f13c5",
+    "hash": "bf56ab93712ea521",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "b500c73da9aad7a6",
+    "prev_hash": "c09e7257c10e6496",
     "seq": 197,
     "ts_ms": 1797471399605
   },
   {
     "event": "reconcile_ok",
-    "hash": "76e60f12c66ed728",
+    "hash": "5028e3de479c99a0",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "d7b4cf58582f13c5",
+    "prev_hash": "bf56ab93712ea521",
     "seq": 198,
     "ts_ms": 1797471401384
   },
   {
     "event": "order_submitted",
-    "hash": "13ba07a8c64eccca",
+    "hash": "604df336c12b651a",
     "payload": {
       "client_order_id": "CLI-18",
       "price": 45068.534490000005,
@@ -2353,47 +2353,47 @@
       "side": "BUY",
       "type": "LIMIT"
     },
-    "prev_hash": "76e60f12c66ed728",
+    "prev_hash": "5028e3de479c99a0",
     "seq": 199,
     "ts_ms": 1797471402420
   },
   {
     "event": "signal_accepted",
-    "hash": "d454fd33b47d961",
+    "hash": "323b2cfd93c5db1",
     "payload": {
       "price": 45068.534490000005,
       "reason": "",
       "side": "BUY"
     },
-    "prev_hash": "13ba07a8c64eccca",
+    "prev_hash": "604df336c12b651a",
     "seq": 200,
     "ts_ms": 1797471402420
   },
   {
     "event": "reconcile_ok",
-    "hash": "9761cabd5911cf91",
+    "hash": "c8c8e8d59017fe21",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "d454fd33b47d961",
+    "prev_hash": "323b2cfd93c5db1",
     "seq": 201,
     "ts_ms": 1797471407691
   },
   {
     "event": "reconcile_ok",
-    "hash": "a66df5fd8373d0d2",
+    "hash": "a8219657a1670046",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "9761cabd5911cf91",
+    "prev_hash": "c8c8e8d59017fe21",
     "seq": 202,
     "ts_ms": 1797471414169
   },
   {
     "event": "fill",
-    "hash": "aaf5c9d73afeb460",
+    "hash": "e7341c801741de96",
     "payload": {
       "client_order_id": "CLI-18",
       "price": 45068.534490000005,
@@ -2401,13 +2401,13 @@
       "side": "BUY",
       "ts_ms": 1797471402420
     },
-    "prev_hash": "a66df5fd8373d0d2",
+    "prev_hash": "a8219657a1670046",
     "seq": 203,
     "ts_ms": 1797471420084
   },
   {
     "event": "order_update",
-    "hash": "852caf19228115b5",
+    "hash": "63fee4f08a23d9bb",
     "payload": {
       "avg_price": 45068.534490000005,
       "client_order_id": "CLI-18",
@@ -2415,13 +2415,13 @@
       "reason": "filled",
       "status": "FILLED"
     },
-    "prev_hash": "aaf5c9d73afeb460",
+    "prev_hash": "e7341c801741de96",
     "seq": 204,
     "ts_ms": 1797471420084
   },
   {
     "event": "order_submitted",
-    "hash": "9829f79ee624624a",
+    "hash": "96a5453728773124",
     "payload": {
       "client_order_id": "CLI-19",
       "price": 45077.16363,
@@ -2429,25 +2429,25 @@
       "side": "SELL",
       "type": "LIMIT"
     },
-    "prev_hash": "852caf19228115b5",
+    "prev_hash": "63fee4f08a23d9bb",
     "seq": 205,
     "ts_ms": 1797471420084
   },
   {
     "event": "forced_flatten",
-    "hash": "3490d3357da039c8",
+    "hash": "2ac1acb838abc264",
     "payload": {
       "price": 45077.16363,
       "qty": 0.00025,
       "reason": ""
     },
-    "prev_hash": "9829f79ee624624a",
+    "prev_hash": "96a5453728773124",
     "seq": 206,
     "ts_ms": 1797471420084
   },
   {
     "event": "fill",
-    "hash": "c7989073e7def4e2",
+    "hash": "736f9da6b7567216",
     "payload": {
       "client_order_id": "CLI-19",
       "price": 45077.16363,
@@ -2455,13 +2455,13 @@
       "side": "SELL",
       "ts_ms": 1797471420084
     },
-    "prev_hash": "3490d3357da039c8",
+    "prev_hash": "2ac1acb838abc264",
     "seq": 207,
     "ts_ms": 1797471421584
   },
   {
     "event": "order_update",
-    "hash": "590138812fc96423",
+    "hash": "56efed1fea79718b",
     "payload": {
       "avg_price": 45077.16363,
       "client_order_id": "CLI-19",
@@ -2469,222 +2469,222 @@
       "reason": "filled",
       "status": "FILLED"
     },
-    "prev_hash": "c7989073e7def4e2",
+    "prev_hash": "736f9da6b7567216",
     "seq": 208,
     "ts_ms": 1797471421584
   },
   {
     "event": "reconcile_ok",
-    "hash": "34c9348f76a9f1d4",
+    "hash": "3f733e6fd9951f20",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "590138812fc96423",
+    "prev_hash": "56efed1fea79718b",
     "seq": 209,
     "ts_ms": 1797471427059
   },
   {
     "event": "reconcile_ok",
-    "hash": "d2cc9fa9f4a8867c",
+    "hash": "3418c61117e492ec",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "34c9348f76a9f1d4",
+    "prev_hash": "3f733e6fd9951f20",
     "seq": 210,
     "ts_ms": 1797471448182
   },
   {
     "event": "reconcile_ok",
-    "hash": "61081e4ab8eb7e0f",
+    "hash": "ae18bf846c0606ff",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "d2cc9fa9f4a8867c",
+    "prev_hash": "3418c61117e492ec",
     "seq": 211,
     "ts_ms": 1797471467686
   },
   {
     "event": "reconcile_ok",
-    "hash": "1653a0467845c58",
+    "hash": "3a9a5a1614b11b5c",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "61081e4ab8eb7e0f",
+    "prev_hash": "ae18bf846c0606ff",
     "seq": 212,
     "ts_ms": 1797471486645
   },
   {
     "event": "reconcile_ok",
-    "hash": "c58f9068c2b81e42",
+    "hash": "57dfc417e4b36490",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "1653a0467845c58",
+    "prev_hash": "3a9a5a1614b11b5c",
     "seq": 213,
     "ts_ms": 1797471509967
   },
   {
     "event": "reconcile_ok",
-    "hash": "909d64dd8e735060",
+    "hash": "36009fd3ffb911ac",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "c58f9068c2b81e42",
+    "prev_hash": "57dfc417e4b36490",
     "seq": 214,
     "ts_ms": 1797471532272
   },
   {
     "event": "reconcile_ok",
-    "hash": "a9c4b7daefe15713",
+    "hash": "4f2ca4135521b63b",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "909d64dd8e735060",
+    "prev_hash": "36009fd3ffb911ac",
     "seq": 215,
     "ts_ms": 1797471553471
   },
   {
     "event": "reconcile_ok",
-    "hash": "3d5bafce34ddbf64",
+    "hash": "1b02d8309c2a7950",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "a9c4b7daefe15713",
+    "prev_hash": "4f2ca4135521b63b",
     "seq": 216,
     "ts_ms": 1797471577105
   },
   {
     "event": "reconcile_ok",
-    "hash": "bfb1b799faf3ffd9",
+    "hash": "818fb1f1d508bc31",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "3d5bafce34ddbf64",
+    "prev_hash": "1b02d8309c2a7950",
     "seq": 217,
     "ts_ms": 1797471598694
   },
   {
     "event": "reconcile_ok",
-    "hash": "dbee46d801b0e3f",
+    "hash": "12f410d31814a36f",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "bfb1b799faf3ffd9",
+    "prev_hash": "818fb1f1d508bc31",
     "seq": 218,
     "ts_ms": 1797471619925
   },
   {
     "event": "reconcile_ok",
-    "hash": "8e3c6f7bf85b0a6f",
+    "hash": "702a03858190f1f7",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "dbee46d801b0e3f",
+    "prev_hash": "12f410d31814a36f",
     "seq": 219,
     "ts_ms": 1797471653535
   },
   {
     "event": "reconcile_ok",
-    "hash": "cda4d59266f7007a",
+    "hash": "9abefb6e6637800a",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "8e3c6f7bf85b0a6f",
+    "prev_hash": "702a03858190f1f7",
     "seq": 220,
     "ts_ms": 1797471675446
   },
   {
     "event": "reconcile_ok",
-    "hash": "adf5aa1a87baa08a",
+    "hash": "a6dcd36ce78d91ee",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "cda4d59266f7007a",
+    "prev_hash": "9abefb6e6637800a",
     "seq": 221,
     "ts_ms": 1797471707250
   },
   {
     "event": "reconcile_ok",
-    "hash": "a3b7929ba7930255",
+    "hash": "78fcd2564bef842d",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "adf5aa1a87baa08a",
+    "prev_hash": "a6dcd36ce78d91ee",
     "seq": 222,
     "ts_ms": 1797471756724
   },
   {
     "event": "reconcile_ok",
-    "hash": "336af80c6e6fc4cc",
+    "hash": "189e80b8d0b82aec",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "a3b7929ba7930255",
+    "prev_hash": "78fcd2564bef842d",
     "seq": 223,
     "ts_ms": 1797471789472
   },
   {
     "event": "reconcile_ok",
-    "hash": "b73b0739ebe5a72",
+    "hash": "18de083b4173601a",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "336af80c6e6fc4cc",
+    "prev_hash": "189e80b8d0b82aec",
     "seq": 224,
     "ts_ms": 1797471817022
   },
   {
     "event": "reconcile_ok",
-    "hash": "95b39bd588f2008b",
+    "hash": "407e1a3243095a45",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "b73b0739ebe5a72",
+    "prev_hash": "18de083b4173601a",
     "seq": 225,
     "ts_ms": 1797471817336
   },
   {
     "event": "reconcile_ok",
-    "hash": "785bab492ab3ee9",
+    "hash": "972ba7cab1fd2681",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "95b39bd588f2008b",
+    "prev_hash": "407e1a3243095a45",
     "seq": 226,
     "ts_ms": 1797471818208
   },
   {
     "event": "reconcile_ok",
-    "hash": "f1fa3ebf0133aa4a",
+    "hash": "9527da093e14d796",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "785bab492ab3ee9",
+    "prev_hash": "972ba7cab1fd2681",
     "seq": 227,
     "ts_ms": 1797471823633
   },
   {
     "event": "order_submitted",
-    "hash": "5cb719a2274398be",
+    "hash": "2ca54a94ff2f702e",
     "payload": {
       "client_order_id": "CLI-20",
       "price": 45272.273734,
@@ -2692,25 +2692,25 @@
       "side": "BUY",
       "type": "LIMIT"
     },
-    "prev_hash": "f1fa3ebf0133aa4a",
+    "prev_hash": "9527da093e14d796",
     "seq": 228,
     "ts_ms": 1797471823633
   },
   {
     "event": "signal_accepted",
-    "hash": "60fab289afec566c",
+    "hash": "6e7598d285cbffe",
     "payload": {
       "price": 45272.273734,
       "reason": "",
       "side": "BUY"
     },
-    "prev_hash": "5cb719a2274398be",
+    "prev_hash": "2ca54a94ff2f702e",
     "seq": 229,
     "ts_ms": 1797471823633
   },
   {
     "event": "fill",
-    "hash": "c7867a4418c1244c",
+    "hash": "39f83ba5dfd122f0",
     "payload": {
       "client_order_id": "CLI-20",
       "price": 45272.273734,
@@ -2718,13 +2718,13 @@
       "side": "BUY",
       "ts_ms": 1797471823633
     },
-    "prev_hash": "60fab289afec566c",
+    "prev_hash": "6e7598d285cbffe",
     "seq": 230,
     "ts_ms": 1797471824146
   },
   {
     "event": "order_update",
-    "hash": "1e5f3a2f3eaedece",
+    "hash": "6d98b4bdf77134e2",
     "payload": {
       "avg_price": 45272.273734,
       "client_order_id": "CLI-20",
@@ -2732,13 +2732,13 @@
       "reason": "filled",
       "status": "FILLED"
     },
-    "prev_hash": "c7867a4418c1244c",
+    "prev_hash": "39f83ba5dfd122f0",
     "seq": 231,
     "ts_ms": 1797471824146
   },
   {
     "event": "order_submitted",
-    "hash": "c807db91b83f0bfb",
+    "hash": "95d3a543fb60f4fb",
     "payload": {
       "client_order_id": "CLI-21",
       "price": 45328.183824,
@@ -2746,36 +2746,36 @@
       "side": "SELL",
       "type": "LIMIT"
     },
-    "prev_hash": "1e5f3a2f3eaedece",
+    "prev_hash": "6d98b4bdf77134e2",
     "seq": 232,
     "ts_ms": 1797471826211
   },
   {
     "event": "signal_accepted",
-    "hash": "1c7d1558cd9dba26",
+    "hash": "911f43153afb8c1e",
     "payload": {
       "price": 45328.183824,
       "reason": "",
       "side": "SELL"
     },
-    "prev_hash": "c807db91b83f0bfb",
+    "prev_hash": "95d3a543fb60f4fb",
     "seq": 233,
     "ts_ms": 1797471826211
   },
   {
     "event": "reconcile_ok",
-    "hash": "2f3452666a8d591e",
+    "hash": "99a7764c00fba5b2",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "1c7d1558cd9dba26",
+    "prev_hash": "911f43153afb8c1e",
     "seq": 234,
     "ts_ms": 1797471841151
   },
   {
     "event": "fill",
-    "hash": "48b7b22a42a5f8e",
+    "hash": "ad0254cab19a98e",
     "payload": {
       "client_order_id": "CLI-21",
       "price": 45328.183824,
@@ -2783,13 +2783,13 @@
       "side": "SELL",
       "ts_ms": 1797471826211
     },
-    "prev_hash": "2f3452666a8d591e",
+    "prev_hash": "99a7764c00fba5b2",
     "seq": 235,
     "ts_ms": 1797471842855
   },
   {
     "event": "order_update",
-    "hash": "1d8a56683671a831",
+    "hash": "5edce53a5087d701",
     "payload": {
       "avg_price": 45328.183824,
       "client_order_id": "CLI-21",
@@ -2797,35 +2797,35 @@
       "reason": "filled",
       "status": "FILLED"
     },
-    "prev_hash": "48b7b22a42a5f8e",
+    "prev_hash": "ad0254cab19a98e",
     "seq": 236,
     "ts_ms": 1797471842855
   },
   {
     "event": "reconcile_ok",
-    "hash": "74e016bc2416db69",
+    "hash": "4abc6f76b71fa719",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "1d8a56683671a831",
+    "prev_hash": "5edce53a5087d701",
     "seq": 237,
     "ts_ms": 1797471857892
   },
   {
     "event": "reconcile_ok",
-    "hash": "8c0dd17f737670b2",
+    "hash": "d6ffb9ddd279798a",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "74e016bc2416db69",
+    "prev_hash": "4abc6f76b71fa719",
     "seq": 238,
     "ts_ms": 1797471878967
   },
   {
     "event": "order_submitted",
-    "hash": "9db81d222039679d",
+    "hash": "713f49f0780f6d0b",
     "payload": {
       "client_order_id": "CLI-22",
       "price": 45253.317526000006,
@@ -2833,25 +2833,25 @@
       "side": "BUY",
       "type": "LIMIT"
     },
-    "prev_hash": "8c0dd17f737670b2",
+    "prev_hash": "d6ffb9ddd279798a",
     "seq": 239,
     "ts_ms": 1797471878967
   },
   {
     "event": "signal_accepted",
-    "hash": "d7bdadc1a498d7ca",
+    "hash": "b8ba04aeae357fb4",
     "payload": {
       "price": 45253.317526000006,
       "reason": "",
       "side": "BUY"
     },
-    "prev_hash": "9db81d222039679d",
+    "prev_hash": "713f49f0780f6d0b",
     "seq": 240,
     "ts_ms": 1797471878967
   },
   {
     "event": "fill",
-    "hash": "75a40fa46067cb23",
+    "hash": "30ca2091d233b7ed",
     "payload": {
       "client_order_id": "CLI-22",
       "price": 45253.317526000006,
@@ -2859,13 +2859,13 @@
       "side": "BUY",
       "ts_ms": 1797471878967
     },
-    "prev_hash": "d7bdadc1a498d7ca",
+    "prev_hash": "b8ba04aeae357fb4",
     "seq": 241,
     "ts_ms": 1797471880371
   },
   {
     "event": "order_update",
-    "hash": "fe4bddb4abfabbb",
+    "hash": "c98daf1650e02747",
     "payload": {
       "avg_price": 45253.317526000006,
       "client_order_id": "CLI-22",
@@ -2873,35 +2873,35 @@
       "reason": "filled",
       "status": "FILLED"
     },
-    "prev_hash": "75a40fa46067cb23",
+    "prev_hash": "30ca2091d233b7ed",
     "seq": 242,
     "ts_ms": 1797471880371
   },
   {
     "event": "reconcile_ok",
-    "hash": "f56b8512389a0d56",
+    "hash": "a7480bc765e1b436",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "fe4bddb4abfabbb",
+    "prev_hash": "c98daf1650e02747",
     "seq": 243,
     "ts_ms": 1797471901768
   },
   {
     "event": "reconcile_ok",
-    "hash": "614d432ca6606607",
+    "hash": "e1d1add589edf227",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "f56b8512389a0d56",
+    "prev_hash": "a7480bc765e1b436",
     "seq": 244,
     "ts_ms": 1797471934768
   },
   {
     "event": "order_submitted",
-    "hash": "db6b87e10992051b",
+    "hash": "141803c1e5474de5",
     "payload": {
       "client_order_id": "CLI-23",
       "price": 45219.042,
@@ -2909,25 +2909,25 @@
       "side": "SELL",
       "type": "LIMIT"
     },
-    "prev_hash": "614d432ca6606607",
+    "prev_hash": "e1d1add589edf227",
     "seq": 245,
     "ts_ms": 1797471934768
   },
   {
     "event": "forced_flatten",
-    "hash": "88af0c84e7730628",
+    "hash": "758f5332c774c128",
     "payload": {
       "price": 45219.042,
       "qty": 0.00025,
       "reason": ""
     },
-    "prev_hash": "db6b87e10992051b",
+    "prev_hash": "141803c1e5474de5",
     "seq": 246,
     "ts_ms": 1797471934768
   },
   {
     "event": "fill",
-    "hash": "1348fed4cbd8c3b9",
+    "hash": "d8f948abce654c0d",
     "payload": {
       "client_order_id": "CLI-23",
       "price": 45219.042,
@@ -2935,13 +2935,13 @@
       "side": "SELL",
       "ts_ms": 1797471934768
     },
-    "prev_hash": "88af0c84e7730628",
+    "prev_hash": "758f5332c774c128",
     "seq": 247,
     "ts_ms": 1797471935087
   },
   {
     "event": "order_update",
-    "hash": "5ccf29672de411d",
+    "hash": "1b2d27d578fcd0e5",
     "payload": {
       "avg_price": 45219.042,
       "client_order_id": "CLI-23",
@@ -2949,937 +2949,937 @@
       "reason": "filled",
       "status": "FILLED"
     },
-    "prev_hash": "1348fed4cbd8c3b9",
+    "prev_hash": "d8f948abce654c0d",
     "seq": 248,
     "ts_ms": 1797471935087
   },
   {
     "event": "reconcile_ok",
-    "hash": "c5a0ef9f3d452734",
+    "hash": "2b54c5ced6310812",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "5ccf29672de411d",
+    "prev_hash": "1b2d27d578fcd0e5",
     "seq": 249,
     "ts_ms": 1797471966457
   },
   {
     "event": "reconcile_ok",
-    "hash": "e5f786d593039b66",
+    "hash": "847ac6be7203c4f6",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "c5a0ef9f3d452734",
+    "prev_hash": "2b54c5ced6310812",
     "seq": 250,
     "ts_ms": 1797471979442
   },
   {
     "event": "reconcile_ok",
-    "hash": "53c07a954377cd22",
+    "hash": "4acf41b4c117cdbe",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "e5f786d593039b66",
+    "prev_hash": "847ac6be7203c4f6",
     "seq": 251,
     "ts_ms": 1797472030332
   },
   {
     "event": "reconcile_ok",
-    "hash": "b5ebb08d232d64ad",
+    "hash": "bf91e59b6270771d",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "53c07a954377cd22",
+    "prev_hash": "4acf41b4c117cdbe",
     "seq": 252,
     "ts_ms": 1797472065448
   },
   {
     "event": "reconcile_ok",
-    "hash": "dff4b2e8dece393d",
+    "hash": "9169a5fc1062a74d",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "b5ebb08d232d64ad",
+    "prev_hash": "bf91e59b6270771d",
     "seq": 253,
     "ts_ms": 1797472097314
   },
   {
     "event": "reconcile_ok",
-    "hash": "727e11710e7ba4f7",
+    "hash": "670ec2e2dcf149b",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "dff4b2e8dece393d",
+    "prev_hash": "9169a5fc1062a74d",
     "seq": 254,
     "ts_ms": 1797472129872
   },
   {
     "event": "reconcile_ok",
-    "hash": "40f1630508b80c5e",
+    "hash": "48bebd3f8fcd2bde",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "727e11710e7ba4f7",
+    "prev_hash": "670ec2e2dcf149b",
     "seq": 255,
     "ts_ms": 1797472151200
   },
   {
     "event": "reconcile_ok",
-    "hash": "30f997cdbb586e8e",
+    "hash": "91d5a988b93c63aa",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "40f1630508b80c5e",
+    "prev_hash": "48bebd3f8fcd2bde",
     "seq": 256,
     "ts_ms": 1797472197663
   },
   {
     "event": "reconcile_ok",
-    "hash": "66a0268543a2e432",
+    "hash": "ebf1cd361d7b674e",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "30f997cdbb586e8e",
+    "prev_hash": "91d5a988b93c63aa",
     "seq": 257,
     "ts_ms": 1797472230509
   },
   {
     "event": "reconcile_ok",
-    "hash": "ecd0e1a3500ec7a2",
+    "hash": "24dc3cd8fb7fe426",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "66a0268543a2e432",
+    "prev_hash": "ebf1cd361d7b674e",
     "seq": 258,
     "ts_ms": 1797472276412
   },
   {
     "event": "reconcile_ok",
-    "hash": "a5c161831ffedbd7",
+    "hash": "98ef51e92b20ebeb",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "ecd0e1a3500ec7a2",
+    "prev_hash": "24dc3cd8fb7fe426",
     "seq": 259,
     "ts_ms": 1797472313870
   },
   {
     "event": "reconcile_ok",
-    "hash": "7238dcff29f38842",
+    "hash": "d627cd821dcbadc2",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "a5c161831ffedbd7",
+    "prev_hash": "98ef51e92b20ebeb",
     "seq": 260,
     "ts_ms": 1797472348240
   },
   {
     "event": "reconcile_ok",
-    "hash": "ff4adacdeef811f7",
+    "hash": "8235a3a87ead673b",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "7238dcff29f38842",
+    "prev_hash": "d627cd821dcbadc2",
     "seq": 261,
     "ts_ms": 1797472382697
   },
   {
     "event": "reconcile_ok",
-    "hash": "2b46eafb8e25c1a4",
+    "hash": "d3d0a1c561889b70",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "ff4adacdeef811f7",
+    "prev_hash": "8235a3a87ead673b",
     "seq": 262,
     "ts_ms": 1797472426928
   },
   {
     "event": "reconcile_ok",
-    "hash": "b4a5bf6fe6fafd8d",
+    "hash": "37a80a5c99edb925",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "2b46eafb8e25c1a4",
+    "prev_hash": "d3d0a1c561889b70",
     "seq": 263,
     "ts_ms": 1797472465307
   },
   {
     "event": "reconcile_ok",
-    "hash": "7a3b59d972eb88a8",
+    "hash": "179d265796f42e9c",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "b4a5bf6fe6fafd8d",
+    "prev_hash": "37a80a5c99edb925",
     "seq": 264,
     "ts_ms": 1797472509368
   },
   {
     "event": "reconcile_ok",
-    "hash": "7c7f1b08ab4b24a0",
+    "hash": "7cea001fdf02c9f8",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "7a3b59d972eb88a8",
+    "prev_hash": "179d265796f42e9c",
     "seq": 265,
     "ts_ms": 1797472576055
   },
   {
     "event": "reconcile_ok",
-    "hash": "6132987f6d788fb4",
+    "hash": "5dd3a14b33e5a8f0",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "7c7f1b08ab4b24a0",
+    "prev_hash": "7cea001fdf02c9f8",
     "seq": 266,
     "ts_ms": 1797472633036
   },
   {
     "event": "reconcile_ok",
-    "hash": "490941c4f350c388",
+    "hash": "5b3d7f5699a67dbc",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "6132987f6d788fb4",
+    "prev_hash": "5dd3a14b33e5a8f0",
     "seq": 267,
     "ts_ms": 1797472686015
   },
   {
     "event": "reconcile_ok",
-    "hash": "5e724fa76aa302f0",
+    "hash": "14bc1fb615f0a200",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "490941c4f350c388",
+    "prev_hash": "5b3d7f5699a67dbc",
     "seq": 268,
     "ts_ms": 1797472741515
   },
   {
     "event": "reconcile_ok",
-    "hash": "f34236c4a62be06a",
+    "hash": "257f7ca9769daeb6",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "5e724fa76aa302f0",
+    "prev_hash": "14bc1fb615f0a200",
     "seq": 269,
     "ts_ms": 1797472794820
   },
   {
     "event": "reconcile_ok",
-    "hash": "1faadb830b2d0339",
+    "hash": "d827aeb60f0ca545",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "f34236c4a62be06a",
+    "prev_hash": "257f7ca9769daeb6",
     "seq": 270,
     "ts_ms": 1797472825255
   },
   {
     "event": "reconcile_ok",
-    "hash": "5d25be610d1f77d6",
+    "hash": "ff99b57b5d04d806",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "1faadb830b2d0339",
+    "prev_hash": "d827aeb60f0ca545",
     "seq": 271,
     "ts_ms": 1797472872457
   },
   {
     "event": "reconcile_ok",
-    "hash": "94f4582c8e2c491e",
+    "hash": "751bb878fbaf6326",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "5d25be610d1f77d6",
+    "prev_hash": "ff99b57b5d04d806",
     "seq": 272,
     "ts_ms": 1797472933542
   },
   {
     "event": "reconcile_ok",
-    "hash": "11c59b17cddfe1ac",
+    "hash": "6bb6c6ecc3ac1bf0",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "94f4582c8e2c491e",
+    "prev_hash": "751bb878fbaf6326",
     "seq": 273,
     "ts_ms": 1797472995620
   },
   {
     "event": "reconcile_ok",
-    "hash": "cf5e27f525fc7076",
+    "hash": "712965b572364a6a",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "11c59b17cddfe1ac",
+    "prev_hash": "6bb6c6ecc3ac1bf0",
     "seq": 274,
     "ts_ms": 1797473090642
   },
   {
     "event": "reconcile_ok",
-    "hash": "604f4a0a382bec56",
+    "hash": "8884d633d9ad0b32",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "cf5e27f525fc7076",
+    "prev_hash": "712965b572364a6a",
     "seq": 275,
     "ts_ms": 1797473160430
   },
   {
     "event": "reconcile_ok",
-    "hash": "a3e79ec5045dae1e",
+    "hash": "cb91fec03a3e545e",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "604f4a0a382bec56",
+    "prev_hash": "8884d633d9ad0b32",
     "seq": 276,
     "ts_ms": 1797473204045
   },
   {
     "event": "reconcile_ok",
-    "hash": "ae9368a3016904e0",
+    "hash": "6bc6275af122a7e0",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "a3e79ec5045dae1e",
+    "prev_hash": "cb91fec03a3e545e",
     "seq": 277,
     "ts_ms": 1797473258920
   },
   {
     "event": "reconcile_ok",
-    "hash": "f5cbb693cf79f284",
+    "hash": "4196aa3f9653ad18",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "ae9368a3016904e0",
+    "prev_hash": "6bc6275af122a7e0",
     "seq": 278,
     "ts_ms": 1797473311840
   },
   {
     "event": "reconcile_ok",
-    "hash": "a2c0c2b1b1cf736e",
+    "hash": "de252c7d467208f2",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "f5cbb693cf79f284",
+    "prev_hash": "4196aa3f9653ad18",
     "seq": 279,
     "ts_ms": 1797473368278
   },
   {
     "event": "reconcile_ok",
-    "hash": "16cd5512d9882e48",
+    "hash": "fd7409315671ea6c",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "a2c0c2b1b1cf736e",
+    "prev_hash": "de252c7d467208f2",
     "seq": 280,
     "ts_ms": 1797473440370
   },
   {
     "event": "reconcile_ok",
-    "hash": "f1379a640c001a0a",
+    "hash": "9bd82da56148937a",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "16cd5512d9882e48",
+    "prev_hash": "fd7409315671ea6c",
     "seq": 281,
     "ts_ms": 1797473512535
   },
   {
     "event": "reconcile_ok",
-    "hash": "96826fd4ec94cee4",
+    "hash": "1ca1e7e88a0d89f4",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "f1379a640c001a0a",
+    "prev_hash": "9bd82da56148937a",
     "seq": 282,
     "ts_ms": 1797473571555
   },
   {
     "event": "reconcile_ok",
-    "hash": "3016e31fdc537351",
+    "hash": "e4ecf671b20cc00d",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "96826fd4ec94cee4",
+    "prev_hash": "1ca1e7e88a0d89f4",
     "seq": 283,
     "ts_ms": 1797473637011
   },
   {
     "event": "reconcile_ok",
-    "hash": "75d6cbe6e97fbff7",
+    "hash": "3a8d55cdcc0d1a83",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "3016e31fdc537351",
+    "prev_hash": "e4ecf671b20cc00d",
     "seq": 284,
     "ts_ms": 1797473729955
   },
   {
     "event": "reconcile_ok",
-    "hash": "276d35d564d364b3",
+    "hash": "cc8a70686291b32b",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "75d6cbe6e97fbff7",
+    "prev_hash": "3a8d55cdcc0d1a83",
     "seq": 285,
     "ts_ms": 1797473774053
   },
   {
     "event": "reconcile_ok",
-    "hash": "ef03fc4249285630",
+    "hash": "e24c350f537c90c",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "276d35d564d364b3",
+    "prev_hash": "cc8a70686291b32b",
     "seq": 286,
     "ts_ms": 1797473830968
   },
   {
     "event": "reconcile_ok",
-    "hash": "5c5806222badfbe1",
+    "hash": "b9561049315ac3d3",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "ef03fc4249285630",
+    "prev_hash": "e24c350f537c90c",
     "seq": 287,
     "ts_ms": 1797473892463
   },
   {
     "event": "reconcile_ok",
-    "hash": "6693c5d3f5a5ccfd",
+    "hash": "513dbe21c2f15449",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "5c5806222badfbe1",
+    "prev_hash": "b9561049315ac3d3",
     "seq": 288,
     "ts_ms": 1797473982523
   },
   {
     "event": "reconcile_ok",
-    "hash": "bf6677095ff61d6c",
+    "hash": "85273fc80bd9be84",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "6693c5d3f5a5ccfd",
+    "prev_hash": "513dbe21c2f15449",
     "seq": 289,
     "ts_ms": 1797474060266
   },
   {
     "event": "reconcile_ok",
-    "hash": "9d665e6144d0a240",
+    "hash": "a5acc045d51455dc",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "bf6677095ff61d6c",
+    "prev_hash": "85273fc80bd9be84",
     "seq": 290,
     "ts_ms": 1797474153445
   },
   {
     "event": "reconcile_ok",
-    "hash": "d290918f19c6057a",
+    "hash": "dbbba684085f70aa",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "9d665e6144d0a240",
+    "prev_hash": "a5acc045d51455dc",
     "seq": 291,
     "ts_ms": 1797474254095
   },
   {
     "event": "reconcile_ok",
-    "hash": "ff60178fc004ef1",
+    "hash": "c68bf7866e9578c1",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "d290918f19c6057a",
+    "prev_hash": "dbbba684085f70aa",
     "seq": 292,
     "ts_ms": 1797474289077
   },
   {
     "event": "reconcile_ok",
-    "hash": "74a82b650788d5fa",
+    "hash": "fbfc247cbed320c2",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "ff60178fc004ef1",
+    "prev_hash": "c68bf7866e9578c1",
     "seq": 293,
     "ts_ms": 1797474378867
   },
   {
     "event": "reconcile_ok",
-    "hash": "47d972d268407192",
+    "hash": "c29e4008e578eb5e",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "74a82b650788d5fa",
+    "prev_hash": "fbfc247cbed320c2",
     "seq": 294,
     "ts_ms": 1797474463335
   },
   {
     "event": "reconcile_ok",
-    "hash": "eef3b688599e9a5e",
+    "hash": "eabb52c5d373d7ae",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "47d972d268407192",
+    "prev_hash": "c29e4008e578eb5e",
     "seq": 295,
     "ts_ms": 1797474531279
   },
   {
     "event": "reconcile_ok",
-    "hash": "ba98e435cb53c4f2",
+    "hash": "a1a53256df0234e2",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "eef3b688599e9a5e",
+    "prev_hash": "eabb52c5d373d7ae",
     "seq": 296,
     "ts_ms": 1797474584647
   },
   {
     "event": "reconcile_ok",
-    "hash": "627b6730605df61",
+    "hash": "302b5d3b2f3defbd",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "ba98e435cb53c4f2",
+    "prev_hash": "a1a53256df0234e2",
     "seq": 297,
     "ts_ms": 1797474642868
   },
   {
     "event": "reconcile_ok",
-    "hash": "402920276ee217a4",
+    "hash": "8e352de2d386164c",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "627b6730605df61",
+    "prev_hash": "302b5d3b2f3defbd",
     "seq": 298,
     "ts_ms": 1797474716677
   },
   {
     "event": "reconcile_ok",
-    "hash": "c385e4aca5bf5ddb",
+    "hash": "375af3a777ce928b",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "402920276ee217a4",
+    "prev_hash": "8e352de2d386164c",
     "seq": 299,
     "ts_ms": 1797474760311
   },
   {
     "event": "reconcile_ok",
-    "hash": "c5be93d4abfd24ac",
+    "hash": "1cf10fdcad118c8c",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "c385e4aca5bf5ddb",
+    "prev_hash": "375af3a777ce928b",
     "seq": 300,
     "ts_ms": 1797474833420
   },
   {
     "event": "reconcile_ok",
-    "hash": "ce8c8a1f34b62244",
+    "hash": "f452fdc9b9faf4f8",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "c5be93d4abfd24ac",
+    "prev_hash": "1cf10fdcad118c8c",
     "seq": 301,
     "ts_ms": 1797474916504
   },
   {
     "event": "reconcile_ok",
-    "hash": "9f6770bc14285ddf",
+    "hash": "f5a526b8132df8ab",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "ce8c8a1f34b62244",
+    "prev_hash": "f452fdc9b9faf4f8",
     "seq": 302,
     "ts_ms": 1797474983706
   },
   {
     "event": "reconcile_ok",
-    "hash": "94f552b8ef1adccb",
+    "hash": "e34617c6f4cc78c3",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "9f6770bc14285ddf",
+    "prev_hash": "f5a526b8132df8ab",
     "seq": 303,
     "ts_ms": 1797475071025
   },
   {
     "event": "reconcile_ok",
-    "hash": "809e61fa01e4e2aa",
+    "hash": "793a229553942782",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "94f552b8ef1adccb",
+    "prev_hash": "e34617c6f4cc78c3",
     "seq": 304,
     "ts_ms": 1797475111756
   },
   {
     "event": "reconcile_ok",
-    "hash": "380537efa2f9fd2b",
+    "hash": "c214d6e757565b8b",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "809e61fa01e4e2aa",
+    "prev_hash": "793a229553942782",
     "seq": 305,
     "ts_ms": 1797475152139
   },
   {
     "event": "reconcile_ok",
-    "hash": "5b16f632ddfc9522",
+    "hash": "577cc6eff23676ea",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "380537efa2f9fd2b",
+    "prev_hash": "c214d6e757565b8b",
     "seq": 306,
     "ts_ms": 1797475211849
   },
   {
     "event": "reconcile_ok",
-    "hash": "3ac50283b2c9997b",
+    "hash": "3800f02dab4e7bf3",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "5b16f632ddfc9522",
+    "prev_hash": "577cc6eff23676ea",
     "seq": 307,
     "ts_ms": 1797475278565
   },
   {
     "event": "reconcile_ok",
-    "hash": "dab3750fe398cdea",
+    "hash": "1afe82b6c42392a2",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "3ac50283b2c9997b",
+    "prev_hash": "3800f02dab4e7bf3",
     "seq": 308,
     "ts_ms": 1797475365951
   },
   {
     "event": "reconcile_ok",
-    "hash": "74718aec66978767",
+    "hash": "e2f1a51d835d607b",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "dab3750fe398cdea",
+    "prev_hash": "1afe82b6c42392a2",
     "seq": 309,
     "ts_ms": 1797475439522
   },
   {
     "event": "reconcile_ok",
-    "hash": "e10e4e3f09845100",
+    "hash": "9f8b1f543e589e4c",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "74718aec66978767",
+    "prev_hash": "e2f1a51d835d607b",
     "seq": 310,
     "ts_ms": 1797475518031
   },
   {
     "event": "reconcile_ok",
-    "hash": "30c0d8540e8f1b76",
+    "hash": "43f87e215ab1eeca",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "e10e4e3f09845100",
+    "prev_hash": "9f8b1f543e589e4c",
     "seq": 311,
     "ts_ms": 1797475593284
   },
   {
     "event": "reconcile_ok",
-    "hash": "5115ff51806f8047",
+    "hash": "4ddf38141eee6947",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "30c0d8540e8f1b76",
+    "prev_hash": "43f87e215ab1eeca",
     "seq": 312,
     "ts_ms": 1797475680155
   },
   {
     "event": "reconcile_ok",
-    "hash": "817dd8cb106bede9",
+    "hash": "7d33694bab1c5359",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "5115ff51806f8047",
+    "prev_hash": "4ddf38141eee6947",
     "seq": 313,
     "ts_ms": 1797475747073
   },
   {
     "event": "reconcile_ok",
-    "hash": "36f56c2a11302284",
+    "hash": "8ef491534963ab24",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "817dd8cb106bede9",
+    "prev_hash": "7d33694bab1c5359",
     "seq": 314,
     "ts_ms": 1797475835521
   },
   {
     "event": "reconcile_ok",
-    "hash": "661133b7dcdee2a9",
+    "hash": "30429e57be2af1d9",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "36f56c2a11302284",
+    "prev_hash": "8ef491534963ab24",
     "seq": 315,
     "ts_ms": 1797475906650
   },
   {
     "event": "reconcile_ok",
-    "hash": "6638064f66edd182",
+    "hash": "91dbefc2dafce5ce",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "661133b7dcdee2a9",
+    "prev_hash": "30429e57be2af1d9",
     "seq": 316,
     "ts_ms": 1797475963819
   },
   {
     "event": "reconcile_ok",
-    "hash": "41666172581a1c95",
+    "hash": "2d4a2f525931a53d",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "6638064f66edd182",
+    "prev_hash": "91dbefc2dafce5ce",
     "seq": 317,
     "ts_ms": 1797476056411
   },
   {
     "event": "reconcile_ok",
-    "hash": "ede480141f8d3fc",
+    "hash": "72ce80fc9f2378d4",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "41666172581a1c95",
+    "prev_hash": "2d4a2f525931a53d",
     "seq": 318,
     "ts_ms": 1797476165025
   },
   {
     "event": "reconcile_ok",
-    "hash": "6050c722403b059e",
+    "hash": "e7c3235a7223cea8",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "ede480141f8d3fc",
+    "prev_hash": "72ce80fc9f2378d4",
     "seq": 319,
     "ts_ms": 1797476268435
   },
   {
     "event": "reconcile_ok",
-    "hash": "331f7614b157feba",
+    "hash": "85e22a23ba33cd32",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "6050c722403b059e",
+    "prev_hash": "e7c3235a7223cea8",
     "seq": 320,
     "ts_ms": 1797476357137
   },
   {
     "event": "reconcile_ok",
-    "hash": "9c0f6549a21e0d3f",
+    "hash": "9a7d3457a745fccf",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "331f7614b157feba",
+    "prev_hash": "85e22a23ba33cd32",
     "seq": 321,
     "ts_ms": 1797476460815
   },
   {
     "event": "reconcile_ok",
-    "hash": "66118c2fbc99865",
+    "hash": "5e0d1b756aad4cd5",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "9c0f6549a21e0d3f",
+    "prev_hash": "9a7d3457a745fccf",
     "seq": 322,
     "ts_ms": 1797476537365
   },
   {
     "event": "reconcile_ok",
-    "hash": "b6b13957f656f812",
+    "hash": "6fc6c7b0a9f65b06",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "66118c2fbc99865",
+    "prev_hash": "5e0d1b756aad4cd5",
     "seq": 323,
     "ts_ms": 1797476635568
   },
   {
     "event": "reconcile_ok",
-    "hash": "8cd6a430e600b191",
+    "hash": "443b9c1ef0b78411",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "b6b13957f656f812",
+    "prev_hash": "6fc6c7b0a9f65b06",
     "seq": 324,
     "ts_ms": 1797476716654
   },
   {
     "event": "reconcile_ok",
-    "hash": "4970b31d5b4d50a9",
+    "hash": "bf36f2d4de172d51",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "8cd6a430e600b191",
+    "prev_hash": "443b9c1ef0b78411",
     "seq": 325,
     "ts_ms": 1797476772172
   },
   {
     "event": "reconcile_ok",
-    "hash": "b6d276182ad660d2",
+    "hash": "10cd82c9b363f1a2",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "4970b31d5b4d50a9",
+    "prev_hash": "bf36f2d4de172d51",
     "seq": 326,
     "ts_ms": 1797476817185
   },
   {
     "event": "reconcile_ok",
-    "hash": "8ebf042b2ceaf1e8",
+    "hash": "39ef16199e82e29c",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "b6d276182ad660d2",
+    "prev_hash": "10cd82c9b363f1a2",
     "seq": 327,
     "ts_ms": 1797476898309
   },
   {
     "event": "reconcile_ok",
-    "hash": "7fa37257830d383c",
+    "hash": "c63f99b230fcb7c8",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "8ebf042b2ceaf1e8",
+    "prev_hash": "39ef16199e82e29c",
     "seq": 328,
     "ts_ms": 1797476992369
   },
   {
     "event": "reconcile_ok",
-    "hash": "dbbe0dcae4a12648",
+    "hash": "222be4c559ba0668",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "7fa37257830d383c",
+    "prev_hash": "c63f99b230fcb7c8",
     "seq": 329,
     "ts_ms": 1797477057981
   },
   {
     "event": "reconcile_ok",
-    "hash": "bd824c06bdf9a38a",
+    "hash": "593182f060e5cae2",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "dbbe0dcae4a12648",
+    "prev_hash": "222be4c559ba0668",
     "seq": 330,
     "ts_ms": 1797477116299
   },
   {
     "event": "reconcile_ok",
-    "hash": "ce33010921702495",
+    "hash": "955356c2e59b9f1d",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "bd824c06bdf9a38a",
+    "prev_hash": "593182f060e5cae2",
     "seq": 331,
     "ts_ms": 1797477184568
   },
   {
     "event": "reconcile_ok",
-    "hash": "c49c28de4b7d5d4f",
+    "hash": "2b67af8d0c2faf5b",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "ce33010921702495",
+    "prev_hash": "955356c2e59b9f1d",
     "seq": 332,
     "ts_ms": 1797477211085
   },
   {
     "event": "order_submitted",
-    "hash": "44b1551947c6cae3",
+    "hash": "90fb43e8b5c0ea89",
     "payload": {
       "client_order_id": "CLI-24",
       "price": 44943.629476,
@@ -3887,25 +3887,25 @@
       "side": "BUY",
       "type": "LIMIT"
     },
-    "prev_hash": "c49c28de4b7d5d4f",
+    "prev_hash": "2b67af8d0c2faf5b",
     "seq": 333,
     "ts_ms": 1797477211085
   },
   {
     "event": "signal_accepted",
-    "hash": "36b7c463b07fde3d",
+    "hash": "1e3f739079f21207",
     "payload": {
       "price": 44943.629476,
       "reason": "",
       "side": "BUY"
     },
-    "prev_hash": "44b1551947c6cae3",
+    "prev_hash": "90fb43e8b5c0ea89",
     "seq": 334,
     "ts_ms": 1797477211085
   },
   {
     "event": "fill",
-    "hash": "5d8042d2c667215e",
+    "hash": "7e7115a3de6e9108",
     "payload": {
       "client_order_id": "CLI-24",
       "price": 44943.629476,
@@ -3913,13 +3913,13 @@
       "side": "BUY",
       "ts_ms": 1797477211085
     },
-    "prev_hash": "36b7c463b07fde3d",
+    "prev_hash": "1e3f739079f21207",
     "seq": 335,
     "ts_ms": 1797477213452
   },
   {
     "event": "order_update",
-    "hash": "8f6355048b760d82",
+    "hash": "6cb877bcc9f6137a",
     "payload": {
       "avg_price": 44943.629476,
       "client_order_id": "CLI-24",
@@ -3927,35 +3927,35 @@
       "reason": "filled",
       "status": "FILLED"
     },
-    "prev_hash": "5d8042d2c667215e",
+    "prev_hash": "7e7115a3de6e9108",
     "seq": 336,
     "ts_ms": 1797477213452
   },
   {
     "event": "reconcile_ok",
-    "hash": "e1c1a4a157cd537e",
+    "hash": "5a43e7d7813dc71e",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "8f6355048b760d82",
+    "prev_hash": "6cb877bcc9f6137a",
     "seq": 337,
     "ts_ms": 1797477267095
   },
   {
     "event": "reconcile_ok",
-    "hash": "2036dbb712362c83",
+    "hash": "8609804906484c9f",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "e1c1a4a157cd537e",
+    "prev_hash": "5a43e7d7813dc71e",
     "seq": 338,
     "ts_ms": 1797477320787
   },
   {
     "event": "order_submitted",
-    "hash": "66ad9edef4e7a8d0",
+    "hash": "e191d8f39b5ba24",
     "payload": {
       "client_order_id": "CLI-25",
       "price": 44930.08422,
@@ -3963,179 +3963,179 @@
       "side": "SELL",
       "type": "LIMIT"
     },
-    "prev_hash": "2036dbb712362c83",
+    "prev_hash": "8609804906484c9f",
     "seq": 339,
     "ts_ms": 1797477320787
   },
   {
     "event": "forced_flatten",
-    "hash": "460845efbaaf7510",
+    "hash": "cd5ce0067a56ed22",
     "payload": {
       "price": 44930.08422,
       "qty": 0.00025,
       "reason": ""
     },
-    "prev_hash": "66ad9edef4e7a8d0",
+    "prev_hash": "e191d8f39b5ba24",
     "seq": 340,
     "ts_ms": 1797477320787
   },
   {
     "event": "reconcile_ok",
-    "hash": "744b60ba9974ffdb",
+    "hash": "e91f47f03176d5d3",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "460845efbaaf7510",
+    "prev_hash": "cd5ce0067a56ed22",
     "seq": 341,
     "ts_ms": 1797477387325
   },
   {
     "event": "reconcile_ok",
-    "hash": "a28f911589398bfb",
+    "hash": "96f59cdabf6b5ba3",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "744b60ba9974ffdb",
+    "prev_hash": "e91f47f03176d5d3",
     "seq": 342,
     "ts_ms": 1797477448339
   },
   {
     "event": "reconcile_ok",
-    "hash": "87f3a20861eb854",
+    "hash": "694cb6e5a5f1ffe8",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "a28f911589398bfb",
+    "prev_hash": "96f59cdabf6b5ba3",
     "seq": 343,
     "ts_ms": 1797477505216
   },
   {
     "event": "reconcile_ok",
-    "hash": "6588769355d64749",
+    "hash": "a44df5db1119f195",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "87f3a20861eb854",
+    "prev_hash": "694cb6e5a5f1ffe8",
     "seq": 344,
     "ts_ms": 1797477587742
   },
   {
     "event": "reconcile_ok",
-    "hash": "368271dc2cb3672f",
+    "hash": "38ce0d3535cce81b",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "6588769355d64749",
+    "prev_hash": "a44df5db1119f195",
     "seq": 345,
     "ts_ms": 1797477663298
   },
   {
     "event": "reconcile_ok",
-    "hash": "964151b731ac007d",
+    "hash": "b372c225654d06e9",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "368271dc2cb3672f",
+    "prev_hash": "38ce0d3535cce81b",
     "seq": 346,
     "ts_ms": 1797477736470
   },
   {
     "event": "reconcile_ok",
-    "hash": "2f5ee2c5f97ca52f",
+    "hash": "118a9d2d93d26227",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "964151b731ac007d",
+    "prev_hash": "b372c225654d06e9",
     "seq": 347,
     "ts_ms": 1797477800158
   },
   {
     "event": "reconcile_ok",
-    "hash": "15ef44ccbfc84a55",
+    "hash": "5f5da6cf637635dd",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "2f5ee2c5f97ca52f",
+    "prev_hash": "118a9d2d93d26227",
     "seq": 348,
     "ts_ms": 1797477856686
   },
   {
     "event": "reconcile_ok",
-    "hash": "70a0ba9a34c03bb6",
+    "hash": "2b87ed8dac1b42f2",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "15ef44ccbfc84a55",
+    "prev_hash": "5f5da6cf637635dd",
     "seq": 349,
     "ts_ms": 1797477965500
   },
   {
     "event": "reconcile_ok",
-    "hash": "80d0de14e170f88",
+    "hash": "bed8053e4cf2250c",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "70a0ba9a34c03bb6",
+    "prev_hash": "2b87ed8dac1b42f2",
     "seq": 350,
     "ts_ms": 1797478067421
   },
   {
     "event": "reconcile_ok",
-    "hash": "be5a23e10c4de9f4",
+    "hash": "bf33f694169f07fe",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "80d0de14e170f88",
+    "prev_hash": "bed8053e4cf2250c",
     "seq": 351,
     "ts_ms": 1797478146107
   },
   {
     "event": "reconcile_ok",
-    "hash": "e1f12f1895bd9478",
+    "hash": "e1292519e6be1188",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "be5a23e10c4de9f4",
+    "prev_hash": "bf33f694169f07fe",
     "seq": 352,
     "ts_ms": 1797478225409
   },
   {
     "event": "reconcile_ok",
-    "hash": "eb27a0469eb9c46b",
+    "hash": "54de0a4ebce1299b",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "e1f12f1895bd9478",
+    "prev_hash": "e1292519e6be1188",
     "seq": 353,
     "ts_ms": 1797478308818
   },
   {
     "event": "reconcile_ok",
-    "hash": "45813a172b87569",
+    "hash": "935f0de30495b5ed",
     "payload": {
       "open_orders": 1,
       "reason": "periodic"
     },
-    "prev_hash": "eb27a0469eb9c46b",
+    "prev_hash": "54de0a4ebce1299b",
     "seq": 354,
     "ts_ms": 1797478380716
   },
   {
     "event": "fill",
-    "hash": "36355aa6a40e436a",
+    "hash": "100462af43460db4",
     "payload": {
       "client_order_id": "CLI-25",
       "price": 44930.08422,
@@ -4143,13 +4143,13 @@
       "side": "SELL",
       "ts_ms": 1797477320787
     },
-    "prev_hash": "45813a172b87569",
+    "prev_hash": "935f0de30495b5ed",
     "seq": 355,
     "ts_ms": 1797478439665
   },
   {
     "event": "order_update",
-    "hash": "1c75471243e842",
+    "hash": "2e6c475c15f57936",
     "payload": {
       "avg_price": 44930.08422,
       "client_order_id": "CLI-25",
@@ -4157,307 +4157,938 @@
       "reason": "filled",
       "status": "FILLED"
     },
-    "prev_hash": "36355aa6a40e436a",
+    "prev_hash": "100462af43460db4",
     "seq": 356,
     "ts_ms": 1797478439665
   },
   {
     "event": "reconcile_ok",
-    "hash": "d470ff2d6b13f8d5",
+    "hash": "4f24e48ffb157825",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "1c75471243e842",
+    "prev_hash": "2e6c475c15f57936",
     "seq": 357,
     "ts_ms": 1797478451391
   },
   {
     "event": "reconcile_ok",
-    "hash": "ca84ec20bee3affb",
+    "hash": "deecfe8528c3efff",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "d470ff2d6b13f8d5",
+    "prev_hash": "4f24e48ffb157825",
     "seq": 358,
     "ts_ms": 1797478532493
   },
   {
     "event": "reconcile_ok",
-    "hash": "2d3145208680841",
+    "hash": "8b6f88c4875f13f5",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "ca84ec20bee3affb",
+    "prev_hash": "deecfe8528c3efff",
     "seq": 359,
     "ts_ms": 1797478618217
   },
   {
     "event": "reconcile_ok",
-    "hash": "eb4fe3530c1c4c3f",
+    "hash": "69e9a0708506d11",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "2d3145208680841",
+    "prev_hash": "8b6f88c4875f13f5",
     "seq": 360,
     "ts_ms": 1797478698792
   },
   {
     "event": "reconcile_ok",
-    "hash": "c7b775457f481bec",
+    "hash": "55faaa9d33a02736",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "eb4fe3530c1c4c3f",
+    "prev_hash": "69e9a0708506d11",
     "seq": 361,
     "ts_ms": 1797478791219
   },
   {
     "event": "reconcile_ok",
-    "hash": "3731798f1c0755ff",
+    "hash": "1e3cdbfab77a71bf",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "c7b775457f481bec",
+    "prev_hash": "55faaa9d33a02736",
     "seq": 362,
     "ts_ms": 1797478818219
   },
   {
     "event": "reconcile_ok",
-    "hash": "d980f1cdadc58672",
+    "hash": "b987f3e92486b042",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "3731798f1c0755ff",
+    "prev_hash": "1e3cdbfab77a71bf",
     "seq": 363,
     "ts_ms": 1797478838545
   },
   {
     "event": "reconcile_ok",
-    "hash": "7fa93a6751b04967",
+    "hash": "ad1212996b60aaaf",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "d980f1cdadc58672",
+    "prev_hash": "b987f3e92486b042",
     "seq": 364,
     "ts_ms": 1797478893403
   },
   {
     "event": "reconcile_ok",
-    "hash": "e57cf4780737ccd1",
+    "hash": "dc1602e7d5ef996d",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "7fa93a6751b04967",
+    "prev_hash": "ad1212996b60aaaf",
     "seq": 365,
     "ts_ms": 1797478930880
   },
   {
     "event": "reconcile_ok",
-    "hash": "1cbe0831c7b9c61b",
+    "hash": "c38509d748b66dbf",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "e57cf4780737ccd1",
+    "prev_hash": "dc1602e7d5ef996d",
     "seq": 366,
     "ts_ms": 1797478961555
   },
   {
     "event": "reconcile_ok",
-    "hash": "9a36416dbd2a32f0",
+    "hash": "b8e31682f925bda0",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "1cbe0831c7b9c61b",
+    "prev_hash": "c38509d748b66dbf",
     "seq": 367,
     "ts_ms": 1797479001520
   },
   {
     "event": "reconcile_ok",
-    "hash": "f517926fc0d4ec2d",
+    "hash": "e516c32a78bad835",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "9a36416dbd2a32f0",
+    "prev_hash": "b8e31682f925bda0",
     "seq": 368,
     "ts_ms": 1797479083724
   },
   {
     "event": "reconcile_ok",
-    "hash": "33da2ebf66b78adf",
+    "hash": "5fbb4226860cc4c7",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "f517926fc0d4ec2d",
+    "prev_hash": "e516c32a78bad835",
     "seq": 369,
     "ts_ms": 1797479152476
   },
   {
     "event": "reconcile_ok",
-    "hash": "ca7981f248b3b72",
+    "hash": "eb1bf8b95af3a6fa",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "33da2ebf66b78adf",
+    "prev_hash": "5fbb4226860cc4c7",
     "seq": 370,
     "ts_ms": 1797479191898
   },
   {
     "event": "reconcile_ok",
-    "hash": "a4e327dd2de2fce4",
+    "hash": "233c05cfa424fffc",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "ca7981f248b3b72",
+    "prev_hash": "eb1bf8b95af3a6fa",
     "seq": 371,
     "ts_ms": 1797479228607
   },
   {
     "event": "reconcile_ok",
-    "hash": "2815ee9b7c3f8299",
+    "hash": "6d808095170a0025",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "a4e327dd2de2fce4",
+    "prev_hash": "233c05cfa424fffc",
     "seq": 372,
     "ts_ms": 1797479315525
   },
   {
     "event": "reconcile_ok",
-    "hash": "ede271cc2e12f78e",
+    "hash": "3d9de81c7553b53a",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "2815ee9b7c3f8299",
+    "prev_hash": "6d808095170a0025",
     "seq": 373,
     "ts_ms": 1797479391015
   },
   {
     "event": "reconcile_ok",
-    "hash": "23dce5598578a4de",
+    "hash": "53cb0a70fa04635e",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "ede271cc2e12f78e",
+    "prev_hash": "3d9de81c7553b53a",
     "seq": 374,
     "ts_ms": 1797479452801
   },
   {
     "event": "reconcile_ok",
-    "hash": "5bf539bae35f090f",
+    "hash": "8ae67128c7ee4db",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "23dce5598578a4de",
+    "prev_hash": "53cb0a70fa04635e",
     "seq": 375,
     "ts_ms": 1797479532309
   },
   {
     "event": "reconcile_ok",
-    "hash": "aac6b9b6bb9935b6",
+    "hash": "55302f2b4e353bc8",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "5bf539bae35f090f",
+    "prev_hash": "8ae67128c7ee4db",
     "seq": 376,
     "ts_ms": 1797479581736
   },
   {
     "event": "reconcile_ok",
-    "hash": "cc52138eeccc67da",
+    "hash": "3fe502caa168ff66",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "aac6b9b6bb9935b6",
+    "prev_hash": "55302f2b4e353bc8",
     "seq": 377,
     "ts_ms": 1797479649422
   },
   {
     "event": "reconcile_ok",
-    "hash": "d7e4c4bd2961b131",
+    "hash": "7ff1dd06627630f5",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "cc52138eeccc67da",
+    "prev_hash": "3fe502caa168ff66",
     "seq": 378,
     "ts_ms": 1797479731370
   },
   {
     "event": "reconcile_ok",
-    "hash": "32bfa054e00a20e6",
+    "hash": "ec9c5b62c364bd2",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "d7e4c4bd2961b131",
+    "prev_hash": "7ff1dd06627630f5",
     "seq": 379,
     "ts_ms": 1797479816350
   },
   {
     "event": "reconcile_ok",
-    "hash": "58187ee2d890cd18",
+    "hash": "9ba45b4f2cd06618",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "32bfa054e00a20e6",
+    "prev_hash": "ec9c5b62c364bd2",
     "seq": 380,
     "ts_ms": 1797479942237
   },
   {
     "event": "reconcile_ok",
-    "hash": "e8a7125158842f7d",
+    "hash": "96fd59c00e083ac5",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "58187ee2d890cd18",
+    "prev_hash": "9ba45b4f2cd06618",
     "seq": 381,
     "ts_ms": 1797480008304
   },
   {
     "event": "reconcile_ok",
-    "hash": "4fe5df14767ca8b0",
+    "hash": "2a3275cc3129bd0",
     "payload": {
       "open_orders": 0,
       "reason": "periodic"
     },
-    "prev_hash": "e8a7125158842f7d",
+    "prev_hash": "96fd59c00e083ac5",
     "seq": 382,
-    "ts_ms": 1797480066735
+    "ts_ms": 1797480093065
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "711418f4d6a56bb8",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "2a3275cc3129bd0",
+    "seq": 383,
+    "ts_ms": 1797480207629
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "eca0b97e5ac4347b",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "711418f4d6a56bb8",
+    "seq": 384,
+    "ts_ms": 1797480288587
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "88531bf1b140a748",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "eca0b97e5ac4347b",
+    "seq": 385,
+    "ts_ms": 1797480370194
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "873ba6a4f1bd5b11",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "88531bf1b140a748",
+    "seq": 386,
+    "ts_ms": 1797480424217
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "44d99f9fc02ca9ca",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "873ba6a4f1bd5b11",
+    "seq": 387,
+    "ts_ms": 1797480474216
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "16073b74881b2ae1",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "44d99f9fc02ca9ca",
+    "seq": 388,
+    "ts_ms": 1797480518585
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "598555398d28234b",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "16073b74881b2ae1",
+    "seq": 389,
+    "ts_ms": 1797480544983
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "cc5e9a6fcf24ed20",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "598555398d28234b",
+    "seq": 390,
+    "ts_ms": 1797480603737
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "a66d18eb0801f64b",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "cc5e9a6fcf24ed20",
+    "seq": 391,
+    "ts_ms": 1797480670656
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "9d36c7554a417948",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "a66d18eb0801f64b",
+    "seq": 392,
+    "ts_ms": 1797480732224
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "a4ea37bd68ae7123",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "9d36c7554a417948",
+    "seq": 393,
+    "ts_ms": 1797480797625
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "1d2a6fe888c40e03",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "a4ea37bd68ae7123",
+    "seq": 394,
+    "ts_ms": 1797480848555
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "94789f678c747707",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "1d2a6fe888c40e03",
+    "seq": 395,
+    "ts_ms": 1797480906432
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "ad01a37b2cfae839",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "94789f678c747707",
+    "seq": 396,
+    "ts_ms": 1797480946693
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "95128de7827ee517",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "ad01a37b2cfae839",
+    "seq": 397,
+    "ts_ms": 1797481030341
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "df6069c1ed7f565f",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "95128de7827ee517",
+    "seq": 398,
+    "ts_ms": 1797481124674
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "da45a3ec9d0fe16d",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "df6069c1ed7f565f",
+    "seq": 399,
+    "ts_ms": 1797481210064
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "4c15ce9008d31c05",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "da45a3ec9d0fe16d",
+    "seq": 400,
+    "ts_ms": 1797481262895
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "4581c7bb05c63ba0",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "4c15ce9008d31c05",
+    "seq": 401,
+    "ts_ms": 1797481380780
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "27360551032fa203",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "4581c7bb05c63ba0",
+    "seq": 402,
+    "ts_ms": 1797481495860
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "9c4782f23a53e9eb",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "27360551032fa203",
+    "seq": 403,
+    "ts_ms": 1797481607990
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "5bf7e0419fc4ab5f",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "9c4782f23a53e9eb",
+    "seq": 404,
+    "ts_ms": 1797481660763
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "a2d1bf248a08d64d",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "5bf7e0419fc4ab5f",
+    "seq": 405,
+    "ts_ms": 1797481789652
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "5ec7a052711cacc1",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "a2d1bf248a08d64d",
+    "seq": 406,
+    "ts_ms": 1797481883344
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "1d230439a9cf818c",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "5ec7a052711cacc1",
+    "seq": 407,
+    "ts_ms": 1797481950060
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "21130d2b14194ff9",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "1d230439a9cf818c",
+    "seq": 408,
+    "ts_ms": 1797482051045
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "6ec4fd57c0d67f37",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "21130d2b14194ff9",
+    "seq": 409,
+    "ts_ms": 1797482144502
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "90e1e30a089ee9bc",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "6ec4fd57c0d67f37",
+    "seq": 410,
+    "ts_ms": 1797482245521
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "ebea36f9abc6a197",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "90e1e30a089ee9bc",
+    "seq": 411,
+    "ts_ms": 1797482328066
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "581f2148e8a2db85",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "ebea36f9abc6a197",
+    "seq": 412,
+    "ts_ms": 1797482419228
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "a746731e3599c43f",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "581f2148e8a2db85",
+    "seq": 413,
+    "ts_ms": 1797482500266
+  },
+  {
+    "event": "order_submitted",
+    "hash": "631eb20b5850574e",
+    "payload": {
+      "client_order_id": "CLI-26",
+      "price": 45119.854223999995,
+      "qty": 0.00025,
+      "side": "BUY",
+      "type": "LIMIT"
+    },
+    "prev_hash": "a746731e3599c43f",
+    "seq": 414,
+    "ts_ms": 1797482515391
+  },
+  {
+    "event": "signal_accepted",
+    "hash": "7f168ef04a00fa82",
+    "payload": {
+      "price": 45119.854223999995,
+      "reason": "",
+      "side": "BUY"
+    },
+    "prev_hash": "631eb20b5850574e",
+    "seq": 415,
+    "ts_ms": 1797482515391
+  },
+  {
+    "event": "fill",
+    "hash": "d9f21789a1b830",
+    "payload": {
+      "client_order_id": "CLI-26",
+      "price": 45119.854223999995,
+      "qty": 0.00025,
+      "side": "BUY",
+      "ts_ms": 1797482515391
+    },
+    "prev_hash": "7f168ef04a00fa82",
+    "seq": 416,
+    "ts_ms": 1797482515399
+  },
+  {
+    "event": "order_update",
+    "hash": "36dac525daf47065",
+    "payload": {
+      "avg_price": 45119.854223999995,
+      "client_order_id": "CLI-26",
+      "filled_qty": 0.00025,
+      "reason": "filled",
+      "status": "FILLED"
+    },
+    "prev_hash": "d9f21789a1b830",
+    "seq": 417,
+    "ts_ms": 1797482515399
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "78f8fb6184a10887",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "36dac525daf47065",
+    "seq": 418,
+    "ts_ms": 1797482550831
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "adfc75e0439e1fc1",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "78f8fb6184a10887",
+    "seq": 419,
+    "ts_ms": 1797482636415
+  },
+  {
+    "event": "order_submitted",
+    "hash": "e574529b04b0e558",
+    "payload": {
+      "client_order_id": "CLI-27",
+      "price": 45129.484092,
+      "qty": 0.00025,
+      "side": "SELL",
+      "type": "LIMIT"
+    },
+    "prev_hash": "adfc75e0439e1fc1",
+    "seq": 420,
+    "ts_ms": 1797482669456
+  },
+  {
+    "event": "forced_flatten",
+    "hash": "e4f2b57aab2ee23d",
+    "payload": {
+      "price": 45129.484092,
+      "qty": 0.00025,
+      "reason": ""
+    },
+    "prev_hash": "e574529b04b0e558",
+    "seq": 421,
+    "ts_ms": 1797482669456
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "47978208805698b1",
+    "payload": {
+      "open_orders": 1,
+      "reason": "periodic"
+    },
+    "prev_hash": "e4f2b57aab2ee23d",
+    "seq": 422,
+    "ts_ms": 1797482699750
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "e4d4e099c7c5bb51",
+    "payload": {
+      "open_orders": 1,
+      "reason": "periodic"
+    },
+    "prev_hash": "47978208805698b1",
+    "seq": 423,
+    "ts_ms": 1797482790607
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "5b999489004ee902",
+    "payload": {
+      "open_orders": 1,
+      "reason": "periodic"
+    },
+    "prev_hash": "e4d4e099c7c5bb51",
+    "seq": 424,
+    "ts_ms": 1797482902198
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "41c3f369c32da1f9",
+    "payload": {
+      "open_orders": 1,
+      "reason": "periodic"
+    },
+    "prev_hash": "5b999489004ee902",
+    "seq": 425,
+    "ts_ms": 1797483001702
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "e940c5f066b8c8ab",
+    "payload": {
+      "open_orders": 1,
+      "reason": "periodic"
+    },
+    "prev_hash": "41c3f369c32da1f9",
+    "seq": 426,
+    "ts_ms": 1797483117365
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "3d0efaa6714ab999",
+    "payload": {
+      "open_orders": 1,
+      "reason": "periodic"
+    },
+    "prev_hash": "e940c5f066b8c8ab",
+    "seq": 427,
+    "ts_ms": 1797483229995
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "8421238d7f2fdf3c",
+    "payload": {
+      "open_orders": 1,
+      "reason": "periodic"
+    },
+    "prev_hash": "3d0efaa6714ab999",
+    "seq": 428,
+    "ts_ms": 1797483357904
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "57278e8cc3fbe90",
+    "payload": {
+      "open_orders": 1,
+      "reason": "periodic"
+    },
+    "prev_hash": "8421238d7f2fdf3c",
+    "seq": 429,
+    "ts_ms": 1797483432686
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "9a6c066d17de071c",
+    "payload": {
+      "open_orders": 1,
+      "reason": "periodic"
+    },
+    "prev_hash": "57278e8cc3fbe90",
+    "seq": 430,
+    "ts_ms": 1797483595787
+  },
+  {
+    "event": "cancel_requested",
+    "hash": "d14b309f188a17d",
+    "payload": {
+      "client_order_id": "CLI-27"
+    },
+    "prev_hash": "9a6c066d17de071c",
+    "seq": 431,
+    "ts_ms": 1797483649639
+  },
+  {
+    "event": "order_submitted",
+    "hash": "d297f2db0ea0ff6a",
+    "payload": {
+      "client_order_id": "CLI-28",
+      "price": 45012.1,
+      "qty": 0.00025,
+      "side": "SELL",
+      "type": "MARKET"
+    },
+    "prev_hash": "d14b309f188a17d",
+    "seq": 432,
+    "ts_ms": 1797483649639
+  },
+  {
+    "event": "end_of_run_flatten",
+    "hash": "bc599cb976b2353c",
+    "payload": {
+      "client_order_id": "CLI-28",
+      "price": 45012.1,
+      "qty": 0.00025
+    },
+    "prev_hash": "d297f2db0ea0ff6a",
+    "seq": 433,
+    "ts_ms": 1797483649639
+  },
+  {
+    "event": "order_update",
+    "hash": "26f71bec60911b48",
+    "payload": {
+      "avg_price": 0.0,
+      "client_order_id": "CLI-27",
+      "filled_qty": 0.0,
+      "reason": "cancelled by client",
+      "status": "CANCELLED"
+    },
+    "prev_hash": "bc599cb976b2353c",
+    "seq": 434,
+    "ts_ms": 1797483649639
+  },
+  {
+    "event": "fill",
+    "hash": "98dd0625ed8a93fa",
+    "payload": {
+      "client_order_id": "CLI-28",
+      "price": 45012.1,
+      "qty": 0.00025,
+      "side": "SELL",
+      "ts_ms": 1797483649639
+    },
+    "prev_hash": "26f71bec60911b48",
+    "seq": 435,
+    "ts_ms": 1797483649639
+  },
+  {
+    "event": "order_update",
+    "hash": "d742eeb321665257",
+    "payload": {
+      "avg_price": 45012.1,
+      "client_order_id": "CLI-28",
+      "filled_qty": 0.00025,
+      "reason": "filled",
+      "status": "FILLED"
+    },
+    "prev_hash": "98dd0625ed8a93fa",
+    "seq": 436,
+    "ts_ms": 1797483649639
+  },
+  {
+    "event": "reconcile_ok",
+    "hash": "6b0d8c2a21c85164",
+    "payload": {
+      "open_orders": 0,
+      "reason": "periodic"
+    },
+    "prev_hash": "d742eeb321665257",
+    "seq": 437,
+    "ts_ms": 1797483649639
   },
   {
     "event": "run_finished",
-    "hash": "6894d264adae9e99",
+    "hash": "ccd6eda078cdad6",
     "payload": {
-      "events": 281664,
+      "events": 324574,
       "halted": false,
-      "orders": 25,
+      "orders": 28,
       "runtime_failed": false
     },
-    "prev_hash": "4fe5df14767ca8b0",
-    "seq": 383,
-    "ts_ms": 1797480066735
+    "prev_hash": "6b0d8c2a21c85164",
+    "seq": 438,
+    "ts_ms": 1797483649639
   }
 ]
