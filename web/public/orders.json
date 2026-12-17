@@ -648,5 +648,18 @@
     "symbol": "BTCUSDT",
     "type": "LIMIT",
     "updated_ms": 1797506913905
+  },
+  {
+    "avg_price": 0.0,
+    "client_id": "CLI-51",
+    "created_ms": 1797512331769,
+    "filled_qty": 0.0,
+    "price": 45562.68564,
+    "qty": 0.00025,
+    "side": "BUY",
+    "status": "ACCEPTED",
+    "symbol": "BTCUSDT",
+    "type": "LIMIT",
+    "updated_ms": 1797512331769
   }
 ]
